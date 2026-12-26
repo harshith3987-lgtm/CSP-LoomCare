@@ -6,6 +6,13 @@ The web application includes a diagnostic workspace, a simulated fleet dashboard
 
 **Current scope:** The application evaluates manually entered or preset telemetry. Live sensor ingestion, persistent fleet management, and production deployment are planned. The diagnostic thresholds have not been validated on operating looms.
 
+## Live Links
+
+- **Frontend (Vercel):** https://csp-loomcare-frontend.vercel.app
+- **Backend API (Render):** https://csp-loomcare.onrender.com
+- **API Health Check:** https://csp-loomcare.onrender.com/health
+- **API Docs (Swagger):** https://csp-loomcare.onrender.com/docs
+
 ## Contents
 
 - [Features](#features)

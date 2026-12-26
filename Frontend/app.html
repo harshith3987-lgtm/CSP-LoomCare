@@ -1846,9 +1846,26 @@
 
   <!-- JAVASCRIPT APPLICATION CORE -->
   <script>
+    const RENDER_API_URL = 'https://csp-loomcare.onrender.com';
     const API_BASE = (window.location.port === '5500' || window.location.protocol === 'file:')
       ? `http://${window.location.hostname === 'localhost' ? 'localhost' : '127.0.0.1'}:8000`
-      : window.location.origin;
+      : window.location.hostname.endsWith('.onrender.com')
+        ? window.location.origin
+        : RENDER_API_URL;
+    const TOKEN_KEY = 'loomcare_access_token';
+
+    function getStoredToken() {
+      try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (_) { return ''; }
+    }
+    function clearStoredToken() {
+      try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
+    }
+    function authFetchOptions(extra = {}) {
+      const headers = Object.assign({}, extra.headers || {});
+      const tok = getStoredToken();
+      if (tok) headers['Authorization'] = `Bearer ${tok}`;
+      return Object.assign({}, extra, { credentials: 'include', headers });
+    }
 
     let currentAuthUser = null;
     let usersSearchTimer = null;
@@ -1886,10 +1903,9 @@
       if (!tbody) return;
       const q = (document.getElementById('usersSearchInput')?.value || '').trim();
       try {
-        const res = await fetch(`${API_BASE}/auth/admin/users?q=${encodeURIComponent(q)}`, {
-          credentials: 'include'
-        });
+        const res = await fetch(`${API_BASE}/auth/admin/users?q=${encodeURIComponent(q)}`, authFetchOptions());
         if (res.status === 401) {
+          clearStoredToken();
           window.location.replace(`index.html?auth=required&next=${encodeURIComponent('app.html#users')}#authCard`);
           return;
         }
@@ -1957,10 +1973,9 @@
       btn.disabled = true;
       btn.textContent = 'Deleting...';
       try {
-        const res = await fetch(`${API_BASE}/auth/admin/users/${userId}`, {
-          method: 'DELETE',
-          credentials: 'include'
-        });
+        const res = await fetch(`${API_BASE}/auth/admin/users/${userId}`, authFetchOptions({
+          method: 'DELETE'
+        }));
         const data = await res.json();
         if (!res.ok) {
           showUsersAlert(data.detail || 'Could not delete user.', 'error');
@@ -1979,8 +1994,9 @@
 
     async function ensureAuthenticated() {
       try {
-        const res = await fetch(`${API_BASE}/auth/me`, { credentials: 'include' });
+        const res = await fetch(`${API_BASE}/auth/me`, authFetchOptions());
         if (res.status === 401) {
+          clearStoredToken();
           const next = `app.html${window.location.hash || ''}`;
           window.location.replace(`index.html?auth=required&next=${encodeURIComponent(next)}#authCard`);
           return null;
@@ -2005,11 +2021,9 @@
 
     async function logoutSession() {
       try {
-        await fetch(`${API_BASE}/auth/logout`, {
-          method: 'POST',
-          credentials: 'include'
-        });
+        await fetch(`${API_BASE}/auth/logout`, authFetchOptions({ method: 'POST' }));
       } catch (_) {}
+      clearStoredToken();
       window.location.replace('index.html');
     }
 
@@ -2191,13 +2205,13 @@
       document.getElementById('diagWear').innerText = `${payload.tool_wear} min (${Math.max(0, 100 - Math.round(payload.tool_wear / 2.5))}% Remaining Life)`;
 
       try {
-        const res = await fetch(`${API_BASE}/predict`, {
+        const res = await fetch(`${API_BASE}/predict`, authFetchOptions({
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          credentials: "include",
           body: JSON.stringify(payload)
-        });
+        }));
         if (res.status === 401) {
+          clearStoredToken();
           window.location.replace(`index.html?auth=required&next=${encodeURIComponent('app.html' + (window.location.hash || ''))}#authCard`);
           return;
         }

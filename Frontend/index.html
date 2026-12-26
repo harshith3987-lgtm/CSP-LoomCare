@@ -1695,9 +1695,29 @@
   </footer>
 
   <script>
+    const RENDER_API_URL = 'https://csp-loomcare.onrender.com';
     const API_BASE = (window.location.port === '5500' || window.location.protocol === 'file:')
       ? `http://${window.location.hostname === 'localhost' ? 'localhost' : '127.0.0.1'}:8000`
-      : window.location.origin;
+      : window.location.hostname.endsWith('.onrender.com')
+        ? window.location.origin
+        : RENDER_API_URL;
+    const TOKEN_KEY = 'loomcare_access_token';
+
+    function getStoredToken() {
+      try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (_) { return ''; }
+    }
+    function saveStoredToken(token) {
+      try { if (token) localStorage.setItem(TOKEN_KEY, token); } catch (_) {}
+    }
+    function clearStoredToken() {
+      try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
+    }
+    function authFetchOptions(extra = {}) {
+      const headers = Object.assign({}, extra.headers || {});
+      const tok = getStoredToken();
+      if (tok) headers['Authorization'] = `Bearer ${tok}`;
+      return Object.assign({}, extra, { credentials: 'include', headers });
+    }
 
     const params = new URLSearchParams(window.location.search);
     let authMode = params.get('mode') === 'signup' ? 'signup' : 'login';
@@ -1852,8 +1872,9 @@
 
     async function logoutSession() {
       try {
-        await fetch(`${API_BASE}/auth/logout`, { method: 'POST', credentials: 'include' });
+        await fetch(`${API_BASE}/auth/logout`, authFetchOptions({ method: 'POST' }));
       } catch (_) {}
+      clearStoredToken();
       renderSessionUI(null);
       clearAlert();
       showAlert('You have been signed out.', 'info');
@@ -1884,12 +1905,13 @@
 
     async function checkSession() {
       try {
-        const res = await fetch(`${API_BASE}/auth/me`, { credentials: 'include' });
+        const res = await fetch(`${API_BASE}/auth/me`, authFetchOptions());
         if (res.ok) {
           const data = await res.json();
           renderSessionUI(data.user);
           return;
         }
+        if (res.status === 401) clearStoredToken();
       } catch (_) {}
       renderSessionUI(null);
       if (params.get('auth') === 'required') {
@@ -1912,10 +1934,11 @@
           showAlert(data.detail || 'Google Sign-In failed. Please try again.');
           return;
         }
+        if (data.access_token) saveStoredToken(data.access_token);
         renderSessionUI(data.user);
         window.location.assign(getSafeNextUrl());
       } catch (_) {
-        showAlert('Could not reach the backend server on port 8000.');
+        showAlert('Could not reach the backend API.');
       }
     }
 
@@ -2008,10 +2031,11 @@
           showAlert(data.detail || 'Authentication failed. Please check your details.');
           return;
         }
+        if (data.access_token) saveStoredToken(data.access_token);
         renderSessionUI(data.user);
         window.location.assign(getSafeNextUrl());
       } catch (_) {
-        showAlert('Could not reach the backend server on port 8000.');
+        showAlert('Could not reach the backend API.');
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;

@@ -191,7 +191,11 @@ def signup(payload: SignupRequest, response: Response):
     row = create_local_user(email=email, full_name=full_name, password_hash=pw_hash)
     token = _create_access_token(row["id"], row["email"])
     _set_session_cookie(response, token)
-    return {"user": serialize_user_with_role(row), "message": "Account created successfully."}
+    return {
+        "user": serialize_user_with_role(row),
+        "access_token": token,
+        "message": "Account created successfully.",
+    }
 
 
 @router.post("/login")
@@ -216,7 +220,11 @@ def login(payload: LoginRequest, response: Response):
 
     token = _create_access_token(row["id"], row["email"])
     _set_session_cookie(response, token)
-    return {"user": serialize_user_with_role(row), "message": "Signed in successfully."}
+    return {
+        "user": serialize_user_with_role(row),
+        "access_token": token,
+        "message": "Signed in successfully.",
+    }
 
 
 @router.post("/google")
@@ -277,7 +285,11 @@ def google_auth(payload: GoogleAuthRequest, response: Response):
 
     token = _create_access_token(row["id"], row["email"])
     _set_session_cookie(response, token)
-    return {"user": serialize_user_with_role(row), "message": "Signed in with Google."}
+    return {
+        "user": serialize_user_with_role(row),
+        "access_token": token,
+        "message": "Signed in with Google.",
+    }
 
 
 @router.post("/logout")

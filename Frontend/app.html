@@ -1846,8 +1846,9 @@
 
   <!-- JAVASCRIPT APPLICATION CORE -->
   <script>
-    const API_HOST = window.location.hostname === 'localhost' ? 'localhost' : '127.0.0.1';
-    const API_BASE = `http://${API_HOST}:8000`;
+    const API_BASE = (window.location.port === '5500' || window.location.protocol === 'file:')
+      ? `http://${window.location.hostname === 'localhost' ? 'localhost' : '127.0.0.1'}:8000`
+      : window.location.origin;
 
     let currentAuthUser = null;
     let usersSearchTimer = null;

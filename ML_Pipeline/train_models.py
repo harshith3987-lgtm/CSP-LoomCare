@@ -6,12 +6,15 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
 
-# Flexible dataset location finder
+# Cross-platform dataset location finder
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 search_paths = [
     "predictive_maintenance_with_sensors.csv",
+    os.path.join(SCRIPT_DIR, "..", "Data", "predictive_maintenance_with_sensors.csv"),
+    os.path.join(SCRIPT_DIR, "..", "data", "predictive_maintenance_with_sensors.csv"),
+    os.path.join("Data", "predictive_maintenance_with_sensors.csv"),
     os.path.join("data", "predictive_maintenance_with_sensors.csv"),
-    os.path.join("..", "data", "predictive_maintenance_with_sensors.csv"),
-    "/content/predictive_maintenance_with_sensors.csv"
+    "/content/predictive_maintenance_with_sensors.csv",
 ]
 
 data_path = next((path for path in search_paths if os.path.exists(path)), None)
@@ -80,8 +83,8 @@ print(f"  Recall   : {recall_score(y_test, rf_preds) * 100:.2f}%")
 print(f"  F1-Score : {f1_score(y_test, rf_preds) * 100:.2f}%")
 print(f"  ROC-AUC  : {roc_auc_score(y_test, rf_probs) * 100:.2f}%")
 
-# Save model artifacts
-out_dir = "ml_pipeline" if os.path.exists("ml_pipeline") else "."
+# Save model artifacts next to this script
+out_dir = SCRIPT_DIR
 dt_out = os.path.join(out_dir, "decision_tree_loom.joblib")
 rf_out = os.path.join(out_dir, "random_forest_loom.joblib")
 

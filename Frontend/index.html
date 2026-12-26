@@ -1695,8 +1695,9 @@
   </footer>
 
   <script>
-    const API_HOST = window.location.hostname === 'localhost' ? 'localhost' : '127.0.0.1';
-    const API_BASE = `http://${API_HOST}:8000`;
+    const API_BASE = (window.location.port === '5500' || window.location.protocol === 'file:')
+      ? `http://${window.location.hostname === 'localhost' ? 'localhost' : '127.0.0.1'}:8000`
+      : window.location.origin;
 
     const params = new URLSearchParams(window.location.search);
     let authMode = params.get('mode') === 'signup' ? 'signup' : 'login';
@@ -1866,7 +1867,7 @@
       try {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 2500);
-        const res = await fetch(`${API_BASE}/`, { signal: controller.signal });
+        const res = await fetch(`${API_BASE}/health`, { signal: controller.signal });
         clearTimeout(timer);
         if (res.ok) {
           pill.classList.add('is-online');

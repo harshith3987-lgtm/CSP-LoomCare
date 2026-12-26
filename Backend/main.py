@@ -4,6 +4,7 @@ from typing import List, Optional
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 import numpy as np
 import pandas as pd
@@ -198,8 +199,9 @@ def evaluate_telemetry(payload: LoomTelemetry):
         "telemetry": payload.dict()
     }
 
-@app.get("/")
-def root():
+@app.get("/health")
+@app.head("/health")
+def health():
     return {
         "system": "Loom Health Monitor API",
         "status": "online",
@@ -233,3 +235,13 @@ def predict_fleet(looms: List[LoomTelemetry], current_user: dict = Depends(get_c
         },
         "fleet": results
     }
+
+# Serve Frontend static site (same-origin on Render & unified local mode)
+FRONTEND_DIR = os.path.normpath(os.path.join(CURRENT_DIR, "..", "Frontend"))
+if os.path.isdir(FRONTEND_DIR):
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+else:
+    @app.get("/")
+    @app.head("/")
+    def root_fallback():
+        return health()

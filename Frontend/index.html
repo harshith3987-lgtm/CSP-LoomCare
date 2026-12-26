@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoomCare | Intelligent Loom Maintenance Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <style>
+    /* ==========================================================================
+       LoomCare Unified Launch & Authentication Page
+       Tokens match app.html (oyster canvas, obsidian anchor, cobalt accent)
+       ========================================================================== */
+    :root {
+      --canvas: #f4f1ea;
+      --surface-tint: #ebe6dc;
+      --surface-card: #ffffff;
+      --input-bg: #f8f6f0;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --border: #e3ded5;
+      --border-strong: #d4cdc1;
+      --status-ok: #059669;
+      --status-ok-bg: #ecfdf5;
+      --status-ok-border: #a7f3d0;
+      --status-ok-text: #065f46;
+      --status-off: #b45309;
+      --danger: #be123c;
+      --danger-bg: #fff1f2;
+      --danger-border: #fecdd3;
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.07);
+      --shadow-hero: 0 18px 46px rgba(15, 23, 42, 0.11);
+      --max-w: 1220px;
+      --nav-h: 72px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      min-height: 100dvh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ==========================================================================
+       Header (single-line, 72px max height)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--nav-h);
+      background: rgba(244, 241, 234, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-btn);
+      background: var(--ink);
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+      outline: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .api-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: var(--radius-btn);
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .api-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-off);
+      flex-shrink: 0;
+    }
+
+    .api-pill.is-online .api-dot {
+      background: var(--status-ok);
+    }
+
+    .header-user {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 6px 5px 10px;
+      border-radius: var(--radius-btn);
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .header-user.is-visible {
+      display: inline-flex;
+    }
+
+    .user-avatar-sm {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .user-avatar-sm img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .header-user-name {
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-logout-sm {
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--ink-muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-logout-sm:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-btn);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease, color 160ms ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+    }
+
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: #faf9f6;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 13.5px;
+    }
+
+    .btn-lg {
+      padding: 13px 24px;
+      font-size: 15px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       Section 1: Integrated Hero + Authentication Workspace Entry
+       ========================================================================== */
+    .hero {
+      min-height: calc(100dvh - var(--nav-h));
+      display: flex;
+      align-items: center;
+      padding: 28px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.15rem, 3.6vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      max-width: 14ch;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 48ch;
+      margin-bottom: 4px;
+    }
+
+    .hero-media {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-tint);
+      box-shadow: var(--shadow-hero);
+      aspect-ratio: 16 / 9;
+      max-width: 600px;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Integrated Auth Card */
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      margin-left: auto;
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 28px 28px 24px;
+      box-shadow: var(--shadow-hero);
+      scroll-margin-top: 96px;
+      transition: box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .auth-card.is-highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.14), var(--shadow-hero);
+    }
+
+    .auth-card-head {
+      margin-bottom: 18px;
+    }
+
+    .auth-card-head h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .auth-card-head p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-tint);
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .auth-tab.active {
+      background: var(--surface-card);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .auth-alert {
+      display: none;
+      border-radius: var(--radius-btn);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      line-height: 1.45;
+      border: 1px solid transparent;
+    }
+
+    .auth-alert.show {
+      display: block;
+    }
+
+    .auth-alert.error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .auth-alert.success {
+      background: var(--status-ok-bg);
+      border-color: var(--status-ok-border);
+      color: var(--status-ok-text);
+    }
+
+    .auth-alert.info {
+      background: var(--accent-soft);
+      border-color: #bae6fd;
+      color: #075985;
+    }
+
+    .google-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    #googleBtnSlot {
+      min-height: 44px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .google-placeholder {
+      width: 100%;
+      height: 42px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-strong);
+      background: var(--input-bg);
+      color: var(--ink-subtle);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: not-allowed;
+    }
+
+    .google-hint {
+      font-size: 11px;
+      color: var(--ink-subtle);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .google-hint code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      background: var(--surface-tint);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-subtle);
+      margin-bottom: 14px;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .auth-field[hidden] {
+      display: none;
+    }
+
+    .auth-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .auth-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-strong);
+      background: var(--input-bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .auth-field input:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 9px;
+      border: none;
+      background: transparent;
+      color: var(--ink-subtle);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .pw-toggle:hover {
+      color: var(--ink);
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--ink-subtle);
+    }
+
+    .auth-submit {
+      width: 100%;
+      padding: 12px 18px;
+      margin-top: 4px;
+      border: none;
+      border-radius: var(--radius-btn);
+      background: var(--ink);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .auth-submit:hover {
+      background: #1e293b;
+    }
+
+    .auth-submit:active {
+      transform: scale(0.99);
+    }
+
+    .auth-submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .auth-trust-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--ink-subtle);
+    }
+
+    /* Signed-In Card State */
+    .signed-in-panel {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .signed-in-panel.is-visible {
+      display: flex;
+    }
+
+    .signed-in-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius-btn);
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+    }
+
+    .user-avatar-lg {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .user-avatar-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .signed-in-profile strong {
+      display: block;
+      font-size: 16px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .signed-in-profile span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      word-break: break-all;
+    }
+
+    .quick-routes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-route {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .quick-route span {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-subtle);
+    }
+
+    .quick-route:hover {
+      border-color: var(--accent);
+      background: #faf9f6;
+    }
+
+    /* ==========================================================================
+       Section 2: Metrics Strip
+       ========================================================================== */
+    .metrics-strip {
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      background: var(--surface-tint);
+      padding: 40px 0;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .metric-label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       Shared Section Styles
+       ========================================================================== */
+    .section {
+      padding: 92px 0;
+    }
+
+    .section-head {
+      max-width: 620px;
+      margin-bottom: 44px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 3vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       Section 3: Capabilities Bento Grid
+       ========================================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .bento-card {
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .bento-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .bento-card p {
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 52ch;
+    }
+
+    .bento-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      width: fit-content;
+    }
+
+    .bento-link:hover {
+      color: var(--accent-hover);
+    }
+
+    .bento-diagnostics {
+      grid-column: span 7;
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #f8fafc;
+    }
+
+    .bento-diagnostics p {
+      color: #cbd5e1;
+    }
+
+    .bento-diagnostics .bento-link {
+      color: #38bdf8;
+    }
+
+    .bento-diagnostics .bento-link:hover {
+      color: #7dd3fc;
+    }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .feature-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+
+    .bento-hardware {
+      grid-column: span 5;
+      background: var(--surface-card);
+      padding: 0;
+      overflow: hidden;
+      gap: 0;
+    }
+
+    .bento-hardware-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bento-hardware-body {
+      padding: 26px 28px 28px;
+    }
+
+    .bento-hardware-body p {
+      color: var(--ink-muted);
+    }
+
+    .bento-fleet {
+      grid-column: span 5;
+      background: var(--surface-card);
+      border-color: var(--border-strong);
+    }
+
+    .bento-fleet p {
+      color: var(--ink-muted);
+    }
+
+    .severity-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .sev-box {
+      border-radius: var(--radius-btn);
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      padding: 12px;
+    }
+
+    .sev-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin-bottom: 2px;
+    }
+
+    .sev-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bento-kinematics {
+      grid-column: span 7;
+      background: var(--surface-tint);
+      border-color: var(--border-strong);
+    }
+
+    .bento-kinematics p {
+      color: var(--ink-secondary);
+    }
+
+    .motion-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .motion-item {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: 14px 16px;
+    }
+
+    .motion-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .motion-item span {
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+
+    /* ==========================================================================
+       Section 4: Sensors Split Section
+       ========================================================================== */
+    .sensors-section {
+      border-top: 1px solid var(--border);
+    }
+
+    .sensors-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .sensors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .sensor-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+    }
+
+    .sensor-range {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .sensor-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .sensor-card p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       Section 5: Architecture Pipeline
+       ========================================================================== */
+    .architecture-section {
+      background: var(--surface-tint);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .pipeline-step {
+      padding-top: 20px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .pipeline-step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .pipeline-step h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .pipeline-step p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       Section 6: Closing CTA
+       ========================================================================== */
+    .cta-section {
+      padding: 84px 0;
+    }
+
+    .cta-panel {
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 52px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .cta-panel h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .cta-panel p {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 50ch;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-strong);
+      padding: 36px 0 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-meta {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .footer-meta strong {
+      color: var(--ink);
+    }
+
+    .footer-contact {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .footer-contact a:hover {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       Motion (motivated scroll reveal, honors prefers-reduced-motion)
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 540ms cubic-bezier(0.22, 1, 0.36, 1), transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-enter {
+      animation: heroRise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-enter-delay {
+      animation: heroRise 640ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes heroRise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .hero-enter, .hero-enter-delay {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+      }
+      .bento-card:hover, .btn:active, .auth-submit:active { transform: none; }
+    }
+
+    /* ==========================================================================
+       Responsive
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .sensors-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 36px 0 56px;
+      }
+
+      .hero-title {
+        max-width: 18ch;
+      }
+
+      .hero-media {
+        max-width: 100%;
+      }
+
+      .auth-card {
+        margin-left: 0;
+        max-width: 480px;
+      }
+
+      .bento-diagnostics,
+      .bento-hardware,
+      .bento-fleet,
+      .bento-kinematics {
+        grid-column: span 12;
+      }
+
+      .cta-panel {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .nav-links,
+      .api-pill,
+      .header-user-name {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .site-header.nav-open .nav-links {
+        display: flex;
+        position: absolute;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 12px 20px 20px;
+        background: var(--canvas);
+        border-bottom: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-card);
+      }
+
+      .site-header.nav-open .nav-links a {
+        display: block;
+        padding: 12px 0;
+        width: 100%;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .sensors-grid,
+      .pipeline-grid,
+      .motion-list,
+      .quick-routes {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-card {
+        padding: 24px 20px;
+      }
+
+      .auth-trust-row {
+        flex-wrap: wrap;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="LoomCare Home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">LoomCare</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#sensors">Sensors</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="api-pill" id="apiStatusPill" aria-live="polite">
+          <span class="api-dot" aria-hidden="true"></span>
+          <span id="apiStatusText">Checking API</span>
+        </div>
+
+        <div class="header-user" id="headerUser">
+          <span class="user-avatar-sm" id="headerAvatar">U</span>
+          <span class="header-user-name" id="headerUserName"></span>
+          <button type="button" class="btn-logout-sm" onclick="logoutSession()">Log Out</button>
+        </div>
+
+        <a href="#authCard" class="btn btn-primary btn-sm" id="headerPrimaryBtn">Open Platform</a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Integrated Authentication -->
+    <section class="hero" id="auth">
+      <div class="container hero-grid">
+        <div class="hero-copy hero-enter">
+          <p class="hero-eyebrow">AIoT Predictive Maintenance</p>
+          <h1 class="hero-title">Stop loom failures before the thread snaps.</h1>
+          <p class="hero-sub">
+            Real-time vibration, torque, and thermal monitoring powered by machine-learning classifiers for automated weaving lines.
+          </p>
+          <div class="hero-media">
+            <img
+              src="assets/hero-loom.jpg"
+              alt="Automated industrial weaving loom in a bright textile mill"
+              width="1200"
+              height="675"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+
+        <!-- Integrated Sign In / Create Account / Signed-In Card -->
+        <div class="auth-card hero-enter-delay" id="authCard">
+          <!-- Logged-Out Auth Forms -->
+          <div id="authFormsWrap">
+            <div class="auth-card-head">
+              <h2 id="authHeading">Sign in to LoomCare</h2>
+              <p id="authSub">Access predictive diagnostics and your fleet workspace.</p>
+            </div>
+
+            <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+              <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" onclick="switchAuthMode('login')">Sign In</button>
+              <button type="button" class="auth-tab" id="tabSignup" role="tab" aria-selected="false" onclick="switchAuthMode('signup')">Create Account</button>
+            </div>
+
+            <div id="alertBox" class="auth-alert" role="alert"></div>
+
+            <div class="google-wrap">
+              <div id="googleBtnSlot">
+                <div class="google-placeholder" aria-disabled="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#94a3b8" d="M21.35 11.1H12v2.9h5.35c-.23 1.4-1.6 4.1-5.35 4.1-3.22 0-5.85-2.66-5.85-5.95S8.78 6.2 12 6.2c1.83 0 3.06.78 3.76 1.45l2.56-2.46C16.68 3.66 14.55 2.75 12 2.75 6.89 2.75 2.75 6.89 2.75 12S6.89 21.25 12 21.25c5.35 0 8.9-3.76 8.9-9.05 0-.61-.07-1.08-.15-1.1z" />
+                  </svg>
+                  <span>Continue with Google</span>
+                </div>
+              </div>
+              <p class="google-hint" id="googleHint">Loading Google Sign-In...</p>
+            </div>
+
+            <div class="auth-divider">or continue with email</div>
+
+            <form id="authForm" novalidate>
+              <div class="auth-field" id="nameField" hidden>
+                <label for="fullName">Full name</label>
+                <input id="fullName" name="full_name" type="text" autocomplete="name" placeholder="Enter your full name" />
+              </div>
+
+              <div class="auth-field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="operator@company.com" required />
+              </div>
+
+              <div class="auth-field">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                  <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required style="padding-right: 58px;" />
+                  <button type="button" class="pw-toggle" id="pwToggle" onclick="togglePassword()">Show</button>
+                </div>
+                <span class="field-hint" id="passwordHint" hidden>Minimum 8 characters.</span>
+              </div>
+
+              <button type="submit" class="auth-submit" id="submitBtn">Sign In</button>
+            </form>
+
+            <div class="auth-trust-row">
+              <span>Argon2id</span>
+              <span>HttpOnly JWT</span>
+              <span>Google OAuth 2.0</span>
+            </div>
+          </div>
+
+          <!-- Logged-In Welcome Card -->
+          <div id="signedInPanel" class="signed-in-panel">
+            <div class="auth-card-head" style="margin-bottom: 0;">
+              <h2>Welcome back</h2>
+              <p>Your session is active. Choose where to go next.</p>
+            </div>
+
+            <div class="signed-in-profile">
+              <div class="user-avatar-lg" id="panelAvatar">U</div>
+              <div>
+                <strong id="panelUserName">Operator</strong>
+                <span id="panelUserEmail"></span>
+              </div>
+            </div>
+
+            <a href="app.html" class="btn btn-primary btn-lg" style="width: 100%;" id="panelOpenBtn">Open Platform</a>
+
+            <div class="quick-routes">
+              <a href="app.html#predictions" class="quick-route">
+                Run Predictions
+                <span>ML fault diagnostics</span>
+              </a>
+              <a href="app.html#dashboard" class="quick-route">
+                Fleet Dashboard
+                <span>Multi-loom monitoring</span>
+              </a>
+              <a href="app.html#about" class="quick-route">
+                About Loom
+                <span>Kinematics &amp; sensors</span>
+              </a>
+              <a href="app.html#help" class="quick-route">
+                Help &amp; Support
+                <span>SOP &amp; engineering desk</span>
+              </a>
+            </div>
+
+            <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="logoutSession()">Log Out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grounded Metrics Band -->
+    <section class="metrics-strip" aria-label="Platform metrics">
+      <div class="container metrics-grid reveal">
+        <div class="metric-item">
+          <span class="metric-value">10,000</span>
+          <span class="metric-label">Labeled telemetry records in training set</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">8</span>
+          <span class="metric-label">Physical sensor features analyzed per call</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">2</span>
+          <span class="metric-label">Active classifiers: Decision Tree and Random Forest</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">4</span>
+          <span class="metric-label">Core weaving motions visualized in real time</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities Bento Grid -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">One workspace for diagnostics, fleet monitoring, and training</h2>
+          <p class="section-desc">
+            Inspect individual machine readings against physics thresholds and ML probabilities, then track every active loom across the shop floor.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-diagnostics reveal">
+            <div>
+              <h3>Live Telemetry Diagnostics</h3>
+              <p>
+                Enter custom readings or trigger normal, warning, and failure benchmarks. LoomCare scores all eight operating signals and explains root-cause fault triggers in plain language.
+              </p>
+              <div class="feature-tags" aria-label="Monitored input features">
+                <span class="feature-tag">Air Temp</span>
+                <span class="feature-tag">Process Temp</span>
+                <span class="feature-tag">RPM</span>
+                <span class="feature-tag">Torque</span>
+                <span class="feature-tag">Tool Wear</span>
+                <span class="feature-tag">Current</span>
+                <span class="feature-tag">Power</span>
+                <span class="feature-tag">Vibration</span>
+              </div>
+            </div>
+            <a href="app.html#predictions" class="bento-link js-protected-link" data-target="app.html#predictions">Run diagnostics &rarr;</a>
+          </article>
+
+          <article class="bento-card bento-hardware reveal">
+            <img
+              src="assets/sensor-bearing.jpg"
+              alt="Industrial vibration sensor mounted onto a steel loom drive bearing housing"
+              class="bento-hardware-img"
+              loading="lazy"
+            />
+            <div class="bento-hardware-body">
+              <h3>Edge Sensor Ready</h3>
+              <p>
+                Mapped directly to MPU6050 vibration, DS18B20 temperature, IR tachometer, and INA219 current modules mounted on loom frames.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-fleet reveal">
+            <div>
+              <h3>Multi-Loom Fleet Oversight</h3>
+              <p>
+                Monitor healthy, warning, and critical units side by side, remove decommissioned lines, and register new loom nodes with custom baseline parameters.
+              </p>
+            </div>
+            <div class="severity-summary">
+              <div class="sev-box">
+                <div class="sev-label">Normal</div>
+                <div class="sev-value">&lt; 2.8 mm/s</div>
+              </div>
+              <div class="sev-box">
+                <div class="sev-label">Warning</div>
+                <div class="sev-value">2.8 to 4.4</div>
+              </div>
+              <div class="sev-box">
+                <div class="sev-label">Failure</div>
+                <div class="sev-value">&ge; 4.5 mm/s</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-kinematics reveal">
+            <div>
+              <h3>Synchronized Kinematics Lab</h3>
+              <p>
+                Mechanical animations scale directly to shaft RPM and fault severity so operators and students can link telemetry spikes to physical loom motion.
+              </p>
+            </div>
+            <div class="motion-list">
+              <div class="motion-item">
+                <strong>Shedding Motion</strong>
+                <span>Alternating heddle frames forming the warp shed</span>
+              </div>
+              <div class="motion-item">
+                <strong>Shuttle Picking</strong>
+                <span>Weft insertion carriage speed and trip response</span>
+              </div>
+              <div class="motion-item">
+                <strong>Beat-Up Comb</strong>
+                <span>Reed compression synchronized to each pick cycle</span>
+              </div>
+              <div class="motion-item">
+                <strong>Main Drive Rotor</strong>
+                <span>Torque load and motor heat buildup monitoring</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sensors Split Section -->
+    <section class="section sensors-section" id="sensors">
+      <div class="container sensors-layout">
+        <div class="reveal">
+          <h2 class="section-title">Grounded in standard shop-floor instrumentation</h2>
+          <p class="section-desc" style="margin-bottom: 24px;">
+            Each parameter in the diagnostic matrix corresponds to a physical sensor mounting location and target operating envelope.
+          </p>
+          <a href="app.html#about" class="bento-link js-protected-link" data-target="app.html#about">Read the full loom guide &rarr;</a>
+        </div>
+
+        <div class="sensors-grid reveal">
+          <div class="sensor-card">
+            <div class="sensor-range">1.2 to 2.2 mm/s</div>
+            <h3>MPU6050 Accelerometer</h3>
+            <p>Mounted on the mainshaft bearing housing and cast frame to catch harmonic vibration early.</p>
+          </div>
+          <div class="sensor-card">
+            <div class="sensor-range">305 to 310 K</div>
+            <h3>DS18B20 Digital Probe</h3>
+            <p>Tracks drive motor shell and reduction gearbox temperature against ambient mill air.</p>
+          </div>
+          <div class="sensor-card">
+            <div class="sensor-range">1,450 to 1,600 RPM</div>
+            <h3>IR Optocoupler Tachometer</h3>
+            <p>Reads main drive flywheel speed continuously to detect drag, slip, and stall events.</p>
+          </div>
+          <div class="sensor-card">
+            <div class="sensor-range">11.0 to 13.5 A</div>
+            <h3>INA219 Current Sensor</h3>
+            <p>Monitors current draw and motor power on the distribution rail for torque overload spikes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Pipeline -->
+    <section class="section architecture-section" id="architecture">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">From raw sensor readings to maintenance action</h2>
+          <p class="section-desc">
+            A compact local stack connects the web interface directly to the Python inference service with zero external cloud lock-in.
+          </p>
+        </div>
+
+        <div class="pipeline-grid reveal">
+          <div class="pipeline-step">
+            <div class="pipeline-step-num">STEP 01</div>
+            <h3>Telemetry Capture</h3>
+            <p>Eight physical signals enter from edge sensors or benchmark presets, covering temperature, speed, torque, wear, electrical load, and vibration.</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="pipeline-step-num">STEP 02</div>
+            <h3>FastAPI Inference</h3>
+            <p>The backend combines Decision Tree and Random Forest classifiers with explicit mechanical safety bounds on port 8000.</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="pipeline-step-num">STEP 03</div>
+            <h3>Operator Console</h3>
+            <p>Results surface immediately with severity status, health score, root-cause diagnostics, and prescriptive inspection guidance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Launch CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div>
+            <h2>Ready to inspect your weaving floor?</h2>
+            <p>Sign in above or launch the console directly to run live predictions, monitor your fleet, and review sensor envelopes.</p>
+          </div>
+          <a href="#authCard" class="btn btn-accent btn-lg" id="footerPrimaryBtn">Open Platform</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <strong>LoomCare</strong> &middot; Department of Computer Science &amp; Engineering<br />
+        Kalasalingam Academy of Research and Education
+      </div>
+      <div class="footer-contact">
+        <a href="mailto:harshith3987@gmail.com">harshith3987@gmail.com</a>
+        <a href="tel:+917993772673">+91 7993772673</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_HOST = window.location.hostname === 'localhost' ? 'localhost' : '127.0.0.1';
+    const API_BASE = `http://${API_HOST}:8000`;
+
+    const params = new URLSearchParams(window.location.search);
+    let authMode = params.get('mode') === 'signup' ? 'signup' : 'login';
+    let currentUser = null;
+    let googleClientIdCache = null;
+
+    function getSafeNextUrl() {
+      const raw = params.get('next') || 'app.html';
+      if (/^app\.html(#[a-z]+)?$/i.test(raw)) return raw;
+      return 'app.html';
+    }
+
+    // Mobile nav toggle
+    const siteHeader = document.getElementById('siteHeader');
+    const menuToggle = document.getElementById('menuToggle');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = siteHeader.classList.toggle('nav-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+    document.querySelectorAll('.nav-links a').forEach((link) => {
+      link.addEventListener('click', () => {
+        siteHeader.classList.remove('nav-open');
+        if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    function focusAuthCard(targetNext) {
+      if (targetNext && /^app\.html(#[a-z]+)?$/i.test(targetNext)) {
+        const u = new URL(window.location.href);
+        u.searchParams.set('next', targetNext);
+        history.replaceState(null, '', u.toString());
+        params.set('next', targetNext);
+      }
+      const card = document.getElementById('authCard');
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('is-highlighted');
+      setTimeout(() => card.classList.remove('is-highlighted'), 1600);
+      const emailInput = document.getElementById('email');
+      if (emailInput && !currentUser) setTimeout(() => emailInput.focus({ preventScroll: true }), 350);
+    }
+
+    function showAlert(message, type = 'error') {
+      const box = document.getElementById('alertBox');
+      box.textContent = message;
+      box.className = `auth-alert show ${type}`;
+    }
+
+    function clearAlert() {
+      const box = document.getElementById('alertBox');
+      box.textContent = '';
+      box.className = 'auth-alert';
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      clearAlert();
+      const isSignup = mode === 'signup';
+      document.getElementById('tabLogin').classList.toggle('active', !isSignup);
+      document.getElementById('tabLogin').setAttribute('aria-selected', String(!isSignup));
+      document.getElementById('tabSignup').classList.toggle('active', isSignup);
+      document.getElementById('tabSignup').setAttribute('aria-selected', String(isSignup));
+      document.getElementById('nameField').hidden = !isSignup;
+      document.getElementById('passwordHint').hidden = !isSignup;
+      document.getElementById('password').setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
+      document.getElementById('authHeading').textContent = isSignup ? 'Create your account' : 'Sign in to LoomCare';
+      document.getElementById('authSub').textContent = isSignup
+        ? 'Start monitoring weaving lines with your personal login.'
+        : 'Access predictive diagnostics and your fleet workspace.';
+      document.getElementById('submitBtn').textContent = isSignup ? 'Create Account' : 'Sign In';
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('password');
+      const btn = document.getElementById('pwToggle');
+      const reveal = input.type === 'password';
+      input.type = reveal ? 'text' : 'password';
+      btn.textContent = reveal ? 'Hide' : 'Show';
+    }
+
+    function setAvatar(el, user) {
+      if (!el) return;
+      if (user.avatar_url) {
+        const img = document.createElement('img');
+        img.src = user.avatar_url;
+        img.alt = '';
+        img.referrerPolicy = 'no-referrer';
+        el.innerHTML = '';
+        el.appendChild(img);
+      } else {
+        const initial = (user.full_name || user.email || 'U').trim().charAt(0).toUpperCase();
+        el.textContent = initial;
+      }
+    }
+
+    function renderSessionUI(user) {
+      currentUser = user;
+      const formsWrap = document.getElementById('authFormsWrap');
+      const panel = document.getElementById('signedInPanel');
+      const headerUser = document.getElementById('headerUser');
+      const headerBtn = document.getElementById('headerPrimaryBtn');
+      const footerBtn = document.getElementById('footerPrimaryBtn');
+
+      if (user) {
+        formsWrap.hidden = true;
+        panel.classList.add('is-visible');
+        document.getElementById('panelUserName').textContent = user.full_name || user.email;
+        document.getElementById('panelUserEmail').textContent = user.email;
+        setAvatar(document.getElementById('panelAvatar'), user);
+        document.getElementById('panelOpenBtn').setAttribute('href', getSafeNextUrl());
+
+        headerUser.classList.add('is-visible');
+        document.getElementById('headerUserName').textContent = user.full_name || user.email;
+        setAvatar(document.getElementById('headerAvatar'), user);
+
+        headerBtn.setAttribute('href', 'app.html');
+        footerBtn.setAttribute('href', 'app.html');
+      } else {
+        formsWrap.hidden = false;
+        panel.classList.remove('is-visible');
+        headerUser.classList.remove('is-visible');
+        headerBtn.setAttribute('href', '#authCard');
+        footerBtn.setAttribute('href', '#authCard');
+      }
+    }
+
+    // Intercept protected links gracefully when signed out
+    document.querySelectorAll('.js-protected-link').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (!currentUser) {
+          event.preventDefault();
+          showAlert('Sign in or create an account to open the workspace.', 'info');
+          focusAuthCard(link.dataset.target || 'app.html');
+        }
+      });
+    });
+
+    document.getElementById('headerPrimaryBtn').addEventListener('click', (event) => {
+      if (!currentUser) {
+        event.preventDefault();
+        focusAuthCard('app.html');
+      }
+    });
+
+    document.getElementById('footerPrimaryBtn').addEventListener('click', (event) => {
+      if (!currentUser) {
+        event.preventDefault();
+        focusAuthCard('app.html');
+      }
+    });
+
+    async function logoutSession() {
+      try {
+        await fetch(`${API_BASE}/auth/logout`, { method: 'POST', credentials: 'include' });
+      } catch (_) {}
+      renderSessionUI(null);
+      clearAlert();
+      showAlert('You have been signed out.', 'info');
+      if (googleClientIdCache) renderGoogleButton(googleClientIdCache);
+    }
+
+    async function checkApiHealth() {
+      const pill = document.getElementById('apiStatusPill');
+      const text = document.getElementById('apiStatusText');
+      if (!pill || !text) return;
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 2500);
+        const res = await fetch(`${API_BASE}/`, { signal: controller.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          pill.classList.add('is-online');
+          text.textContent = 'API online';
+        } else {
+          pill.classList.remove('is-online');
+          text.textContent = 'API degraded';
+        }
+      } catch {
+        pill.classList.remove('is-online');
+        text.textContent = 'API offline';
+      }
+    }
+
+    async function checkSession() {
+      try {
+        const res = await fetch(`${API_BASE}/auth/me`, { credentials: 'include' });
+        if (res.ok) {
+          const data = await res.json();
+          renderSessionUI(data.user);
+          return;
+        }
+      } catch (_) {}
+      renderSessionUI(null);
+      if (params.get('auth') === 'required') {
+        showAlert('Please sign in to access the LoomCare workspace.', 'info');
+        focusAuthCard(params.get('next'));
+      }
+    }
+
+    async function handleGoogleCredential(response) {
+      clearAlert();
+      try {
+        const res = await fetch(`${API_BASE}/auth/google`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ credential: response.credential })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showAlert(data.detail || 'Google Sign-In failed. Please try again.');
+          return;
+        }
+        renderSessionUI(data.user);
+        window.location.assign(getSafeNextUrl());
+      } catch (_) {
+        showAlert('Could not reach the backend server on port 8000.');
+      }
+    }
+
+    function renderGoogleButton(clientId) {
+      const slot = document.getElementById('googleBtnSlot');
+      const hint = document.getElementById('googleHint');
+      if (!slot) return;
+      if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+        setTimeout(() => renderGoogleButton(clientId), 200);
+        return;
+      }
+      const btnWidth = Math.min(368, Math.max(240, Math.floor(slot.clientWidth || 340)));
+      slot.innerHTML = '';
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        callback: handleGoogleCredential,
+        ux_mode: 'popup'
+      });
+      window.google.accounts.id.renderButton(slot, {
+        theme: 'outline',
+        size: 'large',
+        width: btnWidth,
+        text: 'continue_with',
+        shape: 'rectangular'
+      });
+      hint.textContent = 'Works for both new sign-ups and returning logins.';
+    }
+
+    async function initGoogleConfig() {
+      const hint = document.getElementById('googleHint');
+      try {
+        const res = await fetch(`${API_BASE}/auth/config`);
+        if (!res.ok) throw new Error('config failed');
+        const cfg = await res.json();
+        if (cfg.google_enabled && cfg.google_client_id) {
+          googleClientIdCache = cfg.google_client_id;
+          renderGoogleButton(cfg.google_client_id);
+        } else {
+          hint.innerHTML = 'Add <code>GOOGLE_CLIENT_ID</code> to <code>Backend/.env</code> to enable Google Sign-In.';
+        }
+      } catch (_) {
+        hint.textContent = 'Start FastAPI on port 8000 to sign in.';
+      }
+    }
+
+    document.getElementById('authForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearAlert();
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (authMode === 'signup' && fullName.length < 2) {
+        showAlert('Please enter your full name (at least 2 characters).');
+        return;
+      }
+      if (!email || !email.includes('@')) {
+        showAlert('Please enter a valid email address.');
+        return;
+      }
+      if (authMode === 'signup' && password.length < 8) {
+        showAlert('Password must be at least 8 characters long.');
+        return;
+      }
+      if (!password) {
+        showAlert('Please enter your password.');
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitBtn');
+      const originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = authMode === 'signup' ? 'Creating account...' : 'Signing in...';
+
+      try {
+        const endpoint = authMode === 'signup' ? '/auth/signup' : '/auth/login';
+        const body = authMode === 'signup'
+          ? { full_name: fullName, email, password }
+          : { email, password };
+
+        const res = await fetch(`${API_BASE}${endpoint}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showAlert(data.detail || 'Authentication failed. Please check your details.');
+          return;
+        }
+        renderSessionUI(data.user);
+        window.location.assign(getSafeNextUrl());
+      } catch (_) {
+        showAlert('Could not reach the backend server on port 8000.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    });
+
+    // Scroll reveal using IntersectionObserver
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealEls = document.querySelectorAll('.reveal');
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: '0px 0px -32px 0px' }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    }
+
+    switchAuthMode(authMode);
+    checkApiHealth();
+    checkSession();
+    initGoogleConfig();
+  </script>
+</body>
+</html>

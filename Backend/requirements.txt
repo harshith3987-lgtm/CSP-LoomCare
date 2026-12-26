@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+scikit-learn
+joblib
+numpy
+pandas
+pydantic
+pwdlib[argon2]
+PyJWT
+google-auth
+requests
+python-dotenv

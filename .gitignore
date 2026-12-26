@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+Backend/.env
+Backend/loomcare.db
+Backend/*.db-wal
+Backend/*.db-shm
+Backend/*.db-journal
+*.log
+.DS_Store
+Thumbs.db

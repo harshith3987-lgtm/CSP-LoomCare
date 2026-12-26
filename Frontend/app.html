@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoomCare™ · Intelligent Loom Maintenance Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. REFINED TWO-TONE INDUSTRIAL PALETTE (WARM OYSTER BEIGE & DEEP OBSIDIAN)
+       ========================================================================== */
+    :root {
+      /* Primary Architectural Two-Tone */
+      --canvas-beige: #f4f1ea;        /* Warm oyster / sand structural backdrop */
+      --panel-beige: #ebe6dc;         /* Subtle tone-on-tone sidebar and header surface */
+      --card-white: #ffffff;          /* Clean white workspace surfaces */
+      --card-hover: #faf9f6;
+      --input-bg: #f8f6f0;            /* Soft warm tinted inputs */
+
+      --obsidian-dark: #0f172a;       /* Deep industrial slate contrast anchor */
+      --obsidian-subtle: #1e293b;
+      --obsidian-muted: #334155;
+
+      /* Structural Warm Borders */
+      --border-subtle: #e3ded5;
+      --border-medium: #d4cdc1;
+      --border-focus: #0284c7;
+
+      /* High-Precision Semantic Indicators */
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #065f46;
+
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+
+      --rose: #e11d48;
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --rose-text: #9f1239;
+
+      --cobalt: #0284c7;
+      --cobalt-soft: #e0f2fe;
+      --cobalt-border: #bae6fd;
+
+      /* Typography Tokens */
+      --text-main: #0f172a;
+      --text-dim: #475569;
+      --text-muted: #64748b;
+      --text-faint: #94a3b8;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--canvas-beige);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Custom Technical Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--canvas-beige); }
+    ::-webkit-scrollbar-thumb { background: var(--border-medium); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--obsidian-muted); }
+
+    /* ==========================================================================
+       2. TOP NAVIGATION HEADER
+       ========================================================================== */
+    header.top-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 36px;
+      height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sidebar-toggle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-medium);
+      background: var(--card-white);
+      color: var(--obsidian-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .mobile-menu-trigger {
+      display: none;
+    }
+    .sidebar-toggle-btn:hover {
+      background: #e7e1d6;
+      border-color: var(--obsidian-muted);
+    }
+    .sidebar-toggle-btn:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+    .sidebar-toggle-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+    .brand-avatar {
+      width: 40px;
+      height: 40px;
+      background: var(--obsidian-dark);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 19px;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+    }
+    .brand-text h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--obsidian-dark);
+      letter-spacing: -0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border: 1px solid var(--cobalt-border);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .brand-text p {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.2px;
+    }
+
+    .telemetry-status-hub {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--obsidian-subtle);
+      background: var(--input-bg);
+      border: 1px solid var(--border-medium);
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(5, 150, 105, 0.4);
+      animation: heartPulse 1.8s infinite;
+    }
+    @keyframes heartPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* ==========================================================================
+       3. APPLICATION TWO-TONE SHELL (SIDEBAR & VIEWPORT)
+       ========================================================================== */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      flex: 1;
+      min-height: calc(100vh - 72px);
+      transition: grid-template-columns 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .app-shell.sidebar-collapsed {
+      grid-template-columns: 74px minmax(0, 1fr);
+    }
+
+    /* Left Sidebar */
+    aside.sidebar {
+      position: sticky;
+      top: 72px;
+      height: calc(100vh - 72px);
+      background: var(--panel-beige);
+      border-right: 1px solid var(--border-subtle);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      z-index: 90;
+      transition: width 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), padding 0.22s ease;
+    }
+    .sidebar-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 2px 10px 8px;
+      min-height: 36px;
+    }
+    .nav-header-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .nav-btn {
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.18s ease;
+      text-align: left;
+      width: 100%;
+      white-space: nowrap;
+    }
+    .nav-btn span.nav-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.14s ease;
+    }
+    .nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+    .nav-btn:hover { background: #dfd9ce; color: var(--obsidian-dark); }
+    .nav-btn.active {
+      color: #ffffff;
+      background: var(--obsidian-dark);
+      border-color: var(--obsidian-dark);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .nav-btn.active svg { stroke: #38bdf8; }
+
+    /* Collapsed desktop icon rail */
+    .app-shell.sidebar-collapsed aside.sidebar {
+      padding: 20px 10px;
+      align-items: center;
+    }
+    .app-shell.sidebar-collapsed .sidebar-top-row {
+      margin: 0 0 10px;
+      justify-content: center;
+      width: 100%;
+    }
+    .app-shell.sidebar-collapsed .sidebar-toggle-btn {
+      width: 48px;
+      height: 40px;
+    }
+    .app-shell.sidebar-collapsed .nav-header-lbl,
+    .app-shell.sidebar-collapsed .nav-btn span.nav-label,
+    .app-shell.sidebar-collapsed .sidebar-footer-note {
+      display: none;
+    }
+    .app-shell.sidebar-collapsed .nav-btn {
+      justify-content: center;
+      padding: 12px;
+      width: 48px;
+      height: 48px;
+    }
+    .sidebar-footer-note {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border-medium);
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      white-space: normal;
+    }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 72px 0 0 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 85;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    /* Content Viewport */
+    main.viewport {
+      padding: 32px 40px;
+      overflow-y: auto;
+      min-width: 0;
+      background: var(--canvas-beige);
+    }
+
+    /* Admin Users Tab */
+    .users-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .users-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 240px;
+      max-width: 420px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-medium);
+      border-radius: 9px;
+      padding: 8px 12px;
+    }
+    .users-search-wrap:focus-within {
+      border-color: var(--cobalt);
+      background: var(--card-white);
+    }
+    .users-search-wrap input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--obsidian-dark);
+    }
+    .users-alert {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .users-alert.show { display: block; }
+    .users-alert.error { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .users-alert.success { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text); }
+    .users-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .users-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .users-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-medium);
+      white-space: nowrap;
+    }
+    .users-table td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+      color: var(--text-main);
+    }
+    .users-table tr:last-child td { border-bottom: none; }
+    .user-cell-flex {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .user-row-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--obsidian-dark);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .user-row-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .provider-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1px solid var(--border-medium);
+      background: var(--input-bg);
+      color: var(--obsidian-subtle);
+    }
+    .provider-pill.google {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt);
+    }
+    .provider-pill.both {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+    .admin-role-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--obsidian-dark);
+      color: #38bdf8;
+      margin-left: 6px;
+    }
+    .btn-delete-user {
+      border: 1px solid var(--rose-border);
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-delete-user:hover {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+    .btn-self-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--input-bg);
+      border: 1px solid var(--border-medium);
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+
+    @media (max-width: 960px) {
+      header.top-navbar { padding: 0 18px; }
+      .mobile-menu-trigger { display: inline-flex; }
+      .app-shell,
+      .app-shell.sidebar-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      aside.sidebar,
+      .app-shell.sidebar-collapsed aside.sidebar {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        width: 260px;
+        height: calc(100vh - 72px);
+        padding: 20px 14px;
+        align-items: stretch;
+        transform: translateX(-100%);
+        box-shadow: var(--shadow-lg);
+      }
+      aside.sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .app-shell.sidebar-collapsed .nav-header-lbl,
+      .app-shell.sidebar-collapsed .nav-btn span.nav-label,
+      .app-shell.sidebar-collapsed .sidebar-footer-note {
+        display: initial;
+      }
+      .app-shell.sidebar-collapsed .sidebar-top-row {
+        justify-content: space-between;
+        margin: 4px 4px 8px 10px;
+      }
+      .app-shell.sidebar-collapsed .nav-btn {
+        justify-content: flex-start;
+        padding: 11px 14px;
+        width: 100%;
+        height: auto;
+      }
+      main.viewport { padding: 24px 18px; }
+    }
+    .tab-content { display: none; animation: fadeIn 0.25s ease-in-out; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-head {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .page-head h2 { font-size: 22px; font-weight: 800; color: var(--obsidian-dark); letter-spacing: -0.4px; }
+    .page-head p { font-size: 13px; color: var(--text-dim); margin-top: 3px; }
+
+    /* Reusable White Cards */
+    .card {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .card-header-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--obsidian-muted);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .card-header-title svg { width: 17px; height: 17px; stroke: var(--cobalt); }
+
+    /* ==========================================================================
+       4. TAB 1: RUN PREDICTIONS (BENCHMARKS & LIVE INFERENCE)
+       ========================================================================== */
+    .pred-layout {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Preset Toolbar */
+    .preset-toolbar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn-mode {
+      background: var(--input-bg);
+      border: 1px solid var(--border-medium);
+      color: var(--text-dim);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-mode:hover { border-color: var(--obsidian-muted); color: var(--obsidian-dark); }
+    .btn-mode.active-mode {
+      color: #ffffff;
+      background: var(--obsidian-dark);
+      border-color: var(--obsidian-dark);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+    .btn-mode.mode-normal.active-mode { background: var(--emerald); border-color: var(--emerald); }
+    .btn-mode.mode-warning.active-mode { background: var(--amber); border-color: var(--amber); }
+    .btn-mode.mode-failure.active-mode { background: var(--rose); border-color: var(--rose); }
+
+    /* Telemetry Input Tiles */
+    .input-grid-8 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .input-tile {
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .input-tile:focus-within {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+      background: #ffffff;
+    }
+    .input-tile-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .input-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .input-bound-hint {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .input-val-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .input-val-row input {
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--obsidian-dark);
+      width: 75%;
+    }
+    .input-val-row .unit-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* 4 Synchronized Kinematics Simulators */
+    .sim-strip-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--obsidian-muted);
+      margin: 18px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .quad-sim-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .quad-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+    .quad-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .quad-head span:last-child {
+      color: var(--cobalt);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+    }
+    .quad-stage {
+      height: 86px;
+      background: #ffffff;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-medium);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mechanical Motion Graphics */
+    .harness-holder { display: flex; gap: 20px; align-items: center; }
+    .harness-bar {
+      width: 14px;
+      height: 56px;
+      border: 2px solid var(--obsidian-dark);
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.08);
+      transition: border-color 0.3s;
+    }
+    .h-up { animation: harnessUp 1.1s infinite ease-in-out alternate; }
+    .h-down { animation: harnessDown 1.1s infinite ease-in-out alternate; }
+    @keyframes harnessUp { 0% { transform: translateY(-12px); } 100% { transform: translateY(12px); } }
+    @keyframes harnessDown { 0% { transform: translateY(12px); } 100% { transform: translateY(-12px); } }
+
+    .yarn-track-line { width: 90%; height: 2px; background: var(--border-medium); position: relative; }
+    .shuttle-carriage {
+      width: 32px;
+      height: 12px;
+      background: var(--obsidian-dark);
+      border-radius: 4px;
+      position: absolute;
+      top: -5px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+      animation: shuttleRace 1.1s infinite ease-in-out alternate;
+      transition: background 0.3s;
+    }
+    @keyframes shuttleRace { 0% { left: 5%; } 100% { left: 82%; } }
+
+    .reed-comb-rod {
+      width: 7px;
+      height: 58px;
+      background: var(--obsidian-muted);
+      border-radius: 3px;
+      transform-origin: bottom center;
+      animation: reedStrike 1.1s infinite ease-in-out;
+    }
+    .woven-cloth-block {
+      position: absolute;
+      right: 22px;
+      width: 22px;
+      height: 56px;
+      background: repeating-linear-gradient(45deg, #e2e8f0, #e2e8f0 4px, #cbd5e1 4px, #cbd5e1 8px);
+      border-radius: 4px;
+    }
+    @keyframes reedStrike { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-22deg); } }
+
+    .motor-drive-ring {
+      width: 50px;
+      height: 50px;
+      border: 3px dashed var(--obsidian-dark);
+      border-radius: 50%;
+      animation: driveSpin 1.8s linear infinite;
+      position: relative;
+    }
+    .motor-inner-hub {
+      width: 12px;
+      height: 12px;
+      background: var(--cobalt);
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    @keyframes driveSpin { 100% { transform: rotate(360deg); } }
+
+    .btn-run-cta {
+      width: 100%;
+      background: var(--obsidian-dark);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 15px;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+    .btn-run-cta:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+    }
+    .btn-run-cta svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+    /* Diagnostic Analysis Right Column */
+    .state-banner {
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+    .state-banner.IDLE { background: var(--input-bg); border-color: var(--border-medium); color: var(--text-dim); }
+    .state-banner.NORMAL { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text); }
+    .state-banner.WARNING { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .state-banner.FAILURE { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+
+    .badge-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .badge-pill.IDLE { background: var(--input-bg); color: var(--text-muted); border: 1px solid var(--border-medium); }
+    .badge-pill.NORMAL { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .badge-pill.WARNING { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-pill.FAILURE { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+
+    .rf-gauge-panel {
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .gauge-pct {
+      font-size: 38px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--obsidian-dark);
+      margin-top: 4px;
+    }
+    .track-bar-shell {
+      width: 100%;
+      height: 9px;
+      background: var(--border-subtle);
+      border-radius: 5px;
+      overflow: hidden;
+      margin: 12px 0 8px;
+    }
+    .track-fill-line { height: 100%; width: 4.1%; transition: width 0.4s ease, background 0.4s; background: var(--emerald); }
+
+    .breakdown-table {
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px;
+    }
+    .breakdown-row:last-child { border-bottom: none; }
+    .breakdown-lbl { color: var(--text-dim); }
+    .breakdown-val { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--obsidian-dark); }
+
+    .prescriptive-box {
+      background: var(--input-bg);
+      border-left: 4px solid var(--cobalt);
+      padding: 16px 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       5. TAB 2: FLEET DASHBOARD (KPI ROW + MULTI-LOOM GRID)
+       ========================================================================== */
+    .kpi-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-tile {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-title {
+      font-size: 11px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .kpi-num {
+      font-size: 32px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      margin: 6px 0 2px;
+    }
+    .kpi-sub { font-size: 12.5px; color: var(--text-dim); }
+
+    .fleet-deck-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .fleet-deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .loom-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .loom-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .loom-card.NORMAL { border-top: 4px solid var(--emerald); }
+    .loom-card.WARNING { border-top: 4px solid var(--amber); }
+    .loom-card.FAILURE { border-top: 4px solid var(--rose); }
+
+    .card-top-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+    .card-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-trash-loom {
+      background: transparent;
+      border: 1px solid rgba(225, 29, 72, 0.25);
+      color: var(--rose);
+      border-radius: 6px;
+      padding: 4px 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s;
+    }
+    .btn-trash-loom svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+    .btn-trash-loom:hover { background: var(--rose); color: #ffffff; }
+
+    .fleet-sim-viewport {
+      height: 104px;
+      background: var(--input-bg);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      margin: 10px 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fleet-sim-viewport svg { width: 100%; height: 100%; }
+
+    .case-scenario-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--obsidian-muted);
+      background: var(--border-subtle);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 4px;
+      display: inline-block;
+    }
+
+    .tele-chips-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 10px 0 8px;
+    }
+    .chip-item {
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 6px 2px;
+      text-align: center;
+    }
+    .chip-item-lbl { font-size: 8.5px; font-weight: 800; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+    .chip-item-val { font-size: 11.5px; font-weight: 700; color: var(--obsidian-dark); font-family: 'JetBrains Mono', monospace; margin-top: 1px; }
+
+    /* ==========================================================================
+       6. TAB 3: ABOUT LOOM (DOMAIN REFERENCE & KINEMATICS LAB)
+       ========================================================================== */
+    .about-article { line-height: 1.75; font-size: 14.5px; }
+    .about-article h2 { font-size: 22px; color: var(--obsidian-dark); margin-bottom: 12px; font-weight: 800; }
+    .info-callout {
+      background: var(--input-bg);
+      border-left: 4px solid var(--obsidian-dark);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin-bottom: 26px;
+      color: var(--obsidian-subtle);
+      font-size: 14px;
+    }
+
+    .section-headline {
+      font-size: 16px;
+      color: var(--obsidian-dark);
+      margin: 28px 0 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .section-headline svg { width: 18px; height: 18px; stroke: var(--cobalt); }
+
+    .sim-lab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .sim-lab-card {
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .sim-lab-card h4 {
+      font-size: 15px;
+      color: var(--obsidian-dark);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sim-lab-card h4 span {
+      color: var(--cobalt);
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .sim-lab-stage {
+      height: 110px;
+      background: #ffffff;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sim-lab-stage svg { width: 100%; height: 100%; }
+    .sim-lab-card p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+    .condition-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .condition-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .condition-box.c-normal { border-top: 4px solid var(--emerald); }
+    .condition-box.c-warning { border-top: 4px solid var(--amber); }
+    .condition-box.c-failure { border-top: 4px solid var(--rose); }
+    .condition-box h5 { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+    .condition-box p { font-size: 12.5px; color: var(--text-dim); line-height: 1.6; }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 24px;
+      font-size: 13.5px;
+    }
+    .spec-table th, .spec-table td {
+      border: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      text-align: left;
+    }
+    .spec-table th {
+      background: var(--panel-beige);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--obsidian-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* ==========================================================================
+       7. TAB 4: HELP & SUPPORT (ENGINEERING DESK)
+       ========================================================================== */
+    .support-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .support-box {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+    .contact-strip-lbl {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+    }
+    .contact-strip-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--obsidian-dark);
+      margin-top: 2px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .btn-action-outline {
+      background: #ffffff;
+      border: 1px solid var(--border-medium);
+      color: var(--obsidian-dark);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s;
+    }
+    .btn-action-outline:hover { background: var(--obsidian-dark); color: #ffffff; border-color: var(--obsidian-dark); }
+
+    /* Modal Architecture */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-container {
+      background: #ffffff;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      width: 480px;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP TWO-TONE BRAND BAR -->
+  <header class="top-navbar">
+    <div class="brand-left">
+      <button type="button" class="sidebar-toggle-btn mobile-menu-trigger" onclick="toggleAppSidebar()" title="Open Operations Menu" aria-label="Open Operations Menu">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <a href="index.html" class="brand-wrap" title="Back to LoomCare launch page">
+        <div class="brand-avatar">L</div>
+        <div class="brand-text">
+          <h1>LoomCare™ <span class="brand-badge">AIoT CORE</span></h1>
+          <p>Intelligent Loom Maintenance Platform</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="telemetry-status-hub">
+      <div id="userChip" style="display: none; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 600; color: var(--obsidian-dark); background: var(--input-bg); border: 1px solid var(--border-medium); padding: 5px 10px 5px 12px; border-radius: 8px;">
+        <span id="userDisplayName" style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
+        <button type="button" onclick="logoutSession()" style="border: 1px solid var(--border-medium); background: var(--card-white); color: var(--text-dim); font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 6px; cursor: pointer;">Log Out</button>
+      </div>
+      <a href="index.html" style="font-size: 12.5px; font-weight: 600; color: var(--text-dim); text-decoration: none; padding: 7px 14px; border: 1px solid var(--border-medium); border-radius: 8px; background: var(--card-white);">Launch Page</a>
+      <div class="status-indicator">
+        <div class="pulse-dot"></div>
+        <span>FASTAPI ONLINE: PORT 8000</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- TWO-TONE APPLICATION SHELL -->
+  <div class="app-shell" id="appShell">
+    
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside class="sidebar" id="appSidebar" aria-label="Operations Menu">
+      <div class="sidebar-top-row">
+        <div class="nav-header-lbl">Operations Menu</div>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleAppSidebar()" title="Toggle Operations Menu Sidebar" aria-label="Toggle Operations Menu Sidebar" aria-expanded="true" aria-controls="appSidebar">
+          <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+      
+      <button class="nav-btn active" title="Run Predictions" onclick="switchTab('predictions', this)">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span class="nav-label">Run Predictions</span>
+      </button>
+
+      <button class="nav-btn" title="Fleet Dashboard" onclick="switchTab('dashboard', this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span class="nav-label">Fleet Dashboard</span>
+      </button>
+
+      <button class="nav-btn" title="About Loom" onclick="switchTab('about', this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span class="nav-label">About Loom</span>
+      </button>
+
+      <button class="nav-btn" title="Help & Support" onclick="switchTab('help', this)">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="nav-label">Help & Support</span>
+      </button>
+
+      <button class="nav-btn" id="navUsersBtn" title="Users (Admin)" onclick="switchTab('users', this)" style="display: none;">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="nav-label">Users (Admin)</span>
+      </button>
+
+      <div class="sidebar-footer-note">
+        LoomCare Console<br/>FastAPI endpoint: port 8000
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeMobileAppSidebar()"></div>
+
+    <!-- MAIN VIEWPORT -->
+    <main class="viewport">
+
+      <!-- ====================================================================
+           TAB 1: RUN PREDICTIONS
+           ==================================================================== -->
+      <section id="tab-predictions" class="tab-content active">
+        <div class="page-head">
+          <div>
+            <h2>Loom Telemetry & Inference Diagnostic Matrix</h2>
+            <p>Real-time edge sensor input parameters and physical subsystem simulation.</p>
+          </div>
+        </div>
+
+        <div class="pred-layout">
+          <!-- Left Column: Inputs & Kinematics -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-header-title">
+                <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                Input Modes & Sensor Parameters
+              </span>
+              
+              <!-- 4 Modes: Custom Run + 3 Reference Benchmarks -->
+              <div class="preset-toolbar">
+                <button id="btnModeRun" class="btn-mode active-mode" onclick="setMode('run')">
+                  <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" fill="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  Run (Custom)
+                </button>
+                <button id="btnModeNormal" class="btn-mode mode-normal" onclick="setMode('normal')">Normal</button>
+                <button id="btnModeWarning" class="btn-mode mode-warning" onclick="setMode('warning')">Warning</button>
+                <button id="btnModeFailure" class="btn-mode mode-failure" onclick="setMode('failure')">Failure</button>
+              </div>
+            </div>
+
+            <!-- 8 Telemetry Input Tiles -->
+            <div class="input-grid-8">
+              <div class="input-tile">
+                <div class="input-tile-head"><label class="input-lbl">Air Temp</label><span class="input-bound-hint">295–305 K</span></div>
+                <div class="input-val-row"><input id="in_air" type="number" step="0.1" value="298.2" oninput="handleCustomInput()"/><span class="unit-tag">K</span></div>
+              </div>
+
+              <div class="input-tile">
+                <div class="input-tile-head"><label class="input-lbl">Process Temp</label><span class="input-bound-hint">305–318 K</span></div>
+                <div class="input-val-row"><input id="in_proc" type="number" step="0.1" value="308.7" oninput="handleCustomInput()"/><span class="unit-tag">K</span></div>
+              </div>
+
+              <div class="input-tile">
+                <div class="input-tile-head"><label class="input-lbl">Shaft Speed</label><span class="input-bound-hint">1100–1800 RPM</span></div>
+                <div class="input-val-row"><input id="in_rpm" type="number" value="1540" oninput="handleCustomInput()"/><span class="unit-tag">RPM</span></div>
+              </div>
+
+              <div class="input-tile">
+                <div class="input-tile-head"><label class="input-lbl">Shaft Torque</label><span class="input-bound-hint">10–80 Nm</span></div>
+                <div class="input-val-row"><input id="in_trq" type="number" step="0.1" value="39.5" oninput="handleCustomInput()"/><span class="unit-tag">Nm</span></div>
+              </div>
+
+              <div class="input-tile">
+                <div class="input-tile-head"><label class="input-lbl">Tool Wear</label><span class="input-bound-hint">0–250 min</span></div>
+                <div class="input-val-row"><input id="in_wear" type="number" value="35" oninput="handleCustomInput()"/><span class="unit-tag">min</span></div>
+              </div>
+
+              <div class="input-tile">
+                <div class="input-tile-head"><label class="input-lbl">Current Draw</label><span class="input-bound-hint">5–30 A</span></div>
+                <div class="input-val-row"><input id="in_curr" type="number" step="0.1" value="12.1" oninput="handleCustomInput()"/><span class="unit-tag">A</span></div>
+              </div>
+
+              <div class="input-tile">
+                <div class="input-tile-head"><label class="input-lbl">Motor Power</label><span class="input-bound-hint">1000–11000 W</span></div>
+                <div class="input-val-row"><input id="in_pwr" type="number" value="6370" oninput="handleCustomInput()"/><span class="unit-tag">W</span></div>
+              </div>
+
+              <div class="input-tile">
+                <div class="input-tile-head"><label class="input-lbl">Frame Vibration</label><span class="input-bound-hint">0.5–12 mm/s</span></div>
+                <div class="input-val-row"><input id="in_vib" type="number" step="0.05" value="1.65" oninput="handleCustomInput()"/><span class="unit-tag">mm/s</span></div>
+              </div>
+            </div>
+
+            <!-- Machine Subsystem Animations -->
+            <div class="sim-strip-title">
+              <span>Synchronized Mechanical Kinematics</span>
+              <span id="speedSyncBadge" style="font-family: 'JetBrains Mono', monospace; color: var(--cobalt);">Speed: 1540 RPM · Status: IDLE</span>
+            </div>
+
+            <div class="quad-sim-grid">
+              <div class="quad-box">
+                <div class="quad-head"><span>1. Shedding Motion</span><span>Heddle Frames</span></div>
+                <div class="quad-stage">
+                  <div class="harness-holder">
+                    <div class="harness-bar h-up" id="harnessBar1"></div>
+                    <div class="harness-bar h-down" id="harnessBar2"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quad-box">
+                <div class="quad-head"><span>2. Shuttle Motion</span><span>Weft Carrier</span></div>
+                <div class="quad-stage">
+                  <div class="yarn-track-line">
+                    <div class="shuttle-carriage" id="shuttleCarriage"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quad-box">
+                <div class="quad-head"><span>3. Beat-Up Motion</span><span>Reed Comb</span></div>
+                <div class="quad-stage">
+                  <div class="reed-comb-rod" id="reedCombRod"></div>
+                  <div class="woven-cloth-block"></div>
+                </div>
+              </div>
+
+              <div class="quad-box">
+                <div class="quad-head"><span>4. Main Drive Rotor</span><span>Motor / Beam</span></div>
+                <div class="quad-stage">
+                  <div class="motor-drive-ring" id="motorDriveRing">
+                    <div class="motor-inner-hub"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-run-cta" onclick="executeRunAnalysis()">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Execute Machine Condition Analysis
+            </button>
+          </div>
+
+          <!-- Right Column: Inference Matrix -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-header-title">
+                <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                Random Forest Inference Matrix
+              </span>
+              <span class="badge-pill NORMAL" id="activeModelTag">ACTIVE: RANDOM FOREST</span>
+            </div>
+
+            <!-- Overall Machine State Banner (Idle until executed) -->
+            <div id="verdictBanner" class="state-banner IDLE">
+              <div>
+                <div id="verdictTitle" style="font-size: 17px; font-weight: 800; text-transform: uppercase;">AWAITING EXECUTION</div>
+                <div id="verdictSub" style="font-size: 12.5px; margin-top: 3px;">Click "Execute Machine Condition Analysis" to evaluate current inputs.</div>
+              </div>
+              <div id="verdictScore" style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace;">--%</div>
+            </div>
+
+            <!-- Single Random Forest Risk Gauge -->
+            <div class="rf-gauge-panel">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                <div>
+                  <span style="font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Machine Failure Risk Probability</span>
+                  <div id="rfProbVal" class="gauge-pct">--</div>
+                </div>
+                <span id="rfStatusBadge" class="badge-pill IDLE">READY</span>
+              </div>
+              <div class="track-bar-shell">
+                <div id="rfFillLine" class="track-fill-line" style="width: 0%;"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; margin-top: 6px;">
+                <span>0% (Safe)</span>
+                <span>35% (Warning)</span>
+                <span>65% (Critical Breakdown)</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <!-- Root-Cause Diagnostics Breakdown -->
+            <div class="breakdown-table">
+              <div style="font-size: 11.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Telemetry Root-Cause Breakdown</div>
+              <div class="breakdown-row">
+                <span class="breakdown-lbl">Vibration Severity:</span>
+                <span class="breakdown-val" id="diagVib">Not evaluated yet</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="breakdown-lbl">Thermal Divergence (&Delta;T):</span>
+                <span class="breakdown-val" id="diagTemp">Not evaluated yet</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="breakdown-lbl">Shaft Torque Load:</span>
+                <span class="breakdown-val" id="diagTrq">Not evaluated yet</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="breakdown-lbl">Tool & Reed Lifespan:</span>
+                <span class="breakdown-val" id="diagWear">Not evaluated yet</span>
+              </div>
+            </div>
+
+            <!-- Prescriptive Guidance -->
+            <div class="prescriptive-box">
+              <strong style="color: var(--obsidian-dark); font-size: 11px; text-transform: uppercase; display: block; margin-bottom: 5px;">
+                Prescriptive Maintenance Recommendation
+              </strong>
+              <div id="advisoryText" style="color: var(--text-dim);">
+                Enter your parameters and click Execute Machine Condition Analysis to see recommendations.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 2: DASHBOARD (MULTI-LOOM FLEET WITH DELETION ACTIONS)
+           ==================================================================== -->
+      <section id="tab-dashboard" class="tab-content">
+        <div class="kpi-row-4">
+          <div class="kpi-tile">
+            <div class="kpi-title">Healthy Looms</div>
+            <div class="kpi-num" id="kpiH" style="color: var(--emerald);">2</div>
+            <div class="kpi-sub" id="kpiHSub">of 6 units active</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-title">Warnings</div>
+            <div class="kpi-num" id="kpiW" style="color: var(--amber);">2</div>
+            <div class="kpi-sub">Early bearing wear & thermal fatigue</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-title">Critical Failures</div>
+            <div class="kpi-num" id="kpiF" style="color: var(--rose);">2</div>
+            <div class="kpi-sub">Emergency shutdown alerts</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-title">Avg Fleet Health</div>
+            <div class="kpi-num" id="kpiAvg" style="color: var(--cobalt);">68%</div>
+            <div class="kpi-sub">Shop floor operational readiness</div>
+          </div>
+        </div>
+
+        <div class="fleet-deck-header">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800; color: var(--obsidian-dark);">Factory Floor Loom Grid · Live Telemetry Simulations</h2>
+            <p style="font-size: 12.5px; color: var(--text-dim);">Real-time monitoring across individual weaving lines. Click the trash icon on any card to remove a unit.</p>
+          </div>
+          <button class="btn-action-outline" style="background: var(--obsidian-dark); color: #fff; border:none; padding: 10px 18px;" onclick="openDeployModal()">
+            + Add New Loom to Fleet
+          </button>
+        </div>
+
+        <div class="fleet-deck-grid" id="fleetCardGrid"></div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 3: ABOUT LOOM (INTERACTIVE VISUAL LAB + DOMAIN EDUCATION)
+           ==================================================================== -->
+      <section id="tab-about" class="tab-content">
+        <div class="card about-article">
+          <h2>Industrial Weaving Fundamentals & Interactive Simulation Guide</h2>
+          
+          <div class="info-callout">
+            <strong>The Core Process:</strong> An automated industrial weaving loom interlaces thousands of longitudinal threads (the <strong>Warp</strong>) with horizontal transverse threads (the <strong>Weft</strong>) at cycle rates reaching up to 1,500 picks per minute. The LoomCare system integrates IoT edge sensors and Random Forest classification to detect micro-vibrations, thermal runaway, and torque overstrain before catastrophic failures occur[cite: 1].
+          </div>
+
+          <h3 class="section-headline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            Interactive Simulation Showcase: What Each Mechanical Animation Depicts
+          </h3>
+          <p style="color: var(--text-dim); margin-bottom: 20px;">
+            Below are live, interactive representations of the four primary mechanical movements in industrial looms[cite: 1]:
+          </p>
+
+          <div class="sim-lab-grid">
+            <!-- Sim 1 -->
+            <div class="sim-lab-card">
+              <h4>1. Shedding Motion <span>[Reciprocating Harness Frames]</span></h4>
+              <div class="sim-lab-stage">
+                <svg viewBox="0 0 240 100">
+                  <line x1="20" y1="35" x2="220" y2="50" stroke="#cbd5e1" stroke-width="2"/>
+                  <line x1="20" y1="65" x2="220" y2="50" stroke="#cbd5e1" stroke-width="2"/>
+                  <rect x="70" y="20" width="16" height="60" rx="3" fill="none" stroke="#0f172a" stroke-width="2">
+                    <animate attributeName="y" values="12;28;12" dur="1.2s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="110" y="20" width="16" height="60" rx="3" fill="none" stroke="#0f172a" stroke-width="2">
+                    <animate attributeName="y" values="28;12;28" dur="1.2s" repeatCount="indefinite" />
+                  </rect>
+                </svg>
+              </div>
+              <p>
+                <strong>Mechanical Function:</strong> Two alternating harness frames (heddles) reciprocate vertically, separating alternating warp yarn sheets to form a diamond shed tunnel.
+                <br><br>
+                <strong>What Faults Look Like:</strong> High vibration causes staggered travel or severe flutter, leading to harness strap ruptures and yarn entanglement.
+              </p>
+            </div>
+
+            <!-- Sim 2 -->
+            <div class="sim-lab-card">
+              <h4>2. Shuttle / Picking Motion <span>[Weft Insertion Track]</span></h4>
+              <div class="sim-lab-stage">
+                <svg viewBox="0 0 240 100">
+                  <line x1="20" y1="50" x2="220" y2="50" stroke="#cbd5e1" stroke-width="2.5" />
+                  <rect x="30" y="43" width="34" height="14" rx="4" fill="#0f172a">
+                    <animate attributeName="x" values="30;176;30" dur="1.2s" repeatCount="indefinite" />
+                  </rect>
+                </svg>
+              </div>
+              <p>
+                <strong>Mechanical Function:</strong> A high-velocity shuttle, rapier band, or air-jet projectile traverses across the open shed in milliseconds to lay the horizontal weft yarn[cite: 1].
+                <br><br>
+                <strong>What Faults Look Like:</strong> In Overstrain failures, the carriage decelerates abruptly or catches halfway, snapping warp threads and causing machine trip stops.
+              </p>
+            </div>
+
+            <!-- Sim 3 -->
+            <div class="sim-lab-card">
+              <h4>3. Beat-Up Motion <span>[Reed & Sley Comb]</span></h4>
+              <div class="sim-lab-stage">
+                <svg viewBox="0 0 240 100">
+                  <line x1="120" y1="20" x2="120" y2="85" stroke="#475569" stroke-width="4" stroke-linecap="round">
+                    <animateTransform attributeName="transform" type="rotate" values="0 120 85; -20 120 85; 0 120 85" dur="1.2s" repeatCount="indefinite" />
+                  </line>
+                  <rect x="160" y="35" width="45" height="30" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5" rx="3" />
+                </svg>
+              </div>
+              <p>
+                <strong>Mechanical Function:</strong> A heavy steel sley sword swings forward, compressing each freshly shot weft thread securely into the woven cloth boundary.
+                <br><br>
+                <strong>What Faults Look Like:</strong> Loose drive bearings or worn crankpins create blade deflection, producing uneven weave density and loud cyclic knocking.
+              </p>
+            </div>
+
+            <!-- Sim 4 -->
+            <div class="sim-lab-card">
+              <h4>4. Main Drive Rotor <span>[Electric Motor & Let-Off]</span></h4>
+              <div class="sim-lab-stage">
+                <svg viewBox="0 0 240 100">
+                  <circle cx="120" cy="50" r="30" fill="none" stroke="#0f172a" stroke-width="3" stroke-dasharray="8 4">
+                    <animateTransform attributeName="transform" type="rotate" values="0 120 50; 360 120 50" dur="2s" repeatCount="indefinite" />
+                  </circle>
+                  <circle cx="120" cy="50" r="10" fill="#0284c7"/>
+                </svg>
+              </div>
+              <p>
+                <strong>Mechanical Function:</strong> The primary electric motor provides continuous rotational torque across the main shaft, camshaft, and yarn beam rolls.
+                <br><br>
+                <strong>What Faults Look Like:</strong> High current spikes and thermal buildup indicate lubrication breakdown, bearing friction, or severe mechanical binding.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="section-headline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Operational Health Conditions Defined
+          </h3>
+          <div class="condition-grid-3">
+            <div class="condition-box c-normal">
+              <h5 style="color: var(--emerald);">1. NORMAL (Safe Operation)</h5>
+              <p>
+                <strong>Frame Vibration:</strong> &lt; 2.8 mm/s<br>
+                <strong>Thermal Divergence (&Delta;T):</strong> &lt; 11.5 K<br>
+                <strong>Shaft Torque:</strong> 35 – 50 Nm<br>
+                Linkages glide smoothly and electrical power consumption matches design baselines[cite: 1]. Safe for uninterrupted production.
+              </p>
+            </div>
+            <div class="condition-box c-warning">
+              <h5 style="color: var(--amber);">2. WARNING (Incipient Wear)</h5>
+              <p>
+                <strong>Frame Vibration:</strong> 2.8 – 4.4 mm/s<br>
+                <strong>Thermal Divergence (&Delta;T):</strong> 11.5 – 12.8 K<br>
+                <strong>Shaft Torque:</strong> 51 – 64 Nm<br>
+                Early signs of bearing pitting, dry lubrication, or excessive warp tension. Schedule inspection during shift changeover.
+              </p>
+            </div>
+            <div class="condition-box c-failure">
+              <h5 style="color: var(--rose);">3. FAILURE (Critical Trip)</h5>
+              <p>
+                <strong>Frame Vibration:</strong> &ge; 4.5 mm/s<br>
+                <strong>Thermal Divergence (&Delta;T):</strong> &ge; 12.8 K<br>
+                <strong>Shaft Torque:</strong> &ge; 65 Nm<br>
+                Severe mechanical lock, snapped yarn ends, or motor winding breakdown. Emergency stop required immediately.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="section-headline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg>
+            Hardware Sensor Instrumentation Mapping
+          </h3>
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Physical Parameter</th>
+                <th>Hardware Sensor</th>
+                <th>Installation Location</th>
+                <th>Standard Target Envelope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Frame Vibration</strong></td>
+                <td>MPU6050 6-DOF Accelerometer[cite: 1]</td>
+                <td>Loom mainshaft bearing housing & frame cast[cite: 1]</td>
+                <td>1.2 – 2.2 mm/s RMS</td>
+              </tr>
+              <tr>
+                <td><strong>Process Temperature</strong></td>
+                <td>DS18B20 1-Wire Digital Probe[cite: 1]</td>
+                <td>Drive motor shell & reduction gearbox sump[cite: 1]</td>
+                <td>305 – 310 K (32 – 37°C)</td>
+              </tr>
+              <tr>
+                <td><strong>Shaft Speed (RPM)</strong></td>
+                <td>Tachometer IR Optocoupler[cite: 1]</td>
+                <td>Main drive flywheel disc[cite: 1]</td>
+                <td>1,450 – 1,600 RPM</td>
+              </tr>
+              <tr>
+                <td><strong>Current & Power</strong></td>
+                <td>INA219 I2C Current Sensor[cite: 1]</td>
+                <td>Motor power distribution rail[cite: 1]</td>
+                <td>11.0 – 13.5 A / 6.0 – 7.2 kW</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 4: HELP & SUPPORT (ENGINEERING DESK)
+           ==================================================================== -->
+      <section id="tab-help" class="tab-content">
+        <div class="support-layout">
+          
+          <div class="support-box">
+            <h3 style="font-size: 18px; margin-bottom: 10px; color: var(--obsidian-dark);">Direct Support & Engineering Desk</h3>
+            <p style="font-size: 13.5px; color: var(--text-dim); margin-bottom: 20px;">
+              For hardware replacements, sensor calibrations, or software telemetry issues, contact our engineering desk directly:
+            </p>
+
+            <div class="contact-strip">
+              <div>
+                <div class="contact-strip-lbl">PRIMARY SYSTEM CONTACT EMAIL</div>
+                <div class="contact-strip-val">harshith3987@gmail.com</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <a href="mailto:harshith3987@gmail.com" class="btn-action-outline">Mail</a>
+                <button class="btn-action-outline" onclick="copyContact('harshith3987@gmail.com')">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-strip">
+              <div>
+                <div class="contact-strip-lbl">MAINTENANCE PHONE & WHATSAPP</div>
+                <div class="contact-strip-val">+91 7993772673</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <a href="tel:+917993772673" class="btn-action-outline">Call</a>
+                <button class="btn-action-outline" onclick="copyContact('+917993772673')">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-strip">
+              <div>
+                <div class="contact-strip-lbl">INSTITUTIONAL LAB</div>
+                <div class="contact-strip-val" style="font-size: 14px;">Department of Computer Science & Engineering</div>
+                <div style="font-size: 12px; color: var(--text-dim); margin-top: 2px;">Kalasalingam Academy of Research and Education</div>
+              </div>
+              <span class="badge-pill NORMAL">CAMPUS HUB</span>
+            </div>
+          </div>
+
+          <div class="support-box">
+            <h3 style="font-size: 18px; margin-bottom: 10px; color: var(--obsidian-dark);">Standard Operator Procedures (SOP)</h3>
+            <ul style="padding-left: 20px; font-size: 13.5px; color: var(--text-dim); line-height: 2;">
+              <li><strong>Red Flag (FAILURE):</strong> Press emergency stop button immediately. Check shuttle race for jammed yarn and inspect motor temperature.</li>
+              <li><strong>Yellow Flag (WARNING):</strong> Machine is safe for current shift. Inspect bearing lubrication levels and clean cooling vents.</li>
+              <li><strong>Sensor Calibration:</strong> If frame vibration reads &gt; 2.0 mm/s while stationary, re-zero MPU6050 accelerometer offset[cite: 1].</li>
+              <li><strong>Technical Escalation:</strong> Reach engineering directly at <strong>+91 7993772673</strong> or dispatch logs to <strong>harshith3987@gmail.com</strong>.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 5: USERS (ADMIN ONLY)
+           ==================================================================== -->
+      <section id="tab-users" class="tab-content">
+        <div class="page-head">
+          <div>
+            <h2>Registered Users &amp; Access Management</h2>
+            <p>View, search, and remove local and Google accounts stored in LoomCare.</p>
+          </div>
+          <span class="badge-pill NORMAL">ADMIN ONLY</span>
+        </div>
+
+        <div class="kpi-row-4">
+          <div class="kpi-tile">
+            <div class="kpi-title">Total Accounts</div>
+            <div class="kpi-num" id="kpiUsersTotal" style="color: var(--obsidian-dark);">0</div>
+            <div class="kpi-sub">Registered logins</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-title">Email / Password</div>
+            <div class="kpi-num" id="kpiUsersLocal" style="color: var(--emerald);">0</div>
+            <div class="kpi-sub">Argon2id local accounts</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-title">Google OAuth</div>
+            <div class="kpi-num" id="kpiUsersGoogle" style="color: var(--cobalt);">0</div>
+            <div class="kpi-sub">Google sign-in accounts</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-title">Linked (Both)</div>
+            <div class="kpi-num" id="kpiUsersBoth" style="color: var(--amber);">0</div>
+            <div class="kpi-sub">Email + Google linked</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="users-toolbar">
+            <div class="users-search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="usersSearchInput" type="search" placeholder="Search by name, email, or provider..." oninput="handleUsersSearch()" />
+            </div>
+            <button type="button" class="btn-action-outline" style="padding: 9px 16px;" onclick="loadAdminUsers()">Refresh List</button>
+          </div>
+
+          <div id="usersAlert" class="users-alert" role="alert"></div>
+
+          <div class="users-table-wrap">
+            <table class="users-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Email</th>
+                  <th>Provider</th>
+                  <th>Joined (UTC)</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr><td colspan="5" style="text-align:center; padding: 32px; color: var(--text-muted);">Loading accounts...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / DEPLOY NEW LOOM -->
+  <div class="modal-overlay" id="deployModal">
+    <div class="modal-container">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 18px;">
+        <h3 style="font-size: 17px; color:var(--obsidian-dark); font-weight:800;">Deploy New Loom Node</h3>
+        <button style="background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-size: 20px;" onclick="closeDeployModal()">✕</button>
+      </div>
+      <div class="input-tile" style="margin-bottom: 14px;">
+        <label class="input-lbl">Loom Unit Identifier</label>
+        <input id="modalLoomId" type="text" value="Loom 7 (Air-Jet C)" style="background:transparent; border:none; color:var(--obsidian-dark); width:100%; outline:none; font-family: 'JetBrains Mono';"/>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+        <div class="input-tile"><label class="input-lbl">Shaft Speed (RPM)</label><input id="modalRpm" type="number" value="1520" style="background:transparent; border:none; color:var(--obsidian-dark); width:100%; outline:none;"/></div>
+        <div class="input-tile"><label class="input-lbl">Shaft Torque (Nm)</label><input id="modalTrq" type="number" value="42.0" style="background:transparent; border:none; color:var(--obsidian-dark); width:100%; outline:none;"/></div>
+        <div class="input-tile"><label class="input-lbl">Frame Vibration (mm/s)</label><input id="modalVib" type="number" value="1.75" step="0.05" style="background:transparent; border:none; color:var(--obsidian-dark); width:100%; outline:none;"/></div>
+        <div class="input-tile"><label class="input-lbl">Process Temp (K)</label><input id="modalTemp" type="number" value="309.2" step="0.1" style="background:transparent; border:none; color:var(--obsidian-dark); width:100%; outline:none;"/></div>
+      </div>
+      <button class="btn-run-cta" style="margin-top: 20px;" onclick="submitDeployLoom()">Register Telemetry Node</button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APPLICATION CORE -->
+  <script>
+    const API_HOST = window.location.hostname === 'localhost' ? 'localhost' : '127.0.0.1';
+    const API_BASE = `http://${API_HOST}:8000`;
+
+    let currentAuthUser = null;
+    let usersSearchTimer = null;
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showUsersAlert(message, type = 'success') {
+      const box = document.getElementById('usersAlert');
+      if (!box) return;
+      box.textContent = message;
+      box.className = `users-alert show ${type}`;
+    }
+
+    function clearUsersAlert() {
+      const box = document.getElementById('usersAlert');
+      if (!box) return;
+      box.textContent = '';
+      box.className = 'users-alert';
+    }
+
+    function handleUsersSearch() {
+      clearTimeout(usersSearchTimer);
+      usersSearchTimer = setTimeout(() => loadAdminUsers(), 180);
+    }
+
+    async function loadAdminUsers() {
+      const tbody = document.getElementById('usersTableBody');
+      if (!tbody) return;
+      const q = (document.getElementById('usersSearchInput')?.value || '').trim();
+      try {
+        const res = await fetch(`${API_BASE}/auth/admin/users?q=${encodeURIComponent(q)}`, {
+          credentials: 'include'
+        });
+        if (res.status === 401) {
+          window.location.replace(`index.html?auth=required&next=${encodeURIComponent('app.html#users')}#authCard`);
+          return;
+        }
+        if (res.status === 403) {
+          showUsersAlert('Admin access is required to manage users.', 'error');
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 32px; color: var(--rose-text);">Forbidden: admin access required.</td></tr>`;
+          return;
+        }
+        const data = await res.json();
+        if (!res.ok) {
+          showUsersAlert(data.detail || 'Could not load users.', 'error');
+          return;
+        }
+        const summary = data.summary || { total: 0, local: 0, google: 0, both: 0 };
+        document.getElementById('kpiUsersTotal').textContent = summary.total ?? 0;
+        document.getElementById('kpiUsersLocal').textContent = summary.local ?? 0;
+        document.getElementById('kpiUsersGoogle').textContent = summary.google ?? 0;
+        document.getElementById('kpiUsersBoth').textContent = summary.both ?? 0;
+
+        const users = data.users || [];
+        if (users.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 32px; color: var(--text-muted);">No matching accounts found.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = users.map(u => {
+          const safeName = escapeHtml(u.full_name || u.email);
+          const safeEmail = escapeHtml(u.email);
+          const safeProvider = escapeHtml(u.auth_provider || 'local');
+          const safeDate = escapeHtml(u.created_at || '');
+          const initial = escapeHtml((u.full_name || u.email || 'U').trim().charAt(0).toUpperCase());
+          const avatarHtml = u.avatar_url
+            ? `<img src="${escapeHtml(u.avatar_url)}" alt="" referrerpolicy="no-referrer" />`
+            : initial;
+          const adminTag = u.is_admin ? `<span class="admin-role-tag">ADMIN</span>` : '';
+          const isSelf = currentAuthUser && u.id === currentAuthUser.id;
+          const actionHtml = isSelf
+            ? `<span class="btn-self-tag">Current User</span>`
+            : `<button type="button" class="btn-delete-user" data-user-id="${Number(u.id)}" data-user-email="${safeEmail}" onclick="confirmDeleteUser(this)">Delete</button>`;
+          return `
+            <tr>
+              <td>
+                <div class="user-cell-flex">
+                  <div class="user-row-avatar">${avatarHtml}</div>
+                  <strong>${safeName}${adminTag}</strong>
+                </div>
+              </td>
+              <td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px;">${safeEmail}</td>
+              <td><span class="provider-pill ${safeProvider}">${safeProvider}</span></td>
+              <td style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-dim);">${safeDate}</td>
+              <td style="text-align: right;">${actionHtml}</td>
+            </tr>
+          `;
+        }).join('');
+      } catch (_) {
+        showUsersAlert('Could not reach backend server on port 8000.', 'error');
+      }
+    }
+
+    async function confirmDeleteUser(btn) {
+      const userId = Number(btn.getAttribute('data-user-id'));
+      const userEmail = btn.getAttribute('data-user-email') || 'this user';
+      if (!confirm(`Permanently delete account "${userEmail}"?\nThis cannot be undone.`)) return;
+      clearUsersAlert();
+      btn.disabled = true;
+      btn.textContent = 'Deleting...';
+      try {
+        const res = await fetch(`${API_BASE}/auth/admin/users/${userId}`, {
+          method: 'DELETE',
+          credentials: 'include'
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showUsersAlert(data.detail || 'Could not delete user.', 'error');
+          btn.disabled = false;
+          btn.textContent = 'Delete';
+          return;
+        }
+        showUsersAlert(data.message || `Deleted ${userEmail}.`, 'success');
+        loadAdminUsers();
+      } catch (_) {
+        showUsersAlert('Network error while deleting account.', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Delete';
+      }
+    }
+
+    async function ensureAuthenticated() {
+      try {
+        const res = await fetch(`${API_BASE}/auth/me`, { credentials: 'include' });
+        if (res.status === 401) {
+          const next = `app.html${window.location.hash || ''}`;
+          window.location.replace(`index.html?auth=required&next=${encodeURIComponent(next)}#authCard`);
+          return null;
+        }
+        if (!res.ok) return null;
+        const data = await res.json();
+        const user = data.user;
+        currentAuthUser = user || null;
+        if (user) {
+          const chip = document.getElementById('userChip');
+          const nameEl = document.getElementById('userDisplayName');
+          if (nameEl) nameEl.textContent = user.full_name || user.email;
+          if (chip) chip.style.display = 'flex';
+          const navUsersBtn = document.getElementById('navUsersBtn');
+          if (navUsersBtn) navUsersBtn.style.display = user.is_admin ? 'flex' : 'none';
+        }
+        return user;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function logoutSession() {
+      try {
+        await fetch(`${API_BASE}/auth/logout`, {
+          method: 'POST',
+          credentials: 'include'
+        });
+      } catch (_) {}
+      window.location.replace('index.html');
+    }
+
+    function isMobileViewport() {
+      return window.matchMedia('(max-width: 960px)').matches;
+    }
+
+    function closeMobileAppSidebar() {
+      const sidebar = document.getElementById('appSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const btn = document.getElementById('sidebarToggleBtn');
+      if (sidebar) sidebar.classList.remove('mobile-open');
+      if (backdrop) backdrop.classList.remove('open');
+      if (btn && isMobileViewport()) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleAppSidebar() {
+      const shell = document.getElementById('appShell');
+      const sidebar = document.getElementById('appSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const btn = document.getElementById('sidebarToggleBtn');
+      if (!shell || !sidebar) return;
+
+      if (isMobileViewport()) {
+        const isOpen = sidebar.classList.toggle('mobile-open');
+        if (backdrop) backdrop.classList.toggle('open', isOpen);
+        if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+      } else {
+        const isCollapsed = shell.classList.toggle('sidebar-collapsed');
+        if (btn) btn.setAttribute('aria-expanded', String(!isCollapsed));
+        try { localStorage.setItem('loomcare_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (_) {}
+      }
+    }
+
+    function switchTab(tabKey, btnElement) {
+      if (tabKey === 'users' && (!currentAuthUser || !currentAuthUser.is_admin)) {
+        tabKey = 'predictions';
+        btnElement = null;
+      }
+      const targetTab = document.getElementById(`tab-${tabKey}`);
+      if (!targetTab) return;
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      targetTab.classList.add('active');
+      if (btnElement) {
+        btnElement.classList.add('active');
+      } else {
+        const matchingBtn = document.querySelector(`.nav-btn[onclick*="'${tabKey}'"]`);
+        if (matchingBtn) matchingBtn.classList.add('active');
+      }
+      if (window.location.hash !== `#${tabKey}`) {
+        history.replaceState(null, '', `#${tabKey}`);
+      }
+      if (isMobileViewport()) closeMobileAppSidebar();
+      if (tabKey === 'dashboard') syncFleetTelemetry();
+      if (tabKey === 'users') {
+        clearUsersAlert();
+        loadAdminUsers();
+      }
+    }
+
+    const BENCHMARKS = {
+      normal: { air: 298.2, proc: 308.7, rpm: 1540, trq: 39.5, wear: 35, curr: 12.1, pwr: 6370, vib: 1.65 },
+      warning: { air: 300.2, proc: 311.8, rpm: 1470, trq: 55.0, wear: 185, curr: 16.5, pwr: 8300, vib: 3.85 },
+      failure: { air: 302.5, proc: 315.2, rpm: 1180, trq: 69.5, wear: 235, curr: 22.8, pwr: 9350, vib: 5.40 }
+    };
+
+    let currentMode = 'run';
+
+    function setIdleOutput() {
+      const banner = document.getElementById('verdictBanner');
+      banner.className = 'state-banner IDLE';
+      document.getElementById('verdictTitle').innerText = 'AWAITING EXECUTION';
+      document.getElementById('verdictSub').innerText = 'Click "Execute Machine Condition Analysis" to evaluate current inputs.';
+      document.getElementById('verdictScore').innerText = '--%';
+      document.getElementById('rfProbVal').innerText = '--';
+      const rfBadge = document.getElementById('rfStatusBadge');
+      rfBadge.className = 'badge-pill IDLE';
+      rfBadge.innerText = 'READY';
+      document.getElementById('rfFillLine').style.width = '0%';
+      document.getElementById('diagVib').innerText = 'Not evaluated yet';
+      document.getElementById('diagTemp').innerText = 'Not evaluated yet';
+      document.getElementById('diagTrq').innerText = 'Not evaluated yet';
+      document.getElementById('diagWear').innerText = 'Not evaluated yet';
+      document.getElementById('advisoryText').innerText = 'Enter your parameters and click Execute Machine Condition Analysis to see recommendations.';
+      const rpmVal = parseFloat(document.getElementById('in_rpm').value) || 1540;
+      document.getElementById('speedSyncBadge').innerText = `Speed: ${rpmVal} RPM · Status: IDLE`;
+      ['harnessBar1', 'harnessBar2', 'motorDriveRing'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.borderColor = 'var(--obsidian-dark)';
+      });
+      const shuttle = document.getElementById('shuttleCarriage');
+      if (shuttle) shuttle.style.background = 'var(--obsidian-dark)';
+    }
+
+    function setMode(modeKey) {
+      currentMode = modeKey;
+      document.querySelectorAll('.btn-mode').forEach(b => b.classList.remove('active-mode'));
+      const activeBtn = document.getElementById(`btnMode${modeKey.charAt(0).toUpperCase() + modeKey.slice(1)}`);
+      if (activeBtn) activeBtn.classList.add('active-mode');
+
+      if (modeKey === 'run') {
+        setIdleOutput();
+        return;
+      }
+
+      const p = BENCHMARKS[modeKey];
+      document.getElementById('in_air').value = p.air;
+      document.getElementById('in_proc').value = p.proc;
+      document.getElementById('in_rpm').value = p.rpm;
+      document.getElementById('in_trq').value = p.trq;
+      document.getElementById('in_wear').value = p.wear;
+      document.getElementById('in_curr').value = p.curr;
+      document.getElementById('in_pwr').value = p.pwr;
+      document.getElementById('in_vib').value = p.vib;
+
+      executeRunAnalysis();
+    }
+
+    function handleCustomInput() {
+      if (currentMode !== 'run') {
+        document.querySelectorAll('.btn-mode').forEach(b => b.classList.remove('active-mode'));
+        document.getElementById('btnModeRun').classList.add('active-mode');
+        currentMode = 'run';
+      }
+    }
+
+    function syncMechanicalVisuals(rpm, vibration, severity) {
+      const paceSec = Math.max(0.2, 1800 / (rpm || 1500));
+      const shuttle = document.getElementById('shuttleCarriage');
+      const reed = document.getElementById('reedCombRod');
+      const h1 = document.getElementById('harnessBar1');
+      const h2 = document.getElementById('harnessBar2');
+      const ring = document.getElementById('motorDriveRing');
+
+      shuttle.style.animationDuration = `${paceSec}s`;
+      reed.style.animationDuration = `${paceSec}s`;
+      h1.style.animationDuration = `${paceSec}s`;
+      h2.style.animationDuration = `${paceSec}s`;
+      ring.style.animationDuration = `${paceSec * 1.5}s`;
+
+      if (severity === 'FAILURE') {
+        h1.style.borderColor = 'var(--rose)';
+        h2.style.borderColor = 'var(--rose)';
+        ring.style.borderColor = 'var(--rose)';
+        shuttle.style.background = 'var(--rose)';
+      } else if (severity === 'WARNING') {
+        h1.style.borderColor = 'var(--amber)';
+        h2.style.borderColor = 'var(--amber)';
+        ring.style.borderColor = 'var(--amber)';
+        shuttle.style.background = 'var(--amber)';
+      } else {
+        h1.style.borderColor = 'var(--obsidian-dark)';
+        h2.style.borderColor = 'var(--obsidian-dark)';
+        ring.style.borderColor = 'var(--obsidian-dark)';
+        shuttle.style.background = 'var(--obsidian-dark)';
+      }
+
+      document.getElementById('speedSyncBadge').innerText = `Speed: ${rpm} RPM · Status: ${severity}`;
+    }
+
+    async function executeRunAnalysis() {
+      const payload = {
+        loom_id: "Diagnostic Unit",
+        air_temp: parseFloat(document.getElementById('in_air').value) || 298.2,
+        process_temp: parseFloat(document.getElementById('in_proc').value) || 308.7,
+        rpm: parseFloat(document.getElementById('in_rpm').value) || 1540.0,
+        torque: parseFloat(document.getElementById('in_trq').value) || 39.5,
+        tool_wear: parseFloat(document.getElementById('in_wear').value) || 35.0,
+        current: parseFloat(document.getElementById('in_curr').value) || 12.1,
+        power: parseFloat(document.getElementById('in_pwr').value) || 6370.0,
+        vibration: parseFloat(document.getElementById('in_vib').value) || 1.65
+      };
+
+      const deltaT = (payload.process_temp - payload.air_temp).toFixed(1);
+      document.getElementById('diagVib').innerText = `${payload.vibration} mm/s (${payload.vibration >= 4.5 ? 'Critical Breakdown' : payload.vibration >= 2.8 ? 'Bearing Warning' : 'Normal'})`;
+      document.getElementById('diagTemp').innerText = `${deltaT} K (${deltaT >= 12.5 ? 'Thermal Overheating' : deltaT >= 11.5 ? 'Elevated Heat' : 'Safe'})`;
+      document.getElementById('diagTrq').innerText = `${payload.torque} Nm (${payload.torque >= 65 ? 'Overstrain Overload' : payload.torque >= 50 ? 'High Tension' : 'Normal'})`;
+      document.getElementById('diagWear').innerText = `${payload.tool_wear} min (${Math.max(0, 100 - Math.round(payload.tool_wear / 2.5))}% Remaining Life)`;
+
+      try {
+        const res = await fetch(`${API_BASE}/predict`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(payload)
+        });
+        if (res.status === 401) {
+          window.location.replace(`index.html?auth=required&next=${encodeURIComponent('app.html' + (window.location.hash || ''))}#authCard`);
+          return;
+        }
+        const data = await res.json();
+        renderDiagnosticOutput(data);
+        syncMechanicalVisuals(payload.rpm, payload.vibration, data.severity);
+      } catch (err) {
+        const isCrit = payload.vibration >= 4.5 || payload.torque >= 65.0 || deltaT >= 12.8;
+        const isWarn = currentMode !== 'normal' && (payload.vibration >= 2.8 || payload.torque >= 52.0 || deltaT >= 11.5);
+        const sev = currentMode === 'normal' ? "NORMAL" : (isCrit ? "FAILURE" : isWarn ? "WARNING" : "NORMAL");
+
+        renderDiagnosticOutput({
+          severity: sev,
+          health_score: isCrit ? 14 : isWarn ? 58 : 95,
+          random_forest: { risk_percentage: isCrit ? 94.2 : isWarn ? 54.8 : 4.1 },
+          recommendation: isCrit 
+            ? "EMERGENCY HALT: Critical threshold breached. High mechanical vibration or thermal runaway detected." 
+            : isWarn 
+            ? "SCHEDULE INSPECTION: Incipient bearing fatigue or excessive warp tension detected." 
+            : "Nominal condition. Loom operating within safe mechanical tolerances."
+        });
+        syncMechanicalVisuals(payload.rpm, payload.vibration, sev);
+      }
+    }
+
+    function renderDiagnosticOutput(data) {
+      const banner = document.getElementById('verdictBanner');
+      const title = document.getElementById('verdictTitle');
+      const sub = document.getElementById('verdictSub');
+      const score = document.getElementById('verdictScore');
+
+      let cleanSev = currentMode === 'normal' 
+        ? 'NORMAL' 
+        : (data.severity === 'HEALTHY' ? 'NORMAL' : data.severity);
+
+      banner.className = `state-banner ${cleanSev}`;
+      title.innerText = `${cleanSev} CONDITION`;
+      score.innerText = `${cleanSev === 'NORMAL' ? 95 : data.health_score}%`;
+      sub.innerText = cleanSev === 'NORMAL' ? 'Nominal operating envelope maintained.' : data.recommendation;
+
+      const rfProb = cleanSev === 'NORMAL' ? 4.1 : data.random_forest.risk_percentage;
+      const rfFill = document.getElementById('rfFillLine');
+      const rfProbVal = document.getElementById('rfProbVal');
+      const rfStatusBadge = document.getElementById('rfStatusBadge');
+
+      rfProbVal.innerText = `${rfProb.toFixed(1)}%`;
+      rfFill.style.width = `${Math.min(100, rfProb)}%`;
+
+      if (cleanSev === 'FAILURE') {
+        rfStatusBadge.className = "badge-pill FAILURE";
+        rfStatusBadge.innerText = "CRITICAL RISK";
+        rfFill.style.background = "var(--rose)";
+      } else if (cleanSev === 'WARNING') {
+        rfStatusBadge.className = "badge-pill WARNING";
+        rfStatusBadge.innerText = "ELEVATED RISK";
+        rfFill.style.background = "var(--amber)";
+      } else {
+        rfStatusBadge.className = "badge-pill NORMAL";
+        rfStatusBadge.innerText = "SAFE OPERATION";
+        rfFill.style.background = "var(--emerald)";
+      }
+
+      document.getElementById('advisoryText').innerText = cleanSev === 'NORMAL' ? 'Loom operating within safe nominal parameters.' : data.recommendation;
+    }
+
+    let fleetLooms = [
+      { id: "L1", loom_id: "Loom 1 (Rapier A)", case_title: "Nominal Weave Cycle", sim_type: "NORMAL_SMOOTH", air_temp: 298.2, process_temp: 308.7, rpm: 1540, torque: 39.5, tool_wear: 35, current: 12.1, power: 6370.0, vibration: 1.65, severity: "NORMAL", health_score: 95, recommendation: "Operating smoothly at optimal speed." },
+      { id: "L2", loom_id: "Loom 2 (Rapier B)", case_title: "Nominal High-Speed Weave", sim_type: "NORMAL_FAST", air_temp: 297.8, process_temp: 308.1, rpm: 1580, torque: 38.2, tool_wear: 45, current: 11.8, power: 6240.0, vibration: 1.45, severity: "NORMAL", health_score: 94, recommendation: "Stable warp tension and pick rate." },
+      { id: "L3", loom_id: "Loom 3 (Shuttle A)", case_title: "Warning: Bearing Vibration Fluctuation", sim_type: "WARN_BEARING_VIB", air_temp: 299.5, process_temp: 310.2, rpm: 1470, torque: 53.0, tool_wear: 180, current: 15.4, power: 8150.0, vibration: 3.45, severity: "WARNING", health_score: 58, recommendation: "Harmonic vibration warning; check roller bearings." },
+      { id: "L4", loom_id: "Loom 4 (Air-Jet A)", case_title: "Warning: Thermal Saturation Divergence", sim_type: "WARN_THERMAL_DIVERGENCE", air_temp: 300.0, process_temp: 312.4, rpm: 1490, torque: 55.0, tool_wear: 175, current: 16.0, power: 8300.0, vibration: 3.10, severity: "WARNING", health_score: 56, recommendation: "Motor temp approaching limit; inspect cooling fan." },
+      { id: "L5", loom_id: "Loom 5 (Shuttle B)", case_title: "Failure: Yarn Overstrain & Snapped End", sim_type: "FAIL_OVERSTRAIN_SNAP", air_temp: 301.5, process_temp: 313.8, rpm: 1190, torque: 69.5, tool_wear: 232, current: 22.8, power: 9350.0, vibration: 4.85, severity: "FAILURE", health_score: 15, recommendation: "EMERGENCY HALT: Severe warp overstrain." },
+      { id: "L6", loom_id: "Loom 6 (Rapier C)", case_title: "Failure: Critical Bearing Jam & Friction", sim_type: "FAIL_BEARING_LOCK", air_temp: 302.8, process_temp: 315.6, rpm: 1100, torque: 74.0, tool_wear: 245, current: 24.5, power: 9600.0, vibration: 5.60, severity: "FAILURE", health_score: 10, recommendation: "SHUTDOWN: Mechanical drive jammed." }
+    ];
+
+    function deleteLoomCard(loomUniqueId) {
+      fleetLooms = fleetLooms.filter(item => item.id !== loomUniqueId);
+      syncFleetTelemetry();
+    }
+
+    function createLoomSvgSimulation(simType) {
+      switch(simType) {
+        case "NORMAL_SMOOTH":
+        case "NORMAL_FAST":
+          return `
+            <svg viewBox="0 0 280 90">
+              <line x1="20" y1="28" x2="250" y2="45" stroke="#cbd5e1" stroke-width="2"/>
+              <line x1="20" y1="62" x2="250" y2="45" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="75" y="15" width="8" height="60" rx="2" fill="none" stroke="#059669" stroke-width="2">
+                <animate attributeName="y" values="10;24;10" dur="1.1s" repeatCount="indefinite" />
+              </rect>
+              <rect x="95" y="15" width="8" height="60" rx="2" fill="none" stroke="#059669" stroke-width="2">
+                <animate attributeName="y" values="24;10;24" dur="1.1s" repeatCount="indefinite" />
+              </rect>
+              <rect x="35" y="40" width="24" height="10" rx="3" fill="#059669">
+                <animate attributeName="x" values="35;210;35" dur="1.1s" repeatCount="indefinite" />
+              </rect>
+              <line x1="175" y1="18" x2="175" y2="72" stroke="#64748b" stroke-width="3">
+                <animateTransform attributeName="transform" type="rotate" values="0 175 72; -18 175 72; 0 175 72" dur="1.1s" repeatCount="indefinite" />
+              </line>
+              <rect x="210" y="32" width="40" height="26" fill="#e2e8f0" stroke="#059669" stroke-width="1.5" rx="2" />
+            </svg>
+          `;
+        case "WARN_BEARING_VIB":
+          return `
+            <svg viewBox="0 0 280 90">
+              <path d="M 20 45 Q 40 30, 60 45 T 100 45 T 140 45 T 180 45 T 220 45 T 260 45" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2">
+                <animate attributeName="stroke-dashoffset" values="0;24" dur="0.8s" repeatCount="indefinite" />
+              </path>
+              <g>
+                <rect x="80" y="15" width="9" height="60" rx="2" fill="none" stroke="#d97706" stroke-width="2">
+                  <animate attributeName="x" values="78;82;78" dur="0.12s" repeatCount="indefinite" />
+                </rect>
+                <rect x="100" y="15" width="9" height="60" rx="2" fill="none" stroke="#d97706" stroke-width="2">
+                  <animate attributeName="x" values="102;98;102" dur="0.12s" repeatCount="indefinite" />
+                </rect>
+              </g>
+              <rect x="130" y="40" width="24" height="10" rx="3" fill="#d97706">
+                <animate attributeName="y" values="38;42;38" dur="0.1s" repeatCount="indefinite" />
+                <animate attributeName="x" values="35;200;35" dur="1.6s" repeatCount="indefinite" />
+              </rect>
+            </svg>
+          `;
+        case "WARN_THERMAL_DIVERGENCE":
+          return `
+            <svg viewBox="0 0 280 90">
+              <line x1="20" y1="30" x2="250" y2="45" stroke="#cbd5e1" stroke-width="2"/>
+              <line x1="20" y1="60" x2="250" y2="45" stroke="#cbd5e1" stroke-width="2"/>
+              <circle cx="215" cy="45" r="22" fill="rgba(217, 119, 6, 0.15)" stroke="#d97706" stroke-width="2"/>
+              <circle cx="215" cy="45" r="14" fill="#d97706" opacity="0.6">
+                <animate attributeName="r" values="12;20;12" dur="1.2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.2s" repeatCount="indefinite" />
+              </circle>
+              <rect x="35" y="40" width="24" height="10" rx="3" fill="#d97706">
+                <animate attributeName="x" values="35;180;35" dur="2.1s" repeatCount="indefinite" />
+              </rect>
+            </svg>
+          `;
+        case "FAIL_OVERSTRAIN_SNAP":
+          return `
+            <svg viewBox="0 0 280 90">
+              <line x1="20" y1="28" x2="110" y2="24" stroke="#e11d48" stroke-width="2.5" />
+              <line x1="140" y1="36" x2="250" y2="45" stroke="#e11d48" stroke-width="2.5" />
+              <circle cx="125" cy="30" r="7" fill="none" stroke="#e11d48" stroke-width="2">
+                <animate attributeName="r" values="4;14;4" dur="0.9s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite" />
+              </circle>
+              <rect x="112" y="39" width="26" height="12" rx="3" fill="#e11d48" stroke="#fff" stroke-width="1.5" />
+              <text x="140" y="75" fill="#e11d48" font-size="11" font-weight="700" font-family="monospace">WARP SNAPPED</text>
+            </svg>
+          `;
+        case "FAIL_BEARING_LOCK":
+        default:
+          return `
+            <svg viewBox="0 0 280 90">
+              <circle cx="140" cy="45" r="24" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 3"/>
+              <polygon points="140,25 145,38 158,38 147,46 151,59 140,50 129,59 133,46 122,38 135,38" fill="#e11d48">
+                <animate attributeName="opacity" values="1;0.2;1" dur="0.25s" repeatCount="indefinite" />
+              </polygon>
+              <text x="75" y="80" fill="#e11d48" font-size="11" font-weight="700" font-family="monospace">CRITICAL BEARING LOCK</text>
+            </svg>
+          `;
+      }
+    }
+
+    function syncFleetTelemetry() {
+      fleetLooms.forEach(l => {
+        if (!l.severity.includes('FAILURE')) {
+          l.vibration = Math.max(0.9, parseFloat((l.vibration + (Math.random() * 0.08 - 0.04)).toFixed(2)));
+          l.rpm = Math.round(l.rpm + (Math.random() * 6 - 3));
+        }
+      });
+
+      const hCnt = fleetLooms.filter(f => f.severity === 'NORMAL').length;
+      const wCnt = fleetLooms.filter(f => f.severity === 'WARNING').length;
+      const fCnt = fleetLooms.filter(f => f.severity === 'FAILURE').length;
+      const avg = fleetLooms.length ? Math.round(fleetLooms.reduce((acc, l) => acc + l.health_score, 0) / fleetLooms.length) : 0;
+
+      document.getElementById('kpiH').innerText = hCnt;
+      document.getElementById('kpiHSub').innerText = `of ${fleetLooms.length} units active`;
+      document.getElementById('kpiW').innerText = wCnt;
+      document.getElementById('kpiF').innerText = fCnt;
+      document.getElementById('kpiAvg').innerText = `${avg}%`;
+
+      const grid = document.getElementById('fleetCardGrid');
+      if (fleetLooms.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 48px; color: var(--text-muted);">No looms registered. Click "+ Add New Loom" above to deploy one.</div>`;
+        return;
+      }
+
+      grid.innerHTML = fleetLooms.map(l => {
+        const cleanSev = l.severity;
+        const colorVar = cleanSev === 'FAILURE' ? '#e11d48' : cleanSev === 'WARNING' ? '#d97706' : '#059669';
+
+        return `
+          <div class="loom-card ${cleanSev}">
+            <div class="card-top-flex">
+              <div>
+                <strong style="font-size:15px; color:var(--obsidian-dark);">${l.loom_id}</strong>
+                <div><span class="case-scenario-tag">${l.case_title}</span></div>
+              </div>
+              <div class="card-actions-group">
+                <span class="badge-pill ${cleanSev}">${cleanSev}</span>
+                <button class="btn-trash-loom" title="Delete Loom Node" onclick="deleteLoomCard('${l.id}')">
+                  <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="fleet-sim-viewport">
+              ${createLoomSvgSimulation(l.sim_type)}
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:4px; color:var(--text-dim);">
+              <span>Operational Health</span>
+              <span style="font-family:monospace; font-weight:700;">${l.health_score}%</span>
+            </div>
+            <div class="track-bar-shell" style="margin-bottom:10px;">
+              <div class="track-fill-line" style="width:${l.health_score}%; background:${colorVar};"></div>
+            </div>
+
+            <div class="tele-chips-4">
+              <div class="chip-item"><div class="chip-item-lbl">VIB</div><div class="chip-item-val">${l.vibration}</div></div>
+              <div class="chip-item"><div class="chip-item-lbl">RPM</div><div class="chip-item-val">${l.rpm}</div></div>
+              <div class="chip-item"><div class="chip-item-lbl">TRQ</div><div class="chip-item-val">${l.torque}</div></div>
+              <div class="chip-item"><div class="chip-item-lbl">TEMP</div><div class="chip-item-val">${(l.process_temp - 273.15).toFixed(1)}°C</div></div>
+            </div>
+
+            <div style="font-size:11.5px; font-weight:600; color:${cleanSev === 'FAILURE' ? '#be123c' : cleanSev === 'WARNING' ? '#b45309' : '#047857'}; margin-top:8px;">
+              ${l.recommendation}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openDeployModal() { document.getElementById('deployModal').style.display = 'flex'; }
+    function closeDeployModal() { document.getElementById('deployModal').style.display = 'none'; }
+    
+    function submitDeployLoom() {
+      const id = "L" + Date.now();
+      const name = document.getElementById('modalLoomId').value || `Loom ${fleetLooms.length + 1}`;
+      const rpm = parseFloat(document.getElementById('modalRpm').value) || 1520;
+      const trq = parseFloat(document.getElementById('modalTrq').value) || 42.0;
+      const vib = parseFloat(document.getElementById('modalVib').value) || 1.75;
+      const temp = parseFloat(document.getElementById('modalTemp').value) || 309.2;
+
+      fleetLooms.push({
+        id: id,
+        loom_id: name,
+        case_title: "Active Deployed Line",
+        sim_type: vib >= 4.5 ? "FAIL_BEARING_LOCK" : vib >= 2.8 ? "WARN_BEARING_VIB" : "NORMAL_SMOOTH",
+        air_temp: 298.2,
+        process_temp: temp,
+        rpm: rpm,
+        torque: trq,
+        tool_wear: 45,
+        current: 12.4,
+        power: Math.round(trq * rpm * (2 * Math.PI / 60)),
+        vibration: vib,
+        severity: vib >= 4.5 ? "FAILURE" : vib >= 2.8 ? "WARNING" : "NORMAL",
+        health_score: vib >= 4.5 ? 14 : vib >= 2.8 ? 58 : 95,
+        recommendation: vib >= 4.5 ? "Immediate maintenance required." : vib >= 2.8 ? "Bearing vibration elevated." : "Operating smoothly."
+      });
+
+      closeDeployModal();
+      syncFleetTelemetry();
+    }
+
+    function copyContact(textStr) {
+      navigator.clipboard.writeText(textStr);
+      alert("Copied to clipboard: " + textStr);
+    }
+
+    window.onload = async () => {
+      try {
+        if (!isMobileViewport() && localStorage.getItem('loomcare_sidebar_collapsed') === '1') {
+          const shell = document.getElementById('appShell');
+          const btn = document.getElementById('sidebarToggleBtn');
+          if (shell) shell.classList.add('sidebar-collapsed');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      } catch (_) {}
+      window.addEventListener('resize', () => {
+        if (!isMobileViewport()) closeMobileAppSidebar();
+      });
+      await ensureAuthenticated();
+      const initialTab = window.location.hash.replace('#', '');
+      const allowedTabs = ['predictions', 'dashboard', 'about', 'help'];
+      if (currentAuthUser && currentAuthUser.is_admin) allowedTabs.push('users');
+      if (allowedTabs.includes(initialTab)) {
+        switchTab(initialTab);
+      }
+      setIdleOutput();
+      syncFleetTelemetry();
+      setInterval(() => {
+        if (document.getElementById('tab-dashboard').classList.contains('active')) {
+          syncFleetTelemetry();
+        }
+      }, 3000);
+    };
+  </script>
+</body>
+</html>

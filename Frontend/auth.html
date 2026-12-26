@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirecting to LoomCare...</title>
+  <script>
+    const qs = window.location.search ? `${window.location.search}&auth=required` : '?auth=required';
+    window.location.replace(`index.html${qs}#authCard`);
+  </script>
+</head>
+<body style="font-family: sans-serif; padding: 32px; background: #f4f1ea; color: #0f172a;">
+  Redirecting to <a href="index.html#authCard">LoomCare Sign In</a>...
+</body>
+</html>

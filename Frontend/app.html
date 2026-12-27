@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LoomCare™ · Intelligent Loom Maintenance Platform</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LoomCare" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -594,6 +602,8 @@
       align-items: center;
     }
     .btn-mode {
+      white-space: nowrap;
+      flex-shrink: 0;
       background: var(--input-bg);
       border: 1px solid var(--border-medium);
       color: var(--text-dim);
@@ -839,6 +849,8 @@
     .state-banner.FAILURE { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
 
     .badge-pill {
+      white-space: nowrap;
+      flex-shrink: 0;
       font-size: 10.5px;
       font-weight: 800;
       text-transform: uppercase;
@@ -1217,7 +1229,7 @@
       <button type="button" class="sidebar-toggle-btn mobile-menu-trigger" onclick="toggleAppSidebar()" title="Open Operations Menu" aria-label="Open Operations Menu">
         <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
-      <a href="index.html" class="brand-wrap" title="Back to LoomCare launch page">
+      <a href="index.html" class="brand-wrap" title="LoomCare Home">
         <div class="brand-avatar">L</div>
         <div class="brand-text">
           <h1>LoomCare™ <span class="brand-badge">AIoT CORE</span></h1>
@@ -1230,11 +1242,6 @@
       <div id="userChip" style="display: none; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 600; color: var(--obsidian-dark); background: var(--input-bg); border: 1px solid var(--border-medium); padding: 5px 10px 5px 12px; border-radius: 8px;">
         <span id="userDisplayName" style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
         <button type="button" onclick="logoutSession()" style="border: 1px solid var(--border-medium); background: var(--card-white); color: var(--text-dim); font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 6px; cursor: pointer;">Log Out</button>
-      </div>
-      <a href="index.html" style="font-size: 12.5px; font-weight: 600; color: var(--text-dim); text-decoration: none; padding: 7px 14px; border: 1px solid var(--border-medium); border-radius: 8px; background: var(--card-white);">Launch Page</a>
-      <div class="status-indicator">
-        <div class="pulse-dot"></div>
-        <span>FASTAPI ONLINE: PORT 8000</span>
       </div>
     </div>
   </header>
@@ -1275,10 +1282,6 @@
         <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span class="nav-label">Users (Admin)</span>
       </button>
-
-      <div class="sidebar-footer-note">
-        LoomCare Console<br/>FastAPI endpoint: port 8000
-      </div>
     </aside>
 
     <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeMobileAppSidebar()"></div>
@@ -1427,7 +1430,7 @@
                 <div id="verdictTitle" style="font-size: 17px; font-weight: 800; text-transform: uppercase;">AWAITING EXECUTION</div>
                 <div id="verdictSub" style="font-size: 12.5px; margin-top: 3px;">Click "Execute Machine Condition Analysis" to evaluate current inputs.</div>
               </div>
-              <div id="verdictScore" style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace;">--%</div>
+              <div id="verdictScore" style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace; white-space: nowrap; flex-shrink: 0;">--%</div>
             </div>
 
             <!-- Single Random Forest Risk Gauge -->
@@ -1532,7 +1535,7 @@
           <h2>Industrial Weaving Fundamentals & Interactive Simulation Guide</h2>
           
           <div class="info-callout">
-            <strong>The Core Process:</strong> An automated industrial weaving loom interlaces thousands of longitudinal threads (the <strong>Warp</strong>) with horizontal transverse threads (the <strong>Weft</strong>) at cycle rates reaching up to 1,500 picks per minute. The LoomCare system integrates IoT edge sensors and Random Forest classification to detect micro-vibrations, thermal runaway, and torque overstrain before catastrophic failures occur[cite: 1].
+            <strong>The Core Process:</strong> An automated industrial weaving loom interlaces thousands of longitudinal threads (the <strong>Warp</strong>) with horizontal transverse threads (the <strong>Weft</strong>) at cycle rates reaching up to 1,500 picks per minute. The LoomCare system integrates IoT edge sensors and Random Forest classification to detect micro-vibrations, thermal runaway, and torque overstrain before catastrophic failures occur.
           </div>
 
           <h3 class="section-headline">
@@ -1540,7 +1543,7 @@
             Interactive Simulation Showcase: What Each Mechanical Animation Depicts
           </h3>
           <p style="color: var(--text-dim); margin-bottom: 20px;">
-            Below are live, interactive representations of the four primary mechanical movements in industrial looms[cite: 1]:
+            Below are live, interactive representations of the four primary mechanical movements in industrial looms:
           </p>
 
           <div class="sim-lab-grid">
@@ -1578,7 +1581,7 @@
                 </svg>
               </div>
               <p>
-                <strong>Mechanical Function:</strong> A high-velocity shuttle, rapier band, or air-jet projectile traverses across the open shed in milliseconds to lay the horizontal weft yarn[cite: 1].
+                <strong>Mechanical Function:</strong> A high-velocity shuttle, rapier band, or air-jet projectile traverses across the open shed in milliseconds to lay the horizontal weft yarn.
                 <br><br>
                 <strong>What Faults Look Like:</strong> In Overstrain failures, the carriage decelerates abruptly or catches halfway, snapping warp threads and causing machine trip stops.
               </p>
@@ -1632,7 +1635,7 @@
                 <strong>Frame Vibration:</strong> &lt; 2.8 mm/s<br>
                 <strong>Thermal Divergence (&Delta;T):</strong> &lt; 11.5 K<br>
                 <strong>Shaft Torque:</strong> 35 – 50 Nm<br>
-                Linkages glide smoothly and electrical power consumption matches design baselines[cite: 1]. Safe for uninterrupted production.
+                Linkages glide smoothly and electrical power consumption matches design baselines. Safe for uninterrupted production.
               </p>
             </div>
             <div class="condition-box c-warning">
@@ -1671,26 +1674,26 @@
             <tbody>
               <tr>
                 <td><strong>Frame Vibration</strong></td>
-                <td>MPU6050 6-DOF Accelerometer[cite: 1]</td>
-                <td>Loom mainshaft bearing housing & frame cast[cite: 1]</td>
+                <td>MPU6050 6-DOF Accelerometer</td>
+                <td>Loom mainshaft bearing housing & frame cast</td>
                 <td>1.2 – 2.2 mm/s RMS</td>
               </tr>
               <tr>
                 <td><strong>Process Temperature</strong></td>
-                <td>DS18B20 1-Wire Digital Probe[cite: 1]</td>
-                <td>Drive motor shell & reduction gearbox sump[cite: 1]</td>
+                <td>DS18B20 1-Wire Digital Probe</td>
+                <td>Drive motor shell & reduction gearbox sump</td>
                 <td>305 – 310 K (32 – 37°C)</td>
               </tr>
               <tr>
                 <td><strong>Shaft Speed (RPM)</strong></td>
-                <td>Tachometer IR Optocoupler[cite: 1]</td>
-                <td>Main drive flywheel disc[cite: 1]</td>
+                <td>Tachometer IR Optocoupler</td>
+                <td>Main drive flywheel disc</td>
                 <td>1,450 – 1,600 RPM</td>
               </tr>
               <tr>
                 <td><strong>Current & Power</strong></td>
-                <td>INA219 I2C Current Sensor[cite: 1]</td>
-                <td>Motor power distribution rail[cite: 1]</td>
+                <td>INA219 I2C Current Sensor</td>
+                <td>Motor power distribution rail</td>
                 <td>11.0 – 13.5 A / 6.0 – 7.2 kW</td>
               </tr>
             </tbody>
@@ -1747,7 +1750,7 @@
             <ul style="padding-left: 20px; font-size: 13.5px; color: var(--text-dim); line-height: 2;">
               <li><strong>Red Flag (FAILURE):</strong> Press emergency stop button immediately. Check shuttle race for jammed yarn and inspect motor temperature.</li>
               <li><strong>Yellow Flag (WARNING):</strong> Machine is safe for current shift. Inspect bearing lubrication levels and clean cooling vents.</li>
-              <li><strong>Sensor Calibration:</strong> If frame vibration reads &gt; 2.0 mm/s while stationary, re-zero MPU6050 accelerometer offset[cite: 1].</li>
+              <li><strong>Sensor Calibration:</strong> If frame vibration reads &gt; 2.0 mm/s while stationary, re-zero MPU6050 accelerometer offset.</li>
               <li><strong>Technical Escalation:</strong> Reach engineering directly at <strong>+91 7993772673</strong> or dispatch logs to <strong>harshith3987@gmail.com</strong>.</li>
             </ul>
           </div>
@@ -1776,10 +1779,10 @@
           <div class="kpi-tile">
             <div class="kpi-title">Email / Password</div>
             <div class="kpi-num" id="kpiUsersLocal" style="color: var(--emerald);">0</div>
-            <div class="kpi-sub">Argon2id local accounts</div>
+            <div class="kpi-sub">Local email accounts</div>
           </div>
           <div class="kpi-tile">
-            <div class="kpi-title">Google OAuth</div>
+            <div class="kpi-title">Google Sign-In</div>
             <div class="kpi-num" id="kpiUsersGoogle" style="color: var(--cobalt);">0</div>
             <div class="kpi-sub">Google sign-in accounts</div>
           </div>
@@ -1961,7 +1964,7 @@
           `;
         }).join('');
       } catch (_) {
-        showUsersAlert('Could not reach backend server on port 8000.', 'error');
+        showUsersAlert('Unable to reach the service. Please try again.', 'error');
       }
     }
 
@@ -2513,5 +2516,6 @@
       }, 3000);
     };
   </script>
+  <script src="/pwa-install.js" defer></script>
 </body>
 </html>

@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LoomCare | Intelligent Loom Maintenance Platform</title>
+  <meta name="description" content="Intelligent predictive maintenance platform for automated industrial weaving looms." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LoomCare" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -1332,11 +1341,6 @@
       </nav>
 
       <div class="header-actions">
-        <div class="api-pill" id="apiStatusPill" aria-live="polite">
-          <span class="api-dot" aria-hidden="true"></span>
-          <span id="apiStatusText">Checking API</span>
-        </div>
-
         <div class="header-user" id="headerUser">
           <span class="user-avatar-sm" id="headerAvatar">U</span>
           <span class="header-user-name" id="headerUserName"></span>
@@ -1402,7 +1406,7 @@
                   <span>Continue with Google</span>
                 </div>
               </div>
-              <p class="google-hint" id="googleHint">Loading Google Sign-In...</p>
+              <p class="google-hint" id="googleHint"></p>
             </div>
 
             <div class="auth-divider">or continue with email</div>
@@ -1429,12 +1433,6 @@
 
               <button type="submit" class="auth-submit" id="submitBtn">Sign In</button>
             </form>
-
-            <div class="auth-trust-row">
-              <span>Argon2id</span>
-              <span>HttpOnly JWT</span>
-              <span>Google OAuth 2.0</span>
-            </div>
           </div>
 
           <!-- Logged-In Welcome Card -->
@@ -1654,8 +1652,8 @@
           </div>
           <div class="pipeline-step">
             <div class="pipeline-step-num">STEP 02</div>
-            <h3>FastAPI Inference</h3>
-            <p>The backend combines Decision Tree and Random Forest classifiers with explicit mechanical safety bounds on port 8000.</p>
+            <h3>Predictive Inference</h3>
+            <p>Decision Tree and Random Forest models combine with mechanical safety bounds to classify loom health in real time.</p>
           </div>
           <div class="pipeline-step">
             <div class="pipeline-step-num">STEP 03</div>
@@ -1881,28 +1879,6 @@
       if (googleClientIdCache) renderGoogleButton(googleClientIdCache);
     }
 
-    async function checkApiHealth() {
-      const pill = document.getElementById('apiStatusPill');
-      const text = document.getElementById('apiStatusText');
-      if (!pill || !text) return;
-      try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 2500);
-        const res = await fetch(`${API_BASE}/health`, { signal: controller.signal });
-        clearTimeout(timer);
-        if (res.ok) {
-          pill.classList.add('is-online');
-          text.textContent = 'API online';
-        } else {
-          pill.classList.remove('is-online');
-          text.textContent = 'API degraded';
-        }
-      } catch {
-        pill.classList.remove('is-online');
-        text.textContent = 'API offline';
-      }
-    }
-
     async function checkSession() {
       try {
         const res = await fetch(`${API_BASE}/auth/me`, authFetchOptions());
@@ -1938,7 +1914,7 @@
         renderSessionUI(data.user);
         window.location.assign(getSafeNextUrl());
       } catch (_) {
-        showAlert('Could not reach the backend API.');
+        showAlert('Connection error. Please try again.');
       }
     }
 
@@ -1964,7 +1940,7 @@
         text: 'continue_with',
         shape: 'rectangular'
       });
-      hint.textContent = 'Works for both new sign-ups and returning logins.';
+      hint.textContent = '';
     }
 
     async function initGoogleConfig() {
@@ -1977,10 +1953,10 @@
           googleClientIdCache = cfg.google_client_id;
           renderGoogleButton(cfg.google_client_id);
         } else {
-          hint.innerHTML = 'Add <code>GOOGLE_CLIENT_ID</code> to <code>Backend/.env</code> to enable Google Sign-In.';
+          hint.textContent = '';
         }
       } catch (_) {
-        hint.textContent = 'Start FastAPI on port 8000 to sign in.';
+        hint.textContent = 'Sign-in is temporarily unavailable. Please try again.';
       }
     }
 
@@ -2035,7 +2011,7 @@
         renderSessionUI(data.user);
         window.location.assign(getSafeNextUrl());
       } catch (_) {
-        showAlert('Could not reach the backend API.');
+        showAlert('Connection error. Please try again.');
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;
@@ -2063,9 +2039,9 @@
     }
 
     switchAuthMode(authMode);
-    checkApiHealth();
     checkSession();
     initGoogleConfig();
   </script>
+  <script src="/pwa-install.js" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ LoomCare is a predictive maintenance prototype for industrial weaving looms. It 
 
 The web application includes a diagnostic workspace, a simulated fleet dashboard, interactive loom-motion visualizations, and an admin panel for user management.
 
-**Current scope:** The application evaluates manually entered or preset telemetry. Live sensor ingestion, persistent fleet management, and production deployment are planned. The diagnostic thresholds have not been validated on operating looms.
+**Current scope:** LoomCare is deployed online with a Vercel frontend, a FastAPI backend on Render, and permanent PostgreSQL storage on Neon (with SQLite fallback for local runs). It evaluates manually entered or benchmark telemetry; the diagnostic thresholds are prototype values and have not been validated on operating looms.
 
 ## Live Links
 
@@ -19,7 +19,7 @@ The web application includes a diagnostic workspace, a simulated fleet dashboard
 - [System architecture](#system-architecture)
 - [Machine-learning pipeline](#machine-learning-pipeline)
 - [Diagnostic rules](#diagnostic-rules)
-- [Hardware integration plan](#hardware-integration-plan)
+- [Deployment](#deployment)
 - [Local setup](#local-setup)
 - [Google Sign-In](#google-sign-in)
 - [Using the application](#using-the-application)
@@ -34,36 +34,39 @@ The web application includes a diagnostic workspace, a simulated fleet dashboard
 
 | Feature | Current behavior |
 |---|---|
-| Machine diagnostics | Evaluates eight telemetry inputs using Decision Tree and Random Forest classifiers alongside physical thresholds. |
-| Maintenance guidance | Returns a condition assessment, fault indicators, and recommended actions. |
-| Loom visualization | Animates shedding, picking, beat-up, and the main drive rotor based on shaft speed and fault severity. |
+| Launch and sign-in | Unified landing page with an embedded Sign In / Create Account card supporting email/password and Google Sign-In. |
+| Interactive loom view | Plays a brief Shuttle Pass reveal on login, renders a light full-viewport animated loom background with mouse parallax, and provides clickable parameter pins synced to telemetry inputs. |
+| Full Loom View | Hides the form panels to show the animated loom full screen with state-reactive visuals (`STANDBY`, `NORMAL`, `WARNING`, `FAILURE`) and a live telemetry bar. |
+| Machine diagnostics | Evaluates eight telemetry inputs using Decision Tree and Random Forest classifiers alongside physical thresholds, starting blank with scenario presets until executed. |
+| Maintenance guidance | Returns a condition assessment, risk gauge, root-cause breakdown, and recommended actions. |
 | Fleet dashboard | Displays simulated loom cards, health summaries, and controls to add or remove units. Fleet changes are not yet persisted. |
-| Operator workspace | Provides prediction presets, an interactive loom reference, and operator procedures. |
-| Authentication | Supports email/password and optional Google Sign-In. |
-| Admin panel | Lets authorized administrators search and manage registered accounts. |
+| Installable mobile app (PWA) | Ships with a web app manifest, custom LoomCare icons, service worker, and an install prompt for Android/desktop browsers (plus Add to Home Screen guidance on iOS Safari). |
+| Authentication and RBAC | Argon2id password hashing, JWT sessions (`HttpOnly` cookie + `Bearer` token), Google ID-token verification, and an allowlisted admin role. |
+| Admin users panel | Lets authorized administrators view, search, auto-refresh (every 10 s), and delete registered accounts stored in Neon PostgreSQL. |
 
 ## System architecture
 
-The browser loads a static frontend and sends requests to a FastAPI backend. The backend handles authentication, runs model inference, and applies diagnostic rules. SQLite stores user accounts.
+The frontend is hosted as a static site on **Vercel** and communicates with the **FastAPI** backend on **Render**. Authentication supports both `HttpOnly` cookies (same-origin/local) and `Authorization: Bearer` tokens (cross-origin Vercel to Render). User accounts are stored permanently in **Neon PostgreSQL**, with automatic fallback to **SQLite** when `DATABASE_URL` is not set.
 
 ```mermaid
 flowchart LR
-    subgraph Frontend["Browser frontend · port 5500"]
-        Launch["Launch page and sign-in"]
-        Workspace["Operations workspace"]
-        Admin["Admin panel"]
+    subgraph Frontend["Frontend · Vercel / local :5500"]
+        Launch["Launch page and sign-in<br/>(index.html)"]
+        Workspace["Animated loom workspace<br/>(app.html)"]
+        Admin["Admin users panel<br/>(app.html#users)"]
+        PWA["PWA manifest + SW"]
     end
 
-    subgraph Backend["FastAPI backend · port 8000"]
-        Auth["Authentication and user management"]
-        Predict["Prediction API"]
-        Rules["Diagnostic rules"]
-        DB[("SQLite user database")]
+    subgraph Backend["FastAPI backend · Render / local :8000"]
+        Auth["Authentication and admin API<br/>(auth.py)"]
+        Predict["Prediction API and rules<br/>(main.py)"]
+        DBLayer["Dual DB layer<br/>(db.py)"]
     end
 
+    Neon[("Neon PostgreSQL<br/>(SQLite fallback locally)")]
     Google["Google Identity Services"]
 
-    subgraph Models["ML artifacts"]
+    subgraph Models["ML artifacts (scikit-learn 1.9.1)"]
         DT["Decision Tree"]
         RF["Random Forest"]
     end
@@ -71,10 +74,10 @@ flowchart LR
     Launch --> Auth
     Launch <--> Google
     Google -->|"ID token for verification"| Auth
-    Auth <--> DB
-    Workspace -->|"Telemetry and session cookie"| Predict
+    Auth <--> DBLayer
+    DBLayer <--> Neon
+    Workspace -->|"Telemetry + Bearer/Cookie"| Predict
     Admin --> Auth
-    Predict --> Rules
     Predict --> DT
     Predict --> RF
 ```
@@ -154,7 +157,7 @@ Reported results on the 2,000-record stratified holdout:
 | Precision | 95.77% | 94.44% |
 | Recall | 100.00% | 100.00% |
 | F1-score | 97.84% | 97.14% |
-| ROC-AUC | 99.95% | 99.97% |
+| ROC-AUC | 99.95% | 99.96% |
 
 The holdout results do not establish performance on unseen industrial looms. The next evaluation step is to test on independently collected machine data and report missed failures, false alarms, and performance by fault type.
 
@@ -166,14 +169,12 @@ From the project root, with the virtual environment activated:
 python ML_Pipeline/train_models.py
 ```
 
-The training script is intended to export:
+The training script exports both artifacts directly into `ML_Pipeline/` using cross-platform paths:
 
 - `ML_Pipeline/decision_tree_loom.joblib`
 - `ML_Pipeline/random_forest_loom.joblib`
 
-The current script may use lowercase directory names. On case-sensitive filesystems, make its paths match `Data/` and `ML_Pipeline/` before running it.
-
-The existing artifacts were serialized with scikit-learn 1.6.1. Retrain them in the target environment to resolve version-mismatch warnings.
+Both serialized artifacts match the pinned `scikit-learn==1.9.1` version in `Backend/requirements.txt`.
 
 ## Diagnostic rules
 
@@ -206,20 +207,29 @@ The implementation also flags process temperatures at or above 314 K. Tool-wear 
 
 These presets demonstrate the diagnostic workflow. They are not independent validation cases.
 
-## Hardware integration plan
+## Deployment
 
-The proposed edge layer uses an ESP32 or similar controller to collect sensor readings and forward telemetry to the backend.
+### Frontend (Vercel)
 
-| Measurement | Proposed sensor | Interface | Proposed location |
-|---|---|---|---|
-| Frame vibration | MPU6050 accelerometer | I²C | Mainshaft bearing housing or frame |
-| Process temperature | DS18B20 probe | 1-Wire | Motor shell or gearbox |
-| Shaft speed | IR optocoupler tachometer | Digital pulse input | Main drive flywheel |
-| Motor current and power | INA219 monitor | I²C | Compatible low-voltage measurement circuit |
+- Import the GitHub repository in Vercel.
+- Set **Root Directory** to `Frontend` and **Framework Preset** to `Other` (no build command or environment variables required).
+- `Frontend/vercel.json` serves `manifest.webmanifest` with the correct MIME type and prevents stale caching on `sw.js`.
+- Production URL: `https://csp-loomcare-frontend.vercel.app`
 
-The current application does not ingest live hardware readings. The integration still needs a measurement design for air temperature, torque, and tool wear, plus calibration for vibration velocity and motor power.
+### Backend (Render)
 
-Sensor selection, electrical isolation, and measurement ranges must be verified against the actual loom before installation.
+- **Root Directory:** *(blank)*
+- **Build Command:** `pip install -r Backend/requirements.txt`
+- **Start Command:** `uvicorn main:app --app-dir Backend --host 0.0.0.0 --port $PORT`
+- **Environment Variables:** `JWT_SECRET`, `JWT_EXPIRE_HOURS`, `COOKIE_SECURE=true`, `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS`, `FRONTEND_ORIGINS`, and `DATABASE_URL`.
+- FastAPI also mounts `Frontend/` as a fallback static directory and exposes `GET / HEAD /health` returning active database mode (`postgres` or `sqlite`) and loaded ML model flags.
+- Production URL: `https://csp-loomcare.onrender.com`
+
+### Database (Neon PostgreSQL)
+
+- Create a PostgreSQL database on Neon and add the pooled `postgresql://...` connection string as `DATABASE_URL` in Render (and optionally in local `Backend/.env`).
+- `Backend/db.py` creates the `users` table and case-insensitive `LOWER(email)` unique index automatically on startup.
+- When `DATABASE_URL` is omitted, `Backend/db.py` automatically falls back to local SQLite (`Backend/loomcare.db`).
 
 ## Local setup
 
@@ -290,7 +300,8 @@ Set the generated value in `Backend/.env`.
 | `GOOGLE_CLIENT_ID` | Empty | Optional Google web client ID. |
 | `FRONTEND_ORIGINS` | `http://127.0.0.1:5500,http://localhost:5500` | Allowed frontend origins. |
 | `ADMIN_EMAILS` | Empty | Comma-separated administrator email addresses. |
-| `LOOMCARE_DB_PATH` | `Backend/loomcare.db` | SQLite database location. |
+| `DATABASE_URL` | Empty | Optional PostgreSQL connection string (Neon / Supabase / Render). Uses SQLite when empty. |
+| `LOOMCARE_DB_PATH` | `Backend/loomcare.db` | SQLite database location when `DATABASE_URL` is not set. |
 
 Example:
 
@@ -338,7 +349,7 @@ python -m http.server 5500 --bind 127.0.0.1 --directory Frontend
 | About the loom | `http://127.0.0.1:5500/app.html#about` |
 | Help and support | `http://127.0.0.1:5500/app.html#help` |
 | Admin users | `http://127.0.0.1:5500/app.html#users` |
-| Backend health | `http://127.0.0.1:8000` |
+| Backend health | `http://127.0.0.1:8000/health` |
 | API documentation | `http://127.0.0.1:8000/docs` |
 
 Use the same hostname throughout the session. Mixing `localhost` and `127.0.0.1` can prevent the browser from sending the session cookie.
@@ -355,6 +366,8 @@ To enable Google Sign-In:
 4. Add the following authorized JavaScript origins:
    - `http://127.0.0.1:5500`
    - `http://localhost:5500`
+   - `https://csp-loomcare-frontend.vercel.app`
+   - `https://csp-loomcare.onrender.com`
 5. Leave authorized redirect URIs empty for the popup ID-token flow.
 6. Copy the client ID into `GOOGLE_CLIENT_ID` in `Backend/.env`.
 7. Restart the backend.
@@ -393,15 +406,15 @@ The interactive API documentation is available at `http://127.0.0.1:8000/docs`.
 
 | Method | Endpoint | Access | Purpose |
 |---|---|---|---|
-| `GET` | `/` | Public | Service status and active model information |
+| `GET` / `HEAD` | `/health` | Public | Service status, active database (`postgres` or `sqlite`), auth flags, and loaded model status |
 | `GET` | `/auth/config` | Public | Google Sign-In configuration |
 
 ### Authentication and administration
 
 | Method | Endpoint | Access | Purpose |
 |---|---|---|---|
-| `POST` | `/auth/signup` | Public | Create a local account |
-| `POST` | `/auth/login` | Public | Sign in with email and password |
+| `POST` | `/auth/signup` | Public | Create a local account (sets `HttpOnly` cookie and returns `access_token`) |
+| `POST` | `/auth/login` | Public | Sign in with email and password (sets `HttpOnly` cookie and returns `access_token`) |
 | `POST` | `/auth/google` | Public | Verify a Google ID token and create or link an account |
 | `POST` | `/auth/logout` | Public | Clear the session cookie |
 | `GET` | `/auth/me` | Signed in | Return the current user and admin status |
@@ -473,16 +486,25 @@ Actual scores depend on the loaded model artifacts and whether the fallback is a
 ```text
 CSP/
 ├── Backend/
-│   ├── main.py                 # FastAPI app and prediction routes
-│   ├── auth.py                 # Authentication and admin routes
-│   ├── db.py                   # SQLite schema and account operations
-│   ├── requirements.txt
+│   ├── main.py                 # FastAPI app, /health, prediction routes, static fallback
+│   ├── auth.py                 # Authentication, Bearer/cookie JWT, and admin routes
+│   ├── db.py                   # Dual PostgreSQL (Neon) / SQLite user store
+│   ├── requirements.txt        # Python dependencies (pinned scikit-learn==1.9.1, psycopg)
 │   └── .env.example            # Configuration template
 ├── Frontend/
-│   ├── index.html              # Launch page and sign-in
-│   ├── app.html                # Operations workspace
+│   ├── index.html              # Unified launch page and sign-in
+│   ├── app.html                # Operations workspace, animated loom, admin panel
 │   ├── auth.html               # Legacy sign-in redirect
+│   ├── manifest.webmanifest    # PWA manifest for installable mobile app
+│   ├── sw.js                   # Service worker (network-first shell caching)
+│   ├── pwa-install.js          # Install prompt banner (Android/desktop + iOS hint)
+│   ├── vercel.json             # Vercel headers for manifest and service worker
 │   └── assets/
+│       ├── logo.png
+│       ├── icon-192.png
+│       ├── icon-512.png
+│       ├── icon-maskable-512.png
+│       ├── apple-touch-icon.png
 │       ├── hero-loom.jpg
 │       └── sensor-bearing.jpg
 ├── ML_Pipeline/
@@ -501,36 +523,28 @@ Local runtime files such as `.env`, `loomcare.db`, and `venv/` are excluded from
 
 | Layer | Technologies |
 |---|---|
-| Frontend | HTML5, CSS3, JavaScript, inline SVG |
+| Frontend | HTML5, CSS3, Vanilla JavaScript, HTML5 Canvas, inline SVG |
+| PWA | Web App Manifest, Service Worker, custom install banner |
 | Backend | Python, FastAPI, Uvicorn, Pydantic |
-| Machine learning | scikit-learn, pandas, NumPy, joblib |
-| Database | SQLite |
-| Authentication | Argon2id, JWT session cookies, Google Identity Services |
-| Proposed edge layer | ESP32, MPU6050, DS18B20, IR tachometer, INA219 |
+| Machine learning | scikit-learn (`1.9.1`), pandas, NumPy, joblib |
+| Database | PostgreSQL (Neon) via `psycopg[binary]`, SQLite fallback locally |
+| Authentication | Argon2id (`pwdlib`), JWT (`PyJWT`, `HttpOnly` cookie + `Bearer`), Google Identity Services (`google-auth`) |
+| Hosting | Vercel (frontend), Render (backend API), Neon (database) |
 
 ## Roadmap
 
 ### Model evaluation
 
-- [ ] Retrain and export models with the project’s pinned dependency versions.
 - [ ] Verify the relationship between binary failure labels and failure-mode labels.
-- [ ] Evaluate on independently collected loom telemetry.
+- [ ] Evaluate on independently collected telemetry datasets.
 - [ ] Report confusion matrices and false-alarm rates by fault type.
 
 ### Application
 
-- [ ] Persist fleet units and diagnostic history.
+- [ ] Persist fleet units and diagnostic history in PostgreSQL.
 - [ ] Connect the fleet dashboard to `/predict_fleet`.
 - [ ] Display Decision Tree and Random Forest outputs side by side.
-- [ ] Preserve valid zero-valued telemetry inputs in the frontend.
-- [ ] Update training paths for case-sensitive filesystems.
-
-### IoT and deployment
-
-- [ ] Connect calibrated sensors through an edge controller.
-- [ ] Add live telemetry ingestion, historical trends, and alert logs.
-- [ ] Deploy over HTTPS with production session settings.
-- [ ] Evaluate a managed database for multi-user deployment.
+- [ ] Add diagnostic history charts and exportable reports.
 
 ## Troubleshooting
 

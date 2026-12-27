@@ -16,6 +16,7 @@ CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(CURRENT_DIR, ".env"))
 
 from auth import get_current_user, get_google_client_id, router as auth_router
+from db import get_db_backend_name
 
 app = FastAPI(title="Loom Health Monitor API", version="4.5.0")
 
@@ -205,6 +206,7 @@ def health():
     return {
         "system": "Loom Health Monitor API",
         "status": "online",
+        "database": get_db_backend_name(),
         "auth_enabled": True,
         "google_enabled": bool(get_google_client_id()),
         "models_active": {

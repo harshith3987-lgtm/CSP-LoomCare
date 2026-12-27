@@ -10,3 +10,4 @@ PyJWT
 google-auth
 requests
 python-dotenv
+psycopg[binary]>=3.2.0

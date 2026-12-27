@@ -73,6 +73,506 @@
       --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.08);
     }
 
+    /* ==========================================================================
+       FULL-VIEWPORT REALISTIC ANIMATED LOOM BACKGROUND (LIGHT ARCHITECTURAL LAYER)
+       ========================================================================== */
+    .live-loom-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #f4f1ea;
+      pointer-events: none;
+    }
+    .live-loom-photo {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      object-position: center 44%;
+      opacity: 0.34;
+      filter: brightness(1.06) contrast(0.96) saturate(0.8);
+      transform: translate3d(var(--par-x, 0px), var(--par-y, 0px), 0) scale(1.04);
+      transition: transform 220ms ease-out, filter 450ms ease, opacity 450ms ease;
+      animation: loomAmbientDrift 24s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes loomAmbientDrift {
+      0% { scale: 1.02; }
+      100% { scale: 1.08; }
+    }
+    .live-loom-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 46% 36%, rgba(2, 132, 199, 0.08), transparent 54%),
+        linear-gradient(180deg, rgba(244, 241, 234, 0.62) 0%, rgba(244, 241, 234, 0.44) 48%, rgba(244, 241, 234, 0.68) 100%);
+      transition: background 450ms ease;
+    }
+    body.loom-state-NORMAL .live-loom-scrim {
+      background:
+        radial-gradient(circle at 46% 36%, rgba(5, 150, 105, 0.12), transparent 54%),
+        linear-gradient(180deg, rgba(244, 241, 234, 0.56) 0%, rgba(236, 253, 245, 0.42) 50%, rgba(244, 241, 234, 0.64) 100%);
+    }
+    body.loom-state-WARNING .live-loom-scrim {
+      background:
+        radial-gradient(circle at 36% 60%, rgba(217, 119, 6, 0.18), transparent 50%),
+        linear-gradient(180deg, rgba(255, 251, 235, 0.56) 0%, rgba(244, 241, 234, 0.44) 50%, rgba(244, 241, 234, 0.66) 100%);
+    }
+    body.loom-state-FAILURE .live-loom-scrim {
+      background:
+        radial-gradient(circle at 46% 52%, rgba(225, 29, 72, 0.22), transparent 52%),
+        linear-gradient(180deg, rgba(255, 241, 242, 0.56) 0%, rgba(244, 241, 234, 0.42) 50%, rgba(244, 241, 234, 0.68) 100%);
+    }
+    body.loom-state-FAILURE .live-loom-photo {
+      opacity: 0.42;
+      animation: loomAmbientDrift 24s ease-in-out infinite alternate, bgFailShake 0.14s linear infinite;
+    }
+    body.loom-state-WARNING .live-loom-photo {
+      opacity: 0.38;
+      animation: loomAmbientDrift 24s ease-in-out infinite alternate, bgWarnJitter 0.26s linear infinite;
+    }
+    @keyframes bgWarnJitter {
+      0%, 100% { margin-left: 0; margin-top: 0; }
+      50% { margin-left: 1px; margin-top: -1px; }
+    }
+    @keyframes bgFailShake {
+      0% { margin-left: -2.5px; margin-top: 1.5px; }
+      25% { margin-left: 2.5px; margin-top: -2px; }
+      50% { margin-left: -2px; margin-top: -1.5px; }
+      75% { margin-left: 2px; margin-top: 2px; }
+      100% { margin-left: 0; margin-top: 0; }
+    }
+    #loomCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Translucent glass chrome floating cleanly over the ENTIRE live animated loom */
+    header.top-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.48) !important;
+      backdrop-filter: blur(14px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+    }
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      background: transparent !important;
+    }
+    aside.sidebar {
+      background: rgba(255, 255, 255, 0.34) !important;
+      backdrop-filter: blur(12px) saturate(135%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
+      border-right: 1px solid rgba(15, 23, 42, 0.08) !important;
+    }
+    aside.sidebar .nav-btn {
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      color: var(--obsidian-dark);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    aside.sidebar .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(15, 23, 42, 0.16);
+      color: var(--obsidian-dark);
+    }
+    aside.sidebar .nav-btn.active {
+      background: var(--obsidian-dark) !important;
+      border-color: var(--obsidian-dark) !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    }
+    aside.sidebar .nav-header-lbl {
+      color: var(--obsidian-muted);
+    }
+    .sidebar-toggle-btn {
+      background: rgba(255, 255, 255, 0.68) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    main.viewport {
+      background: transparent !important;
+    }
+    .page-head h2 {
+      color: var(--obsidian-dark) !important;
+      text-shadow: 0 1px 12px rgba(255, 255, 255, 0.7);
+    }
+    .page-head p {
+      color: var(--obsidian-subtle) !important;
+    }
+    .card, .kpi-tile, .support-box, .about-article {
+      background: rgba(255, 255, 255, 0.76) !important;
+      backdrop-filter: blur(18px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+    }
+    .input-tile {
+      background: rgba(255, 255, 255, 0.68) !important;
+    }
+    /* Crisp light-frosted frame around the realistic Digital Twin window */
+    .twin-stage {
+      --twin-accent: #0284c7;
+      --twin-accent-soft: rgba(2, 132, 199, 0.12);
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(18px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.88) !important;
+      color: var(--obsidian-dark) !important;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.1) !important;
+    }
+    .twin-stage.state-NORMAL {
+      --twin-accent: #059669;
+      --twin-accent-soft: rgba(5, 150, 105, 0.12);
+    }
+    .twin-stage.state-WARNING {
+      --twin-accent: #d97706;
+      --twin-accent-soft: rgba(217, 119, 6, 0.14);
+      background: rgba(255, 251, 235, 0.78) !important;
+    }
+    .twin-stage.state-FAILURE {
+      --twin-accent: #e11d48;
+      --twin-accent-soft: rgba(225, 29, 72, 0.14);
+      background: rgba(255, 241, 242, 0.80) !important;
+    }
+    .twin-heading { color: var(--obsidian-dark) !important; }
+    .twin-readout-chip {
+      background: rgba(255, 255, 255, 0.78) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      color: var(--text-dim) !important;
+    }
+    .twin-readout-chip strong { color: var(--obsidian-dark) !important; }
+    .btn-replay-intro {
+      background: rgba(255, 255, 255, 0.82) !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+      color: var(--obsidian-dark) !important;
+    }
+    .btn-replay-intro:hover {
+      background: var(--obsidian-dark) !important;
+      border-color: var(--obsidian-dark) !important;
+      color: #ffffff !important;
+    }
+    .hotspot-btn {
+      background: rgba(255, 255, 255, 0.74) !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+      color: var(--obsidian-dark) !important;
+    }
+    .hotspot-btn:hover {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: var(--twin-accent) !important;
+    }
+    .hotspot-label { color: var(--text-dim) !important; }
+    .hotspot-val { color: var(--obsidian-dark) !important; }
+
+    /* In Full Loom View (Cinema Mode), reveal the rich full-clarity loom photo */
+    body.cinema-mode .live-loom-photo {
+      opacity: 1 !important;
+      filter: brightness(0.92) contrast(1.06) saturate(1.04) !important;
+    }
+    body.cinema-mode.loom-state-NORMAL .live-loom-photo {
+      filter: brightness(0.92) contrast(1.06) saturate(1.08) !important;
+    }
+    body.cinema-mode.loom-state-WARNING .live-loom-photo {
+      filter: brightness(0.86) contrast(1.1) sepia(0.24) saturate(1.2) !important;
+    }
+    body.cinema-mode.loom-state-FAILURE .live-loom-photo {
+      filter: brightness(0.76) contrast(1.18) saturate(1.3) hue-rotate(-14deg) !important;
+    }
+    body.cinema-mode .live-loom-scrim {
+      background: linear-gradient(180deg, rgba(2,6,23,0.34) 0%, rgba(2,6,23,0.06) 50%, rgba(2,6,23,0.60) 100%) !important;
+    }
+    body.cinema-mode.loom-state-NORMAL .live-loom-scrim {
+      background:
+        radial-gradient(circle at 48% 45%, rgba(16, 185, 129, 0.22), transparent 52%),
+        linear-gradient(180deg, rgba(2,6,23,0.30) 0%, rgba(2,6,23,0.04) 50%, rgba(2,6,23,0.58) 100%) !important;
+    }
+    body.cinema-mode.loom-state-WARNING .live-loom-scrim {
+      background:
+        radial-gradient(circle at 36% 60%, rgba(245, 158, 11, 0.34), transparent 46%),
+        linear-gradient(180deg, rgba(24,18,6,0.36) 0%, rgba(24,18,6,0.10) 50%, rgba(2,6,23,0.66) 100%) !important;
+    }
+    body.cinema-mode.loom-state-FAILURE .live-loom-scrim {
+      background:
+        radial-gradient(circle at 46% 52%, rgba(244, 63, 94, 0.42), transparent 50%),
+        linear-gradient(180deg, rgba(36,8,16,0.44) 0%, rgba(36,8,16,0.14) 50%, rgba(2,6,23,0.74) 100%) !important;
+    }
+    /* Floating Top Status Banner inside Full Loom View */
+    .cinema-status-banner {
+      position: fixed;
+      top: 90px;
+      left: 50%;
+      transform: translate(-50%, -14px);
+      z-index: 180;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 16px 40px rgba(2, 6, 23, 0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease, transform 260ms ease, border-color 260ms ease;
+    }
+    body.cinema-mode .cinema-status-banner {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    body.cinema-mode.loom-state-NORMAL .cinema-status-banner { border-color: rgba(16, 185, 129, 0.75); }
+    body.cinema-mode.loom-state-WARNING .cinema-status-banner { border-color: rgba(245, 158, 11, 0.85); }
+    body.cinema-mode.loom-state-FAILURE .cinema-status-banner {
+      border-color: rgba(244, 63, 94, 0.95);
+      background: rgba(76, 5, 25, 0.82);
+    }
+    .cinema-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      letter-spacing: 0.08em;
+    }
+    .cinema-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      animation: twinPulse 1.4s infinite;
+    }
+    body.loom-state-NORMAL .cinema-status-dot { background: #10b981; box-shadow: 0 0 10px #10b981; }
+    body.loom-state-WARNING .cinema-status-dot { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
+    body.loom-state-FAILURE .cinema-status-dot { background: #f43f5e; box-shadow: 0 0 12px #f43f5e; }
+    .cinema-chip { color: #cbd5e1; }
+    .cinema-chip strong { color: #ffffff; margin-left: 4px; }
+    /* Matching state tint inside the main Twin viewport photo */
+    .twin-stage.state-NORMAL .twin-real-photo { filter: contrast(1.06) brightness(0.95) saturate(1.06); }
+    .twin-stage.state-FAILURE .twin-real-photo {
+      filter: contrast(1.16) brightness(0.8) saturate(1.25) hue-rotate(-14deg);
+      animation: bgFailShake 0.14s linear infinite;
+    }
+    .twin-stage.state-WARNING .twin-real-photo {
+      filter: contrast(1.1) brightness(0.88) sepia(0.22) saturate(1.18);
+      animation: bgWarnJitter 0.26s linear infinite;
+    }
+    .twin-state-ribbon {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 220ms ease;
+    }
+    .twin-stage.state-NORMAL .twin-state-ribbon { opacity: 1; background: rgba(6, 95, 70, 0.84); border-color: #34d399; }
+    .twin-stage.state-WARNING .twin-state-ribbon { opacity: 1; background: rgba(146, 64, 14, 0.86); border-color: #fbbf24; }
+    .twin-stage.state-FAILURE .twin-state-ribbon { opacity: 1; background: rgba(136, 19, 55, 0.9); border-color: #fb7185; }
+    .cinema-btn.active[data-cinema="NORMAL"] { background: #059669; border-color: #34d399; }
+    .cinema-btn.active[data-cinema="WARNING"] { background: #d97706; border-color: #fbbf24; }
+    .cinema-btn.active[data-cinema="FAILURE"] { background: #e11d48; border-color: #fb7185; }
+    body.cinema-mode header.top-navbar {
+      background: rgba(15, 23, 42, 0.45) !important;
+      border-bottom-color: rgba(255, 255, 255, 0.16) !important;
+    }
+    body.cinema-mode .brand-text h1,
+    body.cinema-mode .brand-text p { color: #ffffff !important; }
+
+    /* Realistic Photo Window inside Digital Twin */
+    .twin-photo-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      min-height: 280px;
+      max-height: 410px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: #0b1220;
+    }
+    .twin-real-photo {
+      position: absolute;
+      inset: -3%;
+      width: 106%;
+      height: 106%;
+      object-fit: cover;
+      object-position: center 46%;
+      transform: translate3d(var(--par-x, 0px), var(--par-y, 0px), 0);
+      transition: transform 200ms ease-out, filter 400ms ease;
+      filter: contrast(1.06) brightness(0.92);
+    }
+    .twin-stage.state-WARNING .twin-real-photo {
+      filter: contrast(1.08) brightness(0.88) sepia(0.14);
+    }
+    .twin-stage.state-FAILURE .twin-real-photo {
+      filter: contrast(1.12) brightness(0.82) saturate(1.15);
+    }
+    .twin-photo-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2,6,23,0.18) 0%, rgba(2,6,23,0.06) 50%, rgba(2,6,23,0.48) 100%);
+      pointer-events: none;
+    }
+    #twinOverlayCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    /* Interactive Pinned Sensor Beacons directly on the real loom photo */
+    .loom-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px 6px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+      z-index: 4;
+    }
+    .loom-pin:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      border-color: var(--twin-accent);
+      background: rgba(15, 23, 42, 0.94);
+    }
+    .loom-pin-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--twin-accent);
+      box-shadow: 0 0 0 0 var(--twin-accent);
+      animation: pinBeacon 1.8s ease-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pinBeacon {
+      0% { box-shadow: 0 0 0 0 var(--twin-accent); }
+      70% { box-shadow: 0 0 0 9px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+    .loom-pin-val {
+      color: var(--twin-accent);
+      font-weight: 800;
+    }
+
+    /* Cinema Mode (Full-Screen Realistic Animated Loom View) */
+    body.cinema-mode .pred-layout,
+    body.cinema-mode .page-head,
+    body.cinema-mode aside.sidebar,
+    body.cinema-mode .twin-hotspots {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px);
+    }
+    body.cinema-mode .live-loom-photo {
+      filter: brightness(0.88) contrast(1.06) saturate(1.02) !important;
+    }
+    body.cinema-mode .live-loom-scrim {
+      background: linear-gradient(180deg, rgba(2,6,23,0.34) 0%, rgba(2,6,23,0.08) 50%, rgba(2,6,23,0.62) 100%) !important;
+    }
+    body.cinema-mode .twin-stage {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cinema-hud {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translate(-50%, 24px);
+      z-index: 180;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.cinema-mode .cinema-hud {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+    .cinema-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(30, 41, 59, 0.7);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+    .cinema-btn:hover { background: rgba(51, 65, 85, 0.9); border-color: #ffffff; }
+    .cinema-btn.active { background: #0284c7; border-color: #38bdf8; }
+    .cinema-btn.exit { background: #ffffff; color: #0f172a; border-color: #ffffff; }
+    .pred-layout, .page-head, .twin-stage, .twin-hotspots {
+      transition: opacity 260ms ease, transform 260ms ease;
+    }
+
+    @media (max-width: 768px) {
+      .loom-pin { display: none; }
+      .twin-photo-viewport { min-height: 220px; aspect-ratio: 16 / 10; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      header.top-navbar, aside.sidebar, .card, .kpi-tile, .support-box, .about-article {
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+      }
+      aside.sidebar { background: #ebe6dc !important; }
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: var(--canvas-beige);
@@ -499,6 +999,485 @@
       border: 1px solid var(--border-medium);
       padding: 5px 10px;
       border-radius: 7px;
+    }
+
+    /* ==========================================================================
+       SHUTTLE PASS LOGIN ARRIVAL OVERLAY
+       ========================================================================== */
+    .shuttle-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .shuttle-intro.is-hidden {
+      display: none;
+    }
+    .shuttle-intro.is-leaving {
+      opacity: 0;
+      transform: translateY(-22px) scale(1.02);
+      pointer-events: none;
+    }
+    .intro-warp-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(148, 163, 184, 0.08) 0px,
+          rgba(148, 163, 184, 0.08) 1px,
+          transparent 1px,
+          transparent 48px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(148, 163, 184, 0.05) 0px,
+          rgba(148, 163, 184, 0.05) 1px,
+          transparent 1px,
+          transparent 48px
+        );
+      mask-image: radial-gradient(circle at center, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.15) 75%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.15) 75%);
+    }
+    .intro-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: rgba(56, 189, 248, 0.16);
+      transform: translateY(-50%);
+    }
+    .intro-shuttle-streak {
+      position: absolute;
+      top: -2px;
+      left: -240px;
+      width: 240px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.4) 35%, #38bdf8 80%, #ffffff 100%);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.85);
+    }
+    .shuttle-intro.is-playing .intro-shuttle-streak {
+      animation: shuttleZip 1150ms cubic-bezier(0.35, 0, 0.15, 1) forwards;
+    }
+    @keyframes shuttleZip {
+      0% { transform: translateX(0); opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translateX(calc(100vw + 340px)); opacity: 0; }
+    }
+    .intro-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .intro-logo {
+      width: 74px;
+      height: 74px;
+      border-radius: 18px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 20px 50px rgba(2, 132, 199, 0.35);
+      margin-bottom: 22px;
+      opacity: 0;
+      transform: scale(0.84);
+    }
+    .shuttle-intro.is-playing .intro-logo {
+      animation: introPop 560ms 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .intro-greeting {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .shuttle-intro.is-playing .intro-greeting {
+      animation: introRise 580ms 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .intro-sub {
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .shuttle-intro.is-playing .intro-sub {
+      animation: introRise 540ms 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .intro-skip {
+      position: absolute;
+      bottom: 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(203, 213, 225, 0.6);
+    }
+    @keyframes introPop {
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes introRise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       PANORAMIC LOOM DIGITAL TWIN HERO STAGE
+       ========================================================================== */
+    .twin-stage {
+      --twin-accent: #38bdf8;
+      --twin-accent-soft: rgba(56, 189, 248, 0.16);
+      --loom-pace: 1.6s;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(2, 132, 199, 0.16), transparent 46%),
+        radial-gradient(circle at 82% 80%, rgba(15, 23, 42, 0.8), transparent 55%),
+        #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 18px 22px 16px;
+      margin-bottom: 24px;
+      color: #f8fafc;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+    .twin-stage.state-NORMAL {
+      --twin-accent: #10b981;
+      --twin-accent-soft: rgba(16, 185, 129, 0.16);
+    }
+    .twin-stage.state-WARNING {
+      --twin-accent: #f59e0b;
+      --twin-accent-soft: rgba(245, 158, 11, 0.18);
+      background:
+        radial-gradient(circle at 76% 48%, rgba(245, 158, 11, 0.16), transparent 48%),
+        radial-gradient(circle at 22% 18%, rgba(2, 132, 199, 0.10), transparent 46%),
+        #0f172a;
+    }
+    .twin-stage.state-FAILURE {
+      --twin-accent: #f43f5e;
+      --twin-accent-soft: rgba(244, 63, 94, 0.2);
+      background:
+        radial-gradient(circle at 52% 48%, rgba(244, 63, 94, 0.2), transparent 52%),
+        #0f172a;
+    }
+
+    .twin-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .twin-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .twin-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--twin-accent-soft);
+      border: 1px solid var(--twin-accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--twin-accent);
+      white-space: nowrap;
+    }
+    .twin-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--twin-accent);
+      box-shadow: 0 0 10px var(--twin-accent);
+      animation: twinPulse 1.6s infinite;
+    }
+    @keyframes twinPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    .twin-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #f8fafc;
+    }
+    .twin-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .twin-readout-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 5px 10px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .twin-readout-chip strong {
+      color: #ffffff;
+      margin-left: 4px;
+    }
+    .btn-replay-intro {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.7);
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .btn-replay-intro:hover {
+      border-color: var(--twin-accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    /* SVG Digital Twin Canvas */
+    .twin-canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      background:
+        repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.05) 0 1px, transparent 1px 40px),
+        repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.05) 0 1px, transparent 1px 40px),
+        rgba(2, 6, 23, 0.42);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+    }
+    .twin-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 255px;
+    }
+    /* Synchronized SVG Animations */
+    .twin-warp-wheel {
+      transform-origin: 118px 140px;
+      animation: twinSpin calc(var(--loom-pace) * 2.4) linear infinite;
+    }
+    .twin-motor-rotor {
+      transform-origin: 836px 142px;
+      animation: twinSpin calc(var(--loom-pace) * 1.1) linear infinite;
+    }
+    .twin-cloth-roll {
+      transform-origin: 730px 142px;
+      animation: twinSpin calc(var(--loom-pace) * 2.8) linear infinite;
+    }
+    @keyframes twinSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .twin-heddle-a {
+      animation: heddleUp var(--loom-pace) ease-in-out infinite;
+    }
+    .twin-heddle-b {
+      animation: heddleDown var(--loom-pace) ease-in-out infinite;
+    }
+    @keyframes heddleUp {
+      0%, 100% { transform: translateY(-16px); }
+      50% { transform: translateY(16px); }
+    }
+    @keyframes heddleDown {
+      0%, 100% { transform: translateY(16px); }
+      50% { transform: translateY(-16px); }
+    }
+    .twin-shuttle {
+      animation: twinShuttlePass var(--loom-pace) cubic-bezier(0.42, 0, 0.58, 1) infinite;
+    }
+    @keyframes twinShuttlePass {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(300px); }
+    }
+    .twin-reed {
+      transform-origin: 540px 218px;
+      animation: twinBeatUp var(--loom-pace) ease-in-out infinite;
+    }
+    @keyframes twinBeatUp {
+      0%, 100% { transform: rotate(-10deg); }
+      45% { transform: rotate(0deg); }
+      60% { transform: rotate(6deg); }
+      75% { transform: rotate(0deg); }
+    }
+    .twin-stage.state-WARNING .twin-frame-group {
+      animation: frameWarnJitter 0.22s linear infinite;
+    }
+    .twin-stage.state-FAILURE .twin-frame-group {
+      animation: frameFailShake 0.1s linear infinite;
+    }
+    .twin-stage.state-FAILURE .twin-shuttle {
+      animation-play-state: paused;
+    }
+    .twin-alert-ring {
+      opacity: 0;
+      transform-origin: 836px 142px;
+    }
+    .twin-stage.state-WARNING .twin-alert-ring {
+      opacity: 0.55;
+      animation: ringExpand 1.4s ease-out infinite;
+    }
+    .twin-stage.state-FAILURE .twin-alert-ring {
+      opacity: 0.9;
+      animation: ringExpand 0.75s ease-out infinite;
+    }
+    .twin-snap-banner {
+      opacity: 0;
+      transition: opacity 250ms ease;
+    }
+    .twin-stage.state-FAILURE .twin-snap-banner {
+      opacity: 1;
+    }
+    @keyframes frameWarnJitter {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(0.7px, -0.7px); }
+    }
+    @keyframes frameFailShake {
+      0% { transform: translate(-2px, 1px); }
+      25% { transform: translate(2px, -1.5px); }
+      50% { transform: translate(-1.5px, -1px); }
+      75% { transform: translate(2px, 1.5px); }
+      100% { transform: translate(0, 0); }
+    }
+    @keyframes ringExpand {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    /* Interactive Hotspot Bar beneath the Digital Twin */
+    .twin-hotspots {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .hotspot-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(30, 41, 59, 0.65);
+      color: #e2e8f0;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 160ms ease, background 160ms ease, transform 120ms ease;
+    }
+    .hotspot-btn:hover {
+      border-color: var(--twin-accent);
+      background: rgba(30, 41, 59, 0.95);
+      transform: translateY(-1px);
+    }
+    .hotspot-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      display: block;
+    }
+    .hotspot-sensor {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--twin-accent);
+      display: block;
+      margin-top: 1px;
+    }
+    .hotspot-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    /* Highlighted target input tile when clicking a hotspot */
+    .input-tile.is-spotlight {
+      border-color: var(--cobalt) !important;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22);
+      background: #f0f9ff !important;
+    }
+
+    /* Scenario prompt banner above inputs */
+    .scenario-guide {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      background: var(--input-bg);
+      border: 1px dashed var(--border-medium);
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .scenario-guide strong {
+      color: var(--obsidian-dark);
+    }
+
+    @media (max-width: 960px) {
+      .twin-hotspots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .twin-stage {
+        padding: 14px 14px 12px;
+      }
+    }
+    @media (max-width: 520px) {
+      .twin-hotspots {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shuttle-intro,
+      .twin-warp-wheel,
+      .twin-motor-rotor,
+      .twin-cloth-roll,
+      .twin-heddle-a,
+      .twin-heddle-b,
+      .twin-shuttle,
+      .twin-reed,
+      .twin-status-dot,
+      .twin-alert-ring,
+      .twin-frame-group {
+        animation: none !important;
+      }
     }
 
     @media (max-width: 960px) {
@@ -1223,7 +2202,47 @@
     }
   </style>
 </head>
-<body>
+<body class="loom-state-IDLE">
+
+  <!-- FULL-VIEWPORT REALISTIC ANIMATED LOOM BACKGROUND -->
+  <div class="live-loom-bg" id="liveLoomBg" aria-hidden="true">
+    <img src="assets/hero-loom.jpg" alt="" class="live-loom-photo" id="liveLoomPhoto" />
+    <div class="live-loom-scrim"></div>
+    <canvas id="loomCanvas"></canvas>
+  </div>
+
+  <!-- FLOATING CINEMA MODE TOP TELEMETRY STATUS -->
+  <div class="cinema-status-banner" id="cinemaStatusBanner" aria-live="polite">
+    <span class="cinema-status-pill">
+      <span class="cinema-status-dot"></span>
+      <span id="cinemaStateLabel">STANDBY</span>
+    </span>
+    <span class="cinema-chip">RPM <strong id="cinemaChipRpm">--</strong></span>
+    <span class="cinema-chip">VIB <strong id="cinemaChipVib">--</strong></span>
+    <span class="cinema-chip">&Delta;T <strong id="cinemaChipDt">--</strong></span>
+    <span class="cinema-chip">TRQ <strong id="cinemaChipTrq">--</strong></span>
+  </div>
+
+  <!-- FLOATING CINEMA MODE CONTROL BAR -->
+  <div class="cinema-hud" id="cinemaHud" aria-label="Full-screen loom controls">
+    <button type="button" class="cinema-btn" data-cinema="IDLE" onclick="setCinemaScenario('IDLE')">Standby</button>
+    <button type="button" class="cinema-btn" data-cinema="NORMAL" onclick="setCinemaScenario('NORMAL')">Normal</button>
+    <button type="button" class="cinema-btn" data-cinema="WARNING" onclick="setCinemaScenario('WARNING')">Warning</button>
+    <button type="button" class="cinema-btn" data-cinema="FAILURE" onclick="setCinemaScenario('FAILURE')">Failure</button>
+    <button type="button" class="cinema-btn exit" onclick="toggleCinemaMode(false)">Exit Full View</button>
+  </div>
+
+  <!-- SHUTTLE PASS ARRIVAL REVEAL -->
+  <div id="shuttleIntroOverlay" class="shuttle-intro is-hidden" role="presentation" onclick="dismissShuttleIntro()" title="Click to skip">
+    <div class="intro-warp-grid"></div>
+    <div class="intro-track"><div class="intro-shuttle-streak"></div></div>
+    <div class="intro-center">
+      <img src="assets/logo.png" alt="LoomCare" class="intro-logo" />
+      <div class="intro-greeting" id="introGreeting">Welcome to LoomCare</div>
+      <div class="intro-sub">Weaving Floor Intelligence Ready</div>
+    </div>
+    <div class="intro-skip">Tap anywhere to enter</div>
+  </div>
 
   <!-- TOP TWO-TONE BRAND BAR -->
   <header class="top-navbar">
@@ -1297,8 +2316,91 @@
       <section id="tab-predictions" class="tab-content active">
         <div class="page-head">
           <div>
-            <h2>Loom Telemetry & Inference Diagnostic Matrix</h2>
-            <p>Real-time edge sensor input parameters and physical subsystem simulation.</p>
+            <h2>Loom Telemetry &amp; Inference Diagnostic Matrix</h2>
+            <p>Interactive loom digital twin, scenario presets, and ML-backed fault evaluation.</p>
+          </div>
+        </div>
+
+        <!-- PANORAMIC INTERACTIVE LOOM DIGITAL TWIN STAGE -->
+        <div class="twin-stage state-IDLE" id="twinStage">
+          <div class="twin-topbar">
+            <div class="twin-title-group">
+              <span class="twin-status-pill" id="twinStatusPill">
+                <span class="twin-status-dot"></span>
+                <span id="twinStatusText">STANDBY</span>
+              </span>
+              <span class="twin-heading">Live Loom View &middot; Interactive Sensor Map</span>
+            </div>
+            <div class="twin-controls">
+              <span class="twin-readout-chip">RPM <strong id="twinChipRpm">--</strong></span>
+              <span class="twin-readout-chip">VIB <strong id="twinChipVib">--</strong></span>
+              <span class="twin-readout-chip">&Delta;T <strong id="twinChipDt">--</strong></span>
+              <button type="button" class="btn-replay-intro" onclick="toggleCinemaMode(true)">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                Full Loom View
+              </button>
+            </div>
+          </div>
+
+          <div class="twin-photo-viewport">
+            <img src="assets/hero-loom.jpg" alt="Automated industrial weaving loom" class="twin-real-photo" />
+            <div class="twin-photo-scrim"></div>
+            <div class="twin-state-ribbon" id="twinStateRibbon"></div>
+            <canvas id="twinOverlayCanvas"></canvas>
+
+            <!-- Interactive sensor pins aligned onto the real loom hardware -->
+            <button type="button" class="loom-pin" style="left: 34%; top: 64%;" onclick="spotlightInput('in_vib')">
+              <span class="loom-pin-dot"></span>
+              <span>Bearing &middot; MPU6050</span>
+              <span class="loom-pin-val" id="pinVib">--</span>
+            </button>
+            <button type="button" class="loom-pin" style="left: 55%; top: 44%;" onclick="spotlightInput('in_proc')">
+              <span class="loom-pin-dot"></span>
+              <span>Reed / Shed &middot; DS18B20</span>
+              <span class="loom-pin-val" id="pinTemp">--</span>
+            </button>
+            <button type="button" class="loom-pin" style="left: 44%; top: 18%;" onclick="spotlightInput('in_rpm')">
+              <span class="loom-pin-dot"></span>
+              <span>Warp Beam &middot; IR Tach</span>
+              <span class="loom-pin-val" id="pinRpm">--</span>
+            </button>
+            <button type="button" class="loom-pin" style="left: 69%; top: 66%;" onclick="spotlightInput('in_trq')">
+              <span class="loom-pin-dot"></span>
+              <span>Cloth Drive &middot; INA219</span>
+              <span class="loom-pin-val" id="pinTrq">--</span>
+            </button>
+          </div>
+
+          <!-- Interactive Clickable Sensor Hotspots (synced with pins + mobile accessible) -->
+          <div class="twin-hotspots" aria-label="Sensor hotspots">
+            <button type="button" class="hotspot-btn" onclick="spotlightInput('in_vib')">
+              <div>
+                <span class="hotspot-label">Frame Vibration</span>
+                <span class="hotspot-sensor">MPU6050 &middot; Bearing</span>
+              </div>
+              <span class="hotspot-val" id="hsVib">--</span>
+            </button>
+            <button type="button" class="hotspot-btn" onclick="spotlightInput('in_proc')">
+              <div>
+                <span class="hotspot-label">Process Temp</span>
+                <span class="hotspot-sensor">DS18B20 &middot; Motor</span>
+              </div>
+              <span class="hotspot-val" id="hsTemp">--</span>
+            </button>
+            <button type="button" class="hotspot-btn" onclick="spotlightInput('in_rpm')">
+              <div>
+                <span class="hotspot-label">Shaft Speed</span>
+                <span class="hotspot-sensor">IR Tach &middot; Flywheel</span>
+              </div>
+              <span class="hotspot-val" id="hsRpm">--</span>
+            </button>
+            <button type="button" class="hotspot-btn" onclick="spotlightInput('in_trq')">
+              <div>
+                <span class="hotspot-label">Shaft Torque</span>
+                <span class="hotspot-sensor">INA219 &middot; Drive</span>
+              </div>
+              <span class="hotspot-val" id="hsTrq">--</span>
+            </button>
           </div>
         </div>
 
@@ -1323,46 +2425,50 @@
               </div>
             </div>
 
-            <!-- 8 Telemetry Input Tiles -->
+            <div class="scenario-guide" id="scenarioGuide">
+              <span><strong>Start a diagnostic:</strong> Pick a preset (Normal, Warning, Failure) or enter your own readings below.</span>
+            </div>
+
+            <!-- 8 Telemetry Input Tiles (start clean with placeholders) -->
             <div class="input-grid-8">
               <div class="input-tile">
-                <div class="input-tile-head"><label class="input-lbl">Air Temp</label><span class="input-bound-hint">295–305 K</span></div>
-                <div class="input-val-row"><input id="in_air" type="number" step="0.1" value="298.2" oninput="handleCustomInput()"/><span class="unit-tag">K</span></div>
+                <div class="input-tile-head"><label class="input-lbl" for="in_air">Air Temp</label><span class="input-bound-hint">295–305 K</span></div>
+                <div class="input-val-row"><input id="in_air" type="number" step="0.1" placeholder="298.2" oninput="handleCustomInput()"/><span class="unit-tag">K</span></div>
               </div>
 
               <div class="input-tile">
-                <div class="input-tile-head"><label class="input-lbl">Process Temp</label><span class="input-bound-hint">305–318 K</span></div>
-                <div class="input-val-row"><input id="in_proc" type="number" step="0.1" value="308.7" oninput="handleCustomInput()"/><span class="unit-tag">K</span></div>
+                <div class="input-tile-head"><label class="input-lbl" for="in_proc">Process Temp</label><span class="input-bound-hint">305–318 K</span></div>
+                <div class="input-val-row"><input id="in_proc" type="number" step="0.1" placeholder="308.7" oninput="handleCustomInput()"/><span class="unit-tag">K</span></div>
               </div>
 
               <div class="input-tile">
-                <div class="input-tile-head"><label class="input-lbl">Shaft Speed</label><span class="input-bound-hint">1100–1800 RPM</span></div>
-                <div class="input-val-row"><input id="in_rpm" type="number" value="1540" oninput="handleCustomInput()"/><span class="unit-tag">RPM</span></div>
+                <div class="input-tile-head"><label class="input-lbl" for="in_rpm">Shaft Speed</label><span class="input-bound-hint">1100–1800 RPM</span></div>
+                <div class="input-val-row"><input id="in_rpm" type="number" placeholder="1540" oninput="handleCustomInput()"/><span class="unit-tag">RPM</span></div>
               </div>
 
               <div class="input-tile">
-                <div class="input-tile-head"><label class="input-lbl">Shaft Torque</label><span class="input-bound-hint">10–80 Nm</span></div>
-                <div class="input-val-row"><input id="in_trq" type="number" step="0.1" value="39.5" oninput="handleCustomInput()"/><span class="unit-tag">Nm</span></div>
+                <div class="input-tile-head"><label class="input-lbl" for="in_trq">Shaft Torque</label><span class="input-bound-hint">10–80 Nm</span></div>
+                <div class="input-val-row"><input id="in_trq" type="number" step="0.1" placeholder="39.5" oninput="handleCustomInput()"/><span class="unit-tag">Nm</span></div>
               </div>
 
               <div class="input-tile">
-                <div class="input-tile-head"><label class="input-lbl">Tool Wear</label><span class="input-bound-hint">0–250 min</span></div>
-                <div class="input-val-row"><input id="in_wear" type="number" value="35" oninput="handleCustomInput()"/><span class="unit-tag">min</span></div>
+                <div class="input-tile-head"><label class="input-lbl" for="in_wear">Tool Wear</label><span class="input-bound-hint">0–250 min</span></div>
+                <div class="input-val-row"><input id="in_wear" type="number" placeholder="35" oninput="handleCustomInput()"/><span class="unit-tag">min</span></div>
               </div>
 
               <div class="input-tile">
-                <div class="input-tile-head"><label class="input-lbl">Current Draw</label><span class="input-bound-hint">5–30 A</span></div>
-                <div class="input-val-row"><input id="in_curr" type="number" step="0.1" value="12.1" oninput="handleCustomInput()"/><span class="unit-tag">A</span></div>
+                <div class="input-tile-head"><label class="input-lbl" for="in_curr">Current Draw</label><span class="input-bound-hint">5–30 A</span></div>
+                <div class="input-val-row"><input id="in_curr" type="number" step="0.1" placeholder="12.1" oninput="handleCustomInput()"/><span class="unit-tag">A</span></div>
               </div>
 
               <div class="input-tile">
-                <div class="input-tile-head"><label class="input-lbl">Motor Power</label><span class="input-bound-hint">1000–11000 W</span></div>
-                <div class="input-val-row"><input id="in_pwr" type="number" value="6370" oninput="handleCustomInput()"/><span class="unit-tag">W</span></div>
+                <div class="input-tile-head"><label class="input-lbl" for="in_pwr">Motor Power</label><span class="input-bound-hint">1000–11000 W</span></div>
+                <div class="input-val-row"><input id="in_pwr" type="number" placeholder="6370" oninput="handleCustomInput()"/><span class="unit-tag">W</span></div>
               </div>
 
               <div class="input-tile">
-                <div class="input-tile-head"><label class="input-lbl">Frame Vibration</label><span class="input-bound-hint">0.5–12 mm/s</span></div>
-                <div class="input-val-row"><input id="in_vib" type="number" step="0.05" value="1.65" oninput="handleCustomInput()"/><span class="unit-tag">mm/s</span></div>
+                <div class="input-tile-head"><label class="input-lbl" for="in_vib">Frame Vibration</label><span class="input-bound-hint">0.5–12 mm/s</span></div>
+                <div class="input-val-row"><input id="in_vib" type="number" step="0.05" placeholder="1.65" oninput="handleCustomInput()"/><span class="unit-tag">mm/s</span></div>
               </div>
             </div>
 
@@ -1908,7 +3014,7 @@
       if (!tbody) return;
       const q = (document.getElementById('usersSearchInput')?.value || '').trim();
       try {
-        const res = await fetch(`${API_BASE}/auth/admin/users?q=${encodeURIComponent(q)}`, authFetchOptions());
+        const res = await fetch(`${API_BASE}/auth/admin/users?q=${encodeURIComponent(q)}`, authFetchOptions({ cache: 'no-store' }));
         if (res.status === 401) {
           clearStoredToken();
           window.location.replace(`index.html?auth=required&next=${encodeURIComponent('app.html#users')}#authCard`);
@@ -2098,11 +3204,380 @@
 
     let currentMode = 'run';
 
+    let introTimer = null;
+    function dismissShuttleIntro() {
+      const overlay = document.getElementById('shuttleIntroOverlay');
+      if (!overlay || overlay.classList.contains('is-hidden')) return;
+      if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+      overlay.classList.add('is-leaving');
+      setTimeout(() => {
+        overlay.classList.add('is-hidden');
+        overlay.classList.remove('is-leaving', 'is-playing');
+      }, 560);
+    }
+
+    function playShuttleIntro(force = false) {
+      const overlay = document.getElementById('shuttleIntroOverlay');
+      if (!overlay) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches && !force) return;
+      if (!force) {
+        try {
+          if (sessionStorage.getItem('loomcare_intro_seen') === '1') return;
+          sessionStorage.setItem('loomcare_intro_seen', '1');
+        } catch (_) {}
+      }
+      const greetingEl = document.getElementById('introGreeting');
+      if (greetingEl) {
+        const firstName = currentAuthUser && currentAuthUser.full_name
+          ? currentAuthUser.full_name.trim().split(/\s+/)[0]
+          : '';
+        greetingEl.textContent = firstName ? `Welcome, ${firstName}` : 'Welcome to LoomCare';
+      }
+      overlay.classList.remove('is-hidden', 'is-leaving', 'is-playing');
+      void overlay.offsetWidth;
+      overlay.classList.add('is-playing');
+      if (introTimer) clearTimeout(introTimer);
+      introTimer = setTimeout(() => dismissShuttleIntro(), 1650);
+    }
+
+    function spotlightInput(inputId) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const tile = input.closest('.input-tile');
+      if (tile) {
+        tile.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        tile.classList.add('is-spotlight');
+        setTimeout(() => tile.classList.remove('is-spotlight'), 1300);
+      }
+      setTimeout(() => input.focus({ preventScroll: true }), 260);
+    }
+
+    function updateTwinReadouts(severity, overrideValues = null) {
+      const readVal = (id) => {
+        const raw = document.getElementById(id)?.value;
+        if (raw === undefined || raw === null || raw.trim() === '') return null;
+        const n = parseFloat(raw);
+        return Number.isFinite(n) ? n : null;
+      };
+      const rpm = overrideValues ? Number(overrideValues.rpm) : readVal('in_rpm');
+      const vib = overrideValues ? Number(overrideValues.vibration) : readVal('in_vib');
+      const trq = overrideValues ? Number(overrideValues.torque) : readVal('in_trq');
+      const air = overrideValues ? Number(overrideValues.air_temp) : readVal('in_air');
+      const proc = overrideValues ? Number(overrideValues.process_temp) : readVal('in_proc');
+      const dt = (air !== null && proc !== null && Number.isFinite(air) && Number.isFinite(proc)) ? (proc - air) : null;
+
+      const rpmStr = rpm !== null && Number.isFinite(rpm) ? `${Math.round(rpm)}` : '--';
+      const vibStr = vib !== null && Number.isFinite(vib) ? `${vib.toFixed(2)}` : '--';
+      const dtStr = dt !== null && Number.isFinite(dt) ? `${dt.toFixed(1)} K` : '--';
+      const procStr = proc !== null && Number.isFinite(proc) ? `${proc.toFixed(1)} K` : '--';
+      const trqStr = trq !== null && Number.isFinite(trq) ? `${trq.toFixed(1)} Nm` : '--';
+
+      document.getElementById('twinChipRpm').textContent = rpmStr;
+      document.getElementById('twinChipVib').textContent = vibStr;
+      document.getElementById('twinChipDt').textContent = dtStr;
+
+      document.getElementById('hsVib').textContent = vibStr !== '--' ? `${vibStr} mm/s` : '--';
+      document.getElementById('hsTemp').textContent = procStr;
+      document.getElementById('hsRpm').textContent = rpmStr !== '--' ? `${rpmStr} RPM` : '--';
+      document.getElementById('hsTrq').textContent = trqStr;
+
+      const pv = document.getElementById('pinVib');
+      const pt = document.getElementById('pinTemp');
+      const pr = document.getElementById('pinRpm');
+      const pq = document.getElementById('pinTrq');
+      if (pv) pv.textContent = vibStr !== '--' ? `${vibStr} mm/s` : '--';
+      if (pt) pt.textContent = procStr !== '--' ? procStr : '--';
+      if (pr) pr.textContent = rpmStr !== '--' ? `${rpmStr} RPM` : '--';
+      if (pq) pq.textContent = trqStr !== '--' ? trqStr : '--';
+
+      const cRpm = document.getElementById('cinemaChipRpm');
+      const cVib = document.getElementById('cinemaChipVib');
+      const cDt = document.getElementById('cinemaChipDt');
+      const cTrq = document.getElementById('cinemaChipTrq');
+      if (cRpm) cRpm.textContent = rpmStr;
+      if (cVib) cVib.textContent = vibStr !== '--' ? `${vibStr} mm/s` : '--';
+      if (cDt) cDt.textContent = dtStr;
+      if (cTrq) cTrq.textContent = trqStr;
+
+      const stage = document.getElementById('twinStage');
+      if (stage) {
+        const pace = Math.max(0.38, 2200 / (rpm || 1400));
+        stage.style.setProperty('--loom-pace', `${pace.toFixed(2)}s`);
+        if (severity) {
+          stage.className = `twin-stage state-${severity}`;
+          document.body.classList.remove('loom-state-IDLE', 'loom-state-NORMAL', 'loom-state-WARNING', 'loom-state-FAILURE');
+          document.body.classList.add(`loom-state-${severity}`);
+          const label = severity === 'IDLE' ? 'STANDBY' : severity;
+          document.getElementById('twinStatusText').textContent = label;
+          const cState = document.getElementById('cinemaStateLabel');
+          if (cState) {
+            cState.textContent = severity === 'FAILURE'
+              ? 'CRITICAL FAULT · HALT LINE'
+              : severity === 'WARNING'
+                ? 'WARNING · INSPECTION NEEDED'
+                : severity === 'NORMAL'
+                  ? 'NORMAL · OPTIMAL WEAVE'
+                  : 'STANDBY';
+          }
+          const ribbon = document.getElementById('twinStateRibbon');
+          if (ribbon) {
+            ribbon.textContent = severity === 'FAILURE'
+              ? 'CRITICAL FAULT DETECTED · EMERGENCY HALT'
+              : severity === 'WARNING'
+                ? 'WARNING · BEARING & THERMAL DRIFT'
+                : severity === 'NORMAL'
+                  ? 'NORMAL · OPERATING SMOOTHLY'
+                  : '';
+          }
+          document.querySelectorAll('.cinema-btn[data-cinema]').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.cinema === severity);
+          });
+          window.__LOOM_ENGINE__?.setState(severity, rpm || 1450, vib || 1.5);
+        } else if (rpm !== null || vib !== null) {
+          window.__LOOM_ENGINE__?.setTelemetry(rpm || 1450, vib || 1.5);
+        }
+      }
+    }
+
+    function toggleCinemaMode(enable) {
+      document.body.classList.toggle('cinema-mode', !!enable);
+      document.querySelectorAll('.cinema-btn[data-cinema]').forEach(btn => {
+        const active = document.body.classList.contains(`loom-state-${btn.dataset.cinema}`);
+        btn.classList.toggle('active', active);
+      });
+    }
+
+    function setCinemaScenario(sev) {
+      if (sev === 'IDLE') {
+        setIdleOutput();
+      } else {
+        setMode(sev.toLowerCase());
+      }
+      document.querySelectorAll('.cinema-btn[data-cinema]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cinema === sev);
+      });
+    }
+
+    // Live HTML5 Canvas Realistic Warp Threads, Shuttle Laser, Beat-Up Waves & Dust Engine
+    (function initLiveLoomEngine() {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const bgCanvas = document.getElementById('loomCanvas');
+      const ovCanvas = document.getElementById('twinOverlayCanvas');
+      if (!bgCanvas || !ovCanvas) return;
+
+      const bgCtx = bgCanvas.getContext('2d');
+      const ovCtx = ovCanvas.getContext('2d');
+
+      const state = {
+        mode: 'IDLE',
+        rpm: 1450,
+        vib: 1.5,
+        t: 0,
+        parX: 0,
+        parY: 0,
+        targetParX: 0,
+        targetParY: 0,
+        particles: Array.from({ length: 42 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 0.9 + Math.random() * 1.9,
+          vx: 0.008 + Math.random() * 0.015,
+          vy: -0.004 + Math.random() * 0.008,
+          a: 0.14 + Math.random() * 0.35
+        }))
+      };
+
+      const PALETTE = {
+        IDLE:    { r: 2,   g: 132, b: 199 },
+        NORMAL:  { r: 5,   g: 150, b: 105 },
+        WARNING: { r: 217, g: 119, b: 6   },
+        FAILURE: { r: 225, g: 29,  b: 72  }
+      };
+
+      function resizeCanvas(c) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = c.clientWidth || window.innerWidth;
+        const h = c.clientHeight || window.innerHeight;
+        c.width = Math.max(1, Math.floor(w * dpr));
+        c.height = Math.max(1, Math.floor(h * dpr));
+        const ctx = c.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w, h };
+      }
+
+      let bgSize = resizeCanvas(bgCanvas);
+      let ovSize = resizeCanvas(ovCanvas);
+      window.addEventListener('resize', () => {
+        bgSize = resizeCanvas(bgCanvas);
+        ovSize = resizeCanvas(ovCanvas);
+      });
+
+      // Smooth 3D mouse parallax across the real loom photograph
+      window.addEventListener('pointermove', (e) => {
+        if (reduced) return;
+        const nx = (e.clientX / window.innerWidth - 0.5) * -22;
+        const ny = (e.clientY / window.innerHeight - 0.5) * -14;
+        state.targetParX = nx;
+        state.targetParY = ny;
+      }, { passive: true });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.body.classList.contains('cinema-mode')) {
+          toggleCinemaMode(false);
+        }
+      });
+
+      function drawWarpAndShuttle(ctx, w, h, isOverlay) {
+        ctx.clearRect(0, 0, w, h);
+        const col = PALETTE[state.mode] || PALETTE.IDLE;
+        const rgb = `${col.r},${col.g},${col.b}`;
+        const speedFactor = Math.max(0.35, state.rpm / 1500);
+        const shakeAmp = state.mode === 'FAILURE' ? 5.5 : state.mode === 'WARNING' ? 1.8 : 0.35;
+
+        // 1. Subtle taut warp threads sweeping in perspective across the real loom
+        const threadCount = isOverlay ? 24 : 38;
+        const topLeft = w * (isOverlay ? 0.38 : 0.31);
+        const topRight = w * (isOverlay ? 0.66 : 0.72);
+        const midY = h * (isOverlay ? 0.44 : 0.44);
+        const botLeft = w * (isOverlay ? 0.46 : 0.39);
+        const botRight = w * (isOverlay ? 0.78 : 0.84);
+        const topY = h * (isOverlay ? 0.14 : 0.08);
+        const botY = h * (isOverlay ? 0.72 : 0.86);
+
+        for (let i = 0; i < threadCount; i++) {
+          const f = i / (threadCount - 1);
+          const x1 = topLeft + (topRight - topLeft) * f;
+          const x2 = botLeft + (botRight - botLeft) * f;
+          const sway = Math.sin(state.t * 3.8 * speedFactor + i * 0.65) * shakeAmp;
+          const isSnapped = state.mode === 'FAILURE' && (i === 9 || i === 15);
+          const shimmer = 0.12 + 0.14 * Math.sin(state.t * 2.2 + i * 0.8);
+
+          ctx.beginPath();
+          if (isSnapped) {
+            ctx.strokeStyle = `rgba(${rgb}, 0.85)`;
+            ctx.lineWidth = 1.6;
+            ctx.moveTo(x1, topY);
+            ctx.lineTo(x1 + sway * 2, midY - 12);
+            ctx.moveTo(x2 - sway * 2, midY + 18);
+            ctx.lineTo(x2, botY);
+          } else {
+            const bgThreadAlpha = isOverlay
+              ? (i % 5 === 0 ? 0.42 : shimmer * 0.85)
+              : (i % 4 === 0 ? 0.28 : shimmer * 0.42);
+            ctx.strokeStyle = i % 4 === 0
+              ? `rgba(${rgb}, ${bgThreadAlpha})`
+              : (isOverlay ? `rgba(255, 255, 255, ${bgThreadAlpha})` : `rgba(15, 23, 42, ${bgThreadAlpha * 0.48})`);
+            ctx.lineWidth = i % 4 === 0 ? 1.25 : 0.8;
+            ctx.moveTo(x1, topY);
+            ctx.quadraticCurveTo((x1 + x2) * 0.5 + sway, midY + sway * 0.6, x2, botY);
+          }
+          ctx.stroke();
+        }
+
+        // 2. High-speed glowing weft shuttle beam shooting across the shed
+        const trackL = w * (isOverlay ? 0.37 : 0.28);
+        const trackR = w * (isOverlay ? 0.77 : 0.80);
+        const cycle = (Math.sin(state.t * 2.4 * speedFactor) + 1) * 0.5;
+        const shuttleX = trackL + (trackR - trackL) * (state.mode === 'FAILURE' ? 0.44 : cycle);
+        const shuttleY = midY + Math.sin(state.t * 8 * speedFactor) * (shakeAmp * 0.6);
+        const dir = Math.cos(state.t * 2.4 * speedFactor) >= 0 ? 1 : -1;
+
+        // Shuttle rail hairline
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(${rgb}, ${isOverlay ? 0.32 : 0.16})`;
+        ctx.lineWidth = isOverlay ? 1.5 : 1;
+        ctx.moveTo(trackL, midY);
+        ctx.lineTo(trackR, midY);
+        ctx.stroke();
+
+        // Luminous weft trail
+        const trailLen = isOverlay ? 150 : 210;
+        const grad = ctx.createLinearGradient(shuttleX - dir * trailLen, shuttleY, shuttleX, shuttleY);
+        grad.addColorStop(0, `rgba(${rgb}, 0)`);
+        grad.addColorStop(0.75, `rgba(${rgb}, 0.72)`);
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0.98)');
+        ctx.beginPath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = isOverlay ? 3.2 : 2.6;
+        ctx.moveTo(shuttleX - dir * trailLen, shuttleY);
+        ctx.lineTo(shuttleX, shuttleY);
+        ctx.stroke();
+
+        // Shuttle glowing head
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(${rgb}, 0.32)`;
+        ctx.arc(shuttleX, shuttleY, isOverlay ? 12 : 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.fillStyle = '#ffffff';
+        ctx.arc(shuttleX, shuttleY, isOverlay ? 4 : 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3. Expanding bearing / drive vibration wave rings on WARNING or FAILURE
+        if (state.mode === 'WARNING' || state.mode === 'FAILURE') {
+          const bx = w * 0.34;
+          const by = h * 0.64;
+          for (let k = 0; k < 3; k++) {
+            const prog = ((state.t * (state.mode === 'FAILURE' ? 1.6 : 0.9) + k * 0.33) % 1);
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(${rgb}, ${(1 - prog) * (state.mode === 'FAILURE' ? 0.75 : 0.45)})`;
+            ctx.lineWidth = 2;
+            ctx.arc(bx, by, 16 + prog * (isOverlay ? 95 : 140), 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        // 4. Gentle sunlit cotton/mill dust particles drifting through overhead daylight
+        if (!isOverlay) {
+          for (const p of state.particles) {
+            p.x = (p.x + p.vx * 0.016) % 1;
+            p.y = (p.y + p.vy * 0.016 + 1) % 1;
+            ctx.beginPath();
+            ctx.fillStyle = `rgba(255, 255, 255, ${p.a * 0.55})`;
+            ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      let lastTs = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+        if (!reduced) {
+          state.t += dt;
+          state.parX += (state.targetParX - state.parX) * 0.08;
+          state.parY += (state.targetParY - state.parY) * 0.08;
+          document.documentElement.style.setProperty('--par-x', `${state.parX.toFixed(2)}px`);
+          document.documentElement.style.setProperty('--par-y', `${state.parY.toFixed(2)}px`);
+        }
+        drawWarpAndShuttle(bgCtx, bgSize.w, bgSize.h, false);
+        if (!document.body.classList.contains('cinema-mode')) {
+          drawWarpAndShuttle(ovCtx, ovSize.w, ovSize.h, true);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      window.__LOOM_ENGINE__ = {
+        setState(mode, rpm, vib) {
+          state.mode = ['IDLE', 'NORMAL', 'WARNING', 'FAILURE'].includes(mode) ? mode : 'IDLE';
+          if (Number.isFinite(rpm)) state.rpm = rpm;
+          if (Number.isFinite(vib)) state.vib = vib;
+        },
+        setTelemetry(rpm, vib) {
+          if (Number.isFinite(rpm)) state.rpm = rpm;
+          if (Number.isFinite(vib)) state.vib = vib;
+        }
+      };
+
+      requestAnimationFrame(tick);
+    })();
+
     function setIdleOutput() {
       const banner = document.getElementById('verdictBanner');
       banner.className = 'state-banner IDLE';
       document.getElementById('verdictTitle').innerText = 'AWAITING EXECUTION';
-      document.getElementById('verdictSub').innerText = 'Click "Execute Machine Condition Analysis" to evaluate current inputs.';
+      document.getElementById('verdictSub').innerText = 'Choose a preset above or enter readings and click Execute.';
       document.getElementById('verdictScore').innerText = '--%';
       document.getElementById('rfProbVal').innerText = '--';
       const rfBadge = document.getElementById('rfStatusBadge');
@@ -2113,15 +3588,16 @@
       document.getElementById('diagTemp').innerText = 'Not evaluated yet';
       document.getElementById('diagTrq').innerText = 'Not evaluated yet';
       document.getElementById('diagWear').innerText = 'Not evaluated yet';
-      document.getElementById('advisoryText').innerText = 'Enter your parameters and click Execute Machine Condition Analysis to see recommendations.';
-      const rpmVal = parseFloat(document.getElementById('in_rpm').value) || 1540;
-      document.getElementById('speedSyncBadge').innerText = `Speed: ${rpmVal} RPM · Status: IDLE`;
+      document.getElementById('advisoryText').innerText = 'Select a scenario preset or enter custom sensor readings to see recommendations.';
+      const rawRpm = document.getElementById('in_rpm').value.trim();
+      document.getElementById('speedSyncBadge').innerText = rawRpm ? `Speed: ${rawRpm} RPM · Status: STANDBY` : 'Status: STANDBY';
       ['harnessBar1', 'harnessBar2', 'motorDriveRing'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.borderColor = 'var(--obsidian-dark)';
       });
       const shuttle = document.getElementById('shuttleCarriage');
       if (shuttle) shuttle.style.background = 'var(--obsidian-dark)';
+      updateTwinReadouts('IDLE');
     }
 
     function setMode(modeKey) {
@@ -2130,10 +3606,19 @@
       const activeBtn = document.getElementById(`btnMode${modeKey.charAt(0).toUpperCase() + modeKey.slice(1)}`);
       if (activeBtn) activeBtn.classList.add('active-mode');
 
+      const guide = document.getElementById('scenarioGuide');
       if (modeKey === 'run') {
+        if (guide) guide.innerHTML = '<span><strong>Custom input mode:</strong> Enter your own sensor readings below, then click Execute.</span>';
         setIdleOutput();
         return;
       }
+
+      const labels = {
+        normal: 'Healthy Baseline',
+        warning: 'Bearing & Thermal Wear',
+        failure: 'Critical Overload Fault'
+      };
+      if (guide) guide.innerHTML = `<span><strong>Scenario loaded:</strong> ${labels[modeKey] || modeKey} &middot; edit any field to switch to custom analysis.</span>`;
 
       const p = BENCHMARKS[modeKey];
       document.getElementById('in_air').value = p.air;
@@ -2145,6 +3630,7 @@
       document.getElementById('in_pwr').value = p.pwr;
       document.getElementById('in_vib').value = p.vib;
 
+      updateTwinReadouts();
       executeRunAnalysis();
     }
 
@@ -2153,10 +3639,13 @@
         document.querySelectorAll('.btn-mode').forEach(b => b.classList.remove('active-mode'));
         document.getElementById('btnModeRun').classList.add('active-mode');
         currentMode = 'run';
+        const guide = document.getElementById('scenarioGuide');
+        if (guide) guide.innerHTML = '<span><strong>Custom input mode:</strong> Press Execute Machine Condition Analysis to evaluate.</span>';
       }
+      updateTwinReadouts();
     }
 
-    function syncMechanicalVisuals(rpm, vibration, severity) {
+    function syncMechanicalVisuals(rpm, vibration, severity, evaluatedPayload = null) {
       const paceSec = Math.max(0.2, 1800 / (rpm || 1500));
       const shuttle = document.getElementById('shuttleCarriage');
       const reed = document.getElementById('reedCombRod');
@@ -2187,27 +3676,48 @@
         shuttle.style.background = 'var(--obsidian-dark)';
       }
 
-      document.getElementById('speedSyncBadge').innerText = `Speed: ${rpm} RPM · Status: ${severity}`;
+      const normSev = severity === 'HEALTHY' ? 'NORMAL' : severity;
+      document.getElementById('speedSyncBadge').innerText = `Speed: ${rpm} RPM · Status: ${normSev}`;
+      updateTwinReadouts(normSev, evaluatedPayload);
     }
 
     async function executeRunAnalysis() {
+      const readOrFill = (id, fallback) => {
+        const el = document.getElementById(id);
+        const raw = el.value.trim();
+        if (raw === '') {
+          el.value = fallback;
+          return fallback;
+        }
+        const n = parseFloat(raw);
+        if (!Number.isFinite(n)) {
+          el.value = fallback;
+          return fallback;
+        }
+        return n;
+      };
+
       const payload = {
         loom_id: "Diagnostic Unit",
-        air_temp: parseFloat(document.getElementById('in_air').value) || 298.2,
-        process_temp: parseFloat(document.getElementById('in_proc').value) || 308.7,
-        rpm: parseFloat(document.getElementById('in_rpm').value) || 1540.0,
-        torque: parseFloat(document.getElementById('in_trq').value) || 39.5,
-        tool_wear: parseFloat(document.getElementById('in_wear').value) || 35.0,
-        current: parseFloat(document.getElementById('in_curr').value) || 12.1,
-        power: parseFloat(document.getElementById('in_pwr').value) || 6370.0,
-        vibration: parseFloat(document.getElementById('in_vib').value) || 1.65
+        air_temp: readOrFill('in_air', 298.2),
+        process_temp: readOrFill('in_proc', 308.7),
+        rpm: readOrFill('in_rpm', 1540.0),
+        torque: readOrFill('in_trq', 39.5),
+        tool_wear: readOrFill('in_wear', 35.0),
+        current: readOrFill('in_curr', 12.1),
+        power: readOrFill('in_pwr', 6370.0),
+        vibration: readOrFill('in_vib', 1.65)
       };
 
       const deltaT = (payload.process_temp - payload.air_temp).toFixed(1);
+      const dtNum = parseFloat(deltaT);
       document.getElementById('diagVib').innerText = `${payload.vibration} mm/s (${payload.vibration >= 4.5 ? 'Critical Breakdown' : payload.vibration >= 2.8 ? 'Bearing Warning' : 'Normal'})`;
-      document.getElementById('diagTemp').innerText = `${deltaT} K (${deltaT >= 12.5 ? 'Thermal Overheating' : deltaT >= 11.5 ? 'Elevated Heat' : 'Safe'})`;
+      document.getElementById('diagTemp').innerText = `${deltaT} K (${dtNum >= 12.5 ? 'Thermal Overheating' : dtNum >= 11.5 ? 'Elevated Heat' : 'Safe'})`;
       document.getElementById('diagTrq').innerText = `${payload.torque} Nm (${payload.torque >= 65 ? 'Overstrain Overload' : payload.torque >= 50 ? 'High Tension' : 'Normal'})`;
       document.getElementById('diagWear').innerText = `${payload.tool_wear} min (${Math.max(0, 100 - Math.round(payload.tool_wear / 2.5))}% Remaining Life)`;
+
+      // Immediately reflect evaluated values next to the animation
+      updateTwinReadouts(null, payload);
 
       try {
         const res = await fetch(`${API_BASE}/predict`, authFetchOptions({
@@ -2220,12 +3730,18 @@
           window.location.replace(`index.html?auth=required&next=${encodeURIComponent('app.html' + (window.location.hash || ''))}#authCard`);
           return;
         }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
+        const sev = data.severity === 'HEALTHY' ? 'NORMAL' : data.severity;
+        const guide = document.getElementById('scenarioGuide');
+        if (guide && currentMode === 'run') {
+          guide.innerHTML = `<span><strong>Custom analysis complete:</strong> Loom status evaluated as <strong>${sev}</strong>.</span>`;
+        }
         renderDiagnosticOutput(data);
-        syncMechanicalVisuals(payload.rpm, payload.vibration, data.severity);
+        syncMechanicalVisuals(payload.rpm, payload.vibration, data.severity, payload);
       } catch (err) {
-        const isCrit = payload.vibration >= 4.5 || payload.torque >= 65.0 || deltaT >= 12.8;
-        const isWarn = currentMode !== 'normal' && (payload.vibration >= 2.8 || payload.torque >= 52.0 || deltaT >= 11.5);
+        const isCrit = payload.vibration >= 4.5 || payload.torque >= 65.0 || dtNum >= 12.8;
+        const isWarn = currentMode !== 'normal' && (payload.vibration >= 2.8 || payload.torque >= 52.0 || dtNum >= 11.5);
         const sev = currentMode === 'normal' ? "NORMAL" : (isCrit ? "FAILURE" : isWarn ? "WARNING" : "NORMAL");
 
         renderDiagnosticOutput({
@@ -2238,7 +3754,7 @@
             ? "SCHEDULE INSPECTION: Incipient bearing fatigue or excessive warp tension detected." 
             : "Nominal condition. Loom operating within safe mechanical tolerances."
         });
-        syncMechanicalVisuals(payload.rpm, payload.vibration, sev);
+        syncMechanicalVisuals(payload.rpm, payload.vibration, sev, payload);
       }
     }
 
@@ -2503,6 +4019,7 @@
         if (!isMobileViewport()) closeMobileAppSidebar();
       });
       await ensureAuthenticated();
+      if (currentAuthUser) playShuttleIntro(false);
       const initialTab = window.location.hash.replace('#', '');
       const allowedTabs = ['predictions', 'dashboard', 'about', 'help'];
       if (currentAuthUser && currentAuthUser.is_admin) allowedTabs.push('users');
@@ -2516,6 +4033,11 @@
           syncFleetTelemetry();
         }
       }, 3000);
+      setInterval(() => {
+        if (currentAuthUser && currentAuthUser.is_admin && document.getElementById('tab-users').classList.contains('active')) {
+          loadAdminUsers();
+        }
+      }, 10000);
     };
   </script>
   <script src="/pwa-install.js" defer></script>

@@ -122,17 +122,13 @@
       flex-shrink: 0;
     }
 
-    .brand-mark {
+    .brand-logo {
       width: 38px;
       height: 38px;
-      border-radius: var(--radius-btn);
-      background: var(--ink);
-      color: #ffffff;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 18px;
-      display: grid;
-      place-items: center;
+      border-radius: 9px;
+      display: block;
+      object-fit: cover;
+      flex-shrink: 0;
     }
 
     .brand-name {
@@ -143,10 +139,17 @@
       color: var(--ink);
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
       list-style: none;
     }
 
@@ -759,39 +762,41 @@
     }
 
     /* ==========================================================================
-       Section 2: Metrics Strip
+       Section 2: Core Value Pillars Band
        ========================================================================== */
-    .metrics-strip {
+    .pillars-strip {
       border-top: 1px solid var(--border-strong);
       border-bottom: 1px solid var(--border-strong);
       background: var(--surface-tint);
-      padding: 40px 0;
+      padding: 48px 0;
     }
 
-    .metrics-grid {
+    .pillars-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 32px;
+      gap: 28px;
     }
 
-    .metric-item {
+    .pillar-item {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 2px solid var(--ink);
     }
 
-    .metric-value {
+    .pillar-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-size: 16.5px;
       font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
+      letter-spacing: -0.015em;
       color: var(--ink);
+      line-height: 1.25;
     }
 
-    .metric-label {
+    .pillar-desc {
       font-size: 13.5px;
-      font-weight: 500;
+      line-height: 1.55;
       color: var(--ink-muted);
     }
 
@@ -1225,25 +1230,45 @@
       .hero-grid,
       .sensors-layout {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 28px;
       }
 
       .hero {
         min-height: auto;
-        padding: 36px 0 56px;
+        padding: 28px 0 44px;
+      }
+
+      .hero-copy {
+        max-width: 100%;
       }
 
       .hero-title {
-        max-width: 18ch;
+        max-width: 22ch;
+      }
+
+      .hero-sub {
+        max-width: 62ch;
       }
 
       .hero-media {
         max-width: 100%;
+        width: 100%;
       }
 
       .auth-card {
-        margin-left: 0;
-        max-width: 480px;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 100%;
+        padding: 28px 28px 24px;
+      }
+
+      .auth-card .google-wrap {
+        align-items: center;
+      }
+
+      .pillars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
       }
 
       .bento-diagnostics,
@@ -1263,6 +1288,10 @@
     @media (max-width: 768px) {
       .container {
         padding: 0 20px;
+      }
+
+      .header-right {
+        gap: 10px;
       }
 
       .nav-links,
@@ -1296,11 +1325,7 @@
         width: 100%;
       }
 
-      .metrics-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
-      }
-
+      .pillars-grid,
       .sensors-grid,
       .pipeline-grid,
       .motion-list,
@@ -1312,12 +1337,8 @@
         padding: 24px 20px;
       }
 
-      .auth-trust-row {
-        flex-wrap: wrap;
-      }
-
       .section {
-        padding: 64px 0;
+        padding: 56px 0;
       }
     }
   </style>
@@ -1328,34 +1349,36 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="LoomCare Home">
-        <span class="brand-mark" aria-hidden="true">L</span>
+        <img src="assets/logo.png" alt="" class="brand-logo" width="38" height="38" />
         <span class="brand-name">LoomCare</span>
       </a>
 
-      <nav aria-label="Primary navigation">
-        <ul class="nav-links">
-          <li><a href="#capabilities">Capabilities</a></li>
-          <li><a href="#sensors">Sensors</a></li>
-          <li><a href="#architecture">Architecture</a></li>
-        </ul>
-      </nav>
+      <div class="header-right">
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#sensors">Sensors</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+          </ul>
+        </nav>
 
-      <div class="header-actions">
-        <div class="header-user" id="headerUser">
-          <span class="user-avatar-sm" id="headerAvatar">U</span>
-          <span class="header-user-name" id="headerUserName"></span>
-          <button type="button" class="btn-logout-sm" onclick="logoutSession()">Log Out</button>
+        <div class="header-actions">
+          <div class="header-user" id="headerUser">
+            <span class="user-avatar-sm" id="headerAvatar">U</span>
+            <span class="header-user-name" id="headerUserName"></span>
+            <button type="button" class="btn-logout-sm" onclick="logoutSession()">Log Out</button>
+          </div>
+
+          <a href="#authCard" class="btn btn-primary btn-sm" id="headerPrimaryBtn">Open Platform</a>
+
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
         </div>
-
-        <a href="#authCard" class="btn btn-primary btn-sm" id="headerPrimaryBtn">Open Platform</a>
-
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
-        </button>
       </div>
     </div>
   </header>
@@ -1477,24 +1500,24 @@
       </div>
     </section>
 
-    <!-- Grounded Metrics Band -->
-    <section class="metrics-strip" aria-label="Platform metrics">
-      <div class="container metrics-grid reveal">
-        <div class="metric-item">
-          <span class="metric-value">10,000</span>
-          <span class="metric-label">Labeled telemetry records in training set</span>
+    <!-- Core Value Pillars Band -->
+    <section class="pillars-strip" aria-label="Platform value">
+      <div class="container pillars-grid reveal">
+        <div class="pillar-item">
+          <h2 class="pillar-title">Early Fault Detection</h2>
+          <p class="pillar-desc">Flags bearing vibration, torque spikes, and thermal drift before unplanned weaving line halts occur.</p>
         </div>
-        <div class="metric-item">
-          <span class="metric-value">8</span>
-          <span class="metric-label">Physical sensor features analyzed per call</span>
+        <div class="pillar-item">
+          <h2 class="pillar-title">Root-Cause Clarity</h2>
+          <p class="pillar-desc">Explains which mechanical or thermal signal crossed safe operating limits in clear operator language.</p>
         </div>
-        <div class="metric-item">
-          <span class="metric-value">2</span>
-          <span class="metric-label">Active classifiers: Decision Tree and Random Forest</span>
+        <div class="pillar-item">
+          <h2 class="pillar-title">Unified Fleet Oversight</h2>
+          <p class="pillar-desc">Monitors healthy, warning, and critical looms side by side from a single organized workspace.</p>
         </div>
-        <div class="metric-item">
-          <span class="metric-value">4</span>
-          <span class="metric-label">Core weaving motions visualized in real time</span>
+        <div class="pillar-item">
+          <h2 class="pillar-title">Actionable Guidance</h2>
+          <p class="pillar-desc">Pairs every diagnostic verdict with practical inspection steps tailored for maintenance teams.</p>
         </div>
       </div>
     </section>

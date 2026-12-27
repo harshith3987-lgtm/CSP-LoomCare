@@ -152,18 +152,14 @@
       gap: 14px;
       text-decoration: none;
     }
-    .brand-avatar {
+    .brand-logo {
       width: 40px;
       height: 40px;
-      background: var(--obsidian-dark);
       border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 19px;
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+      display: block;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
     }
     .brand-text h1 {
       font-size: 18px;
@@ -507,6 +503,12 @@
 
     @media (max-width: 960px) {
       header.top-navbar { padding: 0 18px; }
+      .brand-text p { display: none; }
+      .pred-layout,
+      .support-layout { grid-template-columns: 1fr; }
+      .kpi-row-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card-header { flex-wrap: wrap; gap: 12px; }
+      .preset-toolbar { flex-wrap: wrap; }
       .mobile-menu-trigger { display: inline-flex; }
       .app-shell,
       .app-shell.sidebar-collapsed {
@@ -1230,7 +1232,7 @@
         <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
       <a href="index.html" class="brand-wrap" title="LoomCare Home">
-        <div class="brand-avatar">L</div>
+        <img src="assets/logo.png" alt="" class="brand-logo" width="40" height="40" />
         <div class="brand-text">
           <h1>LoomCare™ <span class="brand-badge">AIoT CORE</span></h1>
           <p>Intelligent Loom Maintenance Platform</p>

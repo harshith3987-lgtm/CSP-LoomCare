@@ -1,10 +1,11 @@
-const CACHE_NAME = 'loomcare-shell-v1';
+const CACHE_NAME = 'loomcare-shell-v2';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
   '/app.html',
   '/manifest.webmanifest',
   '/pwa-install.js',
+  '/assets/logo.png',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
   '/assets/hero-loom.jpg',

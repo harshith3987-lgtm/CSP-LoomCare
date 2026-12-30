@@ -188,7 +188,18 @@ def signup(payload: SignupRequest, response: Response):
         )
 
     pw_hash = password_hasher.hash(payload.password)
-    row = create_local_user(email=email, full_name=full_name, password_hash=pw_hash)
+    try:
+        row = create_local_user(email=email, full_name=full_name, password_hash=pw_hash)
+    except Exception as exc:
+        if "unique" in str(exc).lower() or "duplicate" in str(exc).lower():
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="An account with this email already exists. Please sign in instead.",
+            )
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Could not create account right now. Please try again.",
+        )
     token = _create_access_token(row["id"], row["email"])
     _set_session_cookie(response, token)
     return {

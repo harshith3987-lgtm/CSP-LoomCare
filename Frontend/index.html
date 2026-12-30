@@ -1919,6 +1919,25 @@
       }
     }
 
+    function formatApiError(data, fallback) {
+      if (!data) return fallback;
+      if (typeof data.detail === 'string' && data.detail.trim()) return data.detail;
+      if (Array.isArray(data.detail) && data.detail.length > 0) {
+        const first = data.detail[0];
+        if (first && typeof first.msg === 'string') {
+          const field = Array.isArray(first.loc) ? first.loc[first.loc.length - 1] : '';
+          return field ? `${field.replace('_', ' ')}: ${first.msg}` : first.msg;
+        }
+      }
+      return fallback;
+    }
+
+    async function readJsonSafe(res) {
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) return null;
+      try { return await res.json(); } catch (_) { return null; }
+    }
+
     async function handleGoogleCredential(response) {
       clearAlert();
       try {
@@ -1928,16 +1947,20 @@
           credentials: 'include',
           body: JSON.stringify({ credential: response.credential })
         });
-        const data = await res.json();
+        const data = await readJsonSafe(res);
         if (!res.ok) {
-          showAlert(data.detail || 'Google Sign-In failed. Please try again.');
+          if (res.status >= 502) {
+            showAlert('The server is waking up. Please wait 20 seconds and try again.');
+            return;
+          }
+          showAlert(formatApiError(data, 'Google Sign-In failed. Please try again.'));
           return;
         }
-        if (data.access_token) saveStoredToken(data.access_token);
-        renderSessionUI(data.user);
+        if (data && data.access_token) saveStoredToken(data.access_token);
+        if (data && data.user) renderSessionUI(data.user);
         window.location.assign(getSafeNextUrl());
       } catch (_) {
-        showAlert('Connection error. Please try again.');
+        showAlert('Connection error. Please check your internet and try again.');
       }
     }
 
@@ -2025,16 +2048,20 @@
           credentials: 'include',
           body: JSON.stringify(body)
         });
-        const data = await res.json();
+        const data = await readJsonSafe(res);
         if (!res.ok) {
-          showAlert(data.detail || 'Authentication failed. Please check your details.');
+          if (res.status >= 502) {
+            showAlert('The server is waking up. Please wait 20 seconds and try again.');
+            return;
+          }
+          showAlert(formatApiError(data, 'Authentication failed. Please check your details.'));
           return;
         }
-        if (data.access_token) saveStoredToken(data.access_token);
-        renderSessionUI(data.user);
+        if (data && data.access_token) saveStoredToken(data.access_token);
+        if (data && data.user) renderSessionUI(data.user);
         window.location.assign(getSafeNextUrl());
       } catch (_) {
-        showAlert('Connection error. Please try again.');
+        showAlert('Connection error. The server may be waking up, please try again in a few seconds.');
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;
@@ -2062,6 +2089,8 @@
     }
 
     switchAuthMode(authMode);
+    // Silently wake Render backend on load (no UI chrome shown)
+    fetch(`${API_BASE}/health`).catch(() => {});
     checkSession();
     initGoogleConfig();
   </script>
